@@ -41,8 +41,32 @@ app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
 # entries after checking with local farmers and mandi operators.
 LOCATIONS: dict[str, dict[str, Any]] = {
     "Medchal": {"district": "Medchal–Malkajgiri", "state": "Telangana", "lat": 17.6299, "lon": 78.4814},
-    "Hyderabad": {"district": "Hyderabad", "state": "Telangana", "lat": 17.3850, "lon": 78.4867},
-    "Rangareddy": {"district": "Rangareddy", "state": "Telangana", "lat": 17.2500, "lon": 78.2500},
+    "Hyderabad": {"district": "Hyderabad", "state": "Telangana", "lat": 17.3850, "lon": 78.4867},    "Rangareddy": {"district": "Rangareddy", "state": "Telangana", "lat": 17.2500, "lon": 78.2500},
+    "Adilabad": {"district": "Adilabad", "state": "Telangana", "lat": 19.6641, "lon": 78.5320},
+    "Bhadradri Kothagudem": {"district": "Bhadradri Kothagudem", "state": "Telangana", "lat": 17.5510, "lon": 80.6190},
+    "Hanumakonda": {"district": "Hanumakonda", "state": "Telangana", "lat": 18.0066, "lon": 79.5588},
+    "Jagtial": {"district": "Jagtial", "state": "Telangana", "lat": 18.7947, "lon": 78.9166},
+    "Jangaon": {"district": "Jangaon", "state": "Telangana", "lat": 17.7260, "lon": 79.1520},
+    "Jayashankar Bhupalpally": {"district": "Jayashankar Bhupalpally", "state": "Telangana", "lat": 18.4300, "lon": 79.8600},
+    "Jogulamba Gadwal": {"district": "Jogulamba Gadwal", "state": "Telangana", "lat": 16.2333, "lon": 77.8050},
+    "Kamareddy": {"district": "Kamareddy", "state": "Telangana", "lat": 18.3210, "lon": 78.3370},
+    "Kumuram Bheem": {"district": "Kumuram Bheem", "state": "Telangana", "lat": 19.3600, "lon": 79.2800},
+    "Mahabubabad": {"district": "Mahabubabad", "state": "Telangana", "lat": 17.5970, "lon": 80.0050},
+    "Mahabubnagar": {"district": "Mahabubnagar", "state": "Telangana", "lat": 16.7370, "lon": 78.0080},
+    "Mancherial": {"district": "Mancherial", "state": "Telangana", "lat": 19.3070, "lon": 79.4590},
+    "Medak": {"district": "Medak", "state": "Telangana", "lat": 18.0460, "lon": 78.2630},
+    "Medchal-Malkajgiri": {"district": "Medchal-Malkajgiri", "state": "Telangana", "lat": 17.6299, "lon": 78.4814},
+    "Mulugu": {"district": "Mulugu", "state": "Telangana", "lat": 18.1900, "lon": 79.9400},
+    "Nagarkurnool": {"district": "Nagarkurnool", "state": "Telangana", "lat": 16.4800, "lon": 78.3200},
+    "Narayanpet": {"district": "Narayanpet", "state": "Telangana", "lat": 16.7470, "lon": 77.4950},
+    "Nirmal": {"district": "Nirmal", "state": "Telangana", "lat": 19.0965, "lon": 78.3440},
+    "Peddapalli": {"district": "Peddapalli", "state": "Telangana", "lat": 18.6150, "lon": 79.3790},
+    "Rajanna Sircilla": {"district": "Rajanna Sircilla", "state": "Telangana", "lat": 18.3880, "lon": 78.8100},
+    "Sangareddy": {"district": "Sangareddy", "state": "Telangana", "lat": 17.6230, "lon": 78.0860},
+    "Suryapet": {"district": "Suryapet", "state": "Telangana", "lat": 17.1400, "lon": 79.6200},
+    "Vikarabad": {"district": "Vikarabad", "state": "Telangana", "lat": 17.3380, "lon": 77.9040},
+    "Wanaparthy": {"district": "Wanaparthy", "state": "Telangana", "lat": 16.3700, "lon": 78.0600},
+    "Yadadri Bhuvanagiri": {"district": "Yadadri Bhuvanagiri", "state": "Telangana", "lat": 17.5150, "lon": 78.8860},
     "Siddipet": {"district": "Siddipet", "state": "Telangana", "lat": 18.1018, "lon": 78.8520},
     "Karimnagar": {"district": "Karimnagar", "state": "Telangana", "lat": 18.4386, "lon": 79.1288},
     "Warangal": {"district": "Warangal", "state": "Telangana", "lat": 17.9689, "lon": 79.5941},
@@ -96,16 +120,28 @@ MARKET_ALIASES = {
     "mahboob manison": "Mahboob Mansion",
     "pavilion ground khammam": "Khammam",
     "sattupalli ramalayam": "Sattupalli",
-}
-
-CROPS: dict[str, dict[str, str]] = {
+}CROPS: dict[str, dict[str, Any]] = {
     "tomato": {"label": "Tomato", "api_name": "Tomato"},
     "onion": {"label": "Onion", "api_name": "Onion"},
     "green_chilli": {"label": "Green chilli", "api_name": "Green Chilli"},
     "paddy": {"label": "Paddy", "api_name": "Paddy(Dhan)(Common)"},
     "maize": {"label": "Maize", "api_name": "Maize"},
-    "groundnut": {"label": "Groundnut", "api_name": "Groundnut"},
-    "turmeric": {"label": "Turmeric", "api_name": "Turmeric"},
+    "groundnut": {"label": "Groundnut", "api_name": "Groundnut"},    "turmeric": {"label": "Turmeric", "api_name": "Turmeric"},
+    "cotton": {"label": "Cotton", "api_name": "Cotton", "api_aliases": ["Cotton (Kapas)"]},
+    "red_chilli": {"label": "Red chilli", "api_name": "Chilli Red", "api_aliases": ["Chilli Red", "Chilli Dry"]},
+    "red_gram": {"label": "Red gram", "api_name": "Arhar (Tur/Red Gram)", "api_aliases": ["Arhar (Tur/Red Gram)"]},
+    "green_gram": {"label": "Green gram", "api_name": "Green Gram (Moong)(Whole)", "api_aliases": ["Green Gram", "Moong"]},
+    "black_gram": {"label": "Black gram", "api_name": "Black Gram (Urd Beans)(Whole)", "api_aliases": ["Black Gram", "Urad"]},
+    "soybean": {"label": "Soybean", "api_name": "Soyabean", "api_aliases": ["Soybean", "Soyabean"]},
+    "jowar": {"label": "Jowar", "api_name": "Jowar(Sorghum)", "api_aliases": ["Jowar", "Sorghum"]},
+    "bajra": {"label": "Bajra", "api_name": "Bajra(Pearl Millet/Cumbu)", "api_aliases": ["Bajra", "Pearl Millet"]},
+    "castor": {"label": "Castor seed", "api_name": "Castor Seed", "api_aliases": ["Castor"]},
+    "sesame": {"label": "Sesame", "api_name": "Sesamum(Sesame,Gingelly,Til)", "api_aliases": ["Sesame", "Gingelly", "Til"]},
+    "sunflower": {"label": "Sunflower", "api_name": "Sunflower"},
+    "bengal_gram": {"label": "Bengal gram", "api_name": "Bengal Gram(Gram)(Whole)", "api_aliases": ["Bengal Gram", "Chana"]},
+    "banana": {"label": "Banana", "api_name": "Banana"},
+    "mango": {"label": "Mango", "api_name": "Mango"},
+    "potato": {"label": "Potato", "api_name": "Potato"},
 }
 
 ALIASES = {
@@ -114,8 +150,22 @@ ALIASES = {
     "green chilli": "green_chilli", "green chili": "green_chilli", "మిర్చి": "green_chilli", "పచ్చిమిర్చి": "green_chilli", "हरी मिर्च": "green_chilli", "मिर्च": "green_chilli",
     "paddy": "paddy", "rice": "paddy", "వరి": "paddy", "धान": "paddy", "चावल": "paddy",
     "maize": "maize", "corn": "maize", "మొక్కజొన్న": "maize", "मक्का": "maize",
-    "groundnut": "groundnut", "peanut": "groundnut", "వేరుశెనగ": "groundnut", "मूंगफली": "groundnut",
-    "turmeric": "turmeric", "పసుపు": "turmeric", "हल्दी": "turmeric",
+    "groundnut": "groundnut", "peanut": "groundnut", "వేరుశెనగ": "groundnut", "मूंगफली": "groundnut",    "turmeric": "turmeric", "పసుపు": "turmeric", "हल्दी": "turmeric",
+    "cotton": "cotton", "పత్తి": "cotton", "कपास": "cotton",
+    "red chilli": "red_chilli", "red chili": "red_chilli", "ఎండుమిర్చి": "red_chilli", "लाल मिर्च": "red_chilli",
+    "red gram": "red_gram", "arhar": "red_gram", "కంది": "red_gram", "अरहर": "red_gram",
+    "green gram": "green_gram", "moong": "green_gram", "పెసలు": "green_gram", "मूंग": "green_gram",
+    "black gram": "black_gram", "urad": "black_gram", "మినుములు": "black_gram", "उड़द": "black_gram",
+    "soybean": "soybean", "soyabean": "soybean", "సోయాబీన్": "soybean", "सोयाबीन": "soybean",
+    "jowar": "jowar", "sorghum": "jowar", "జొన్న": "jowar", "ज्वार": "jowar",
+    "bajra": "bajra", "pearl millet": "bajra", "సజ్జలు": "bajra", "बाजरा": "bajra",
+    "castor": "castor", "castor seed": "castor", "ఆముదం": "castor", "अरंडी": "castor",
+    "sesame": "sesame", "gingelly": "sesame", "til": "sesame", "నువ్వులు": "sesame", "तिल": "sesame",
+    "sunflower": "sunflower", "పొద్దుతిరుగుడు": "sunflower", "सूरजमुखी": "sunflower",
+    "bengal gram": "bengal_gram", "chana": "bengal_gram", "శనగలు": "bengal_gram", "चना": "bengal_gram",
+    "banana": "banana", "అరటి": "banana", "केला": "banana",
+    "mango": "mango", "మామిడి": "mango", "आम": "mango",
+    "potato": "potato", "బంగాళాదుంప": "potato", "आलू": "potato",
 }
 
 
@@ -153,8 +203,22 @@ def seed_demo_data() -> None:
         "green_chilli": {"Medchal": 3900, "Bowenpally": 4200, "Erragadda": 4050, "Shamirpet": 3850, "Warangal": 4340, "Siddipet": 4150},
         "paddy": {"Medchal": 2250, "Bowenpally": 2290, "Erragadda": 2260, "Shamirpet": 2210, "Warangal": 2330, "Siddipet": 2300},
         "maize": {"Medchal": 2050, "Bowenpally": 2140, "Erragadda": 2090, "Shamirpet": 2000, "Warangal": 2180, "Siddipet": 2120},
-        "groundnut": {"Medchal": 5700, "Bowenpally": 5850, "Erragadda": 5780, "Shamirpet": 5600, "Warangal": 5920, "Siddipet": 5810},
-        "turmeric": {"Medchal": 6800, "Bowenpally": 7040, "Erragadda": 6950, "Shamirpet": 6700, "Warangal": 7120, "Siddipet": 7010},
+        "groundnut": {"Medchal": 5700, "Bowenpally": 5850, "Erragadda": 5780, "Shamirpet": 5600, "Warangal": 5920, "Siddipet": 5810},        "turmeric": {"Medchal": 6800, "Bowenpally": 7040, "Erragadda": 6950, "Shamirpet": 6700, "Warangal": 7120, "Siddipet": 7010},
+        "cotton": {"Medchal": 7200, "Bowenpally": 7350, "Erragadda": 7280, "Warangal": 7480, "Siddipet": 7400},
+        "red_chilli": {"Medchal": 9200, "Bowenpally": 9600, "Erragadda": 9450, "Warangal": 9900, "Siddipet": 9720},
+        "red_gram": {"Medchal": 6100, "Bowenpally": 6250, "Erragadda": 6180, "Warangal": 6400, "Siddipet": 6320},
+        "green_gram": {"Medchal": 7100, "Bowenpally": 7250, "Erragadda": 7180, "Warangal": 7400, "Siddipet": 7320},
+        "black_gram": {"Medchal": 6800, "Bowenpally": 6950, "Erragadda": 6880, "Warangal": 7100, "Siddipet": 7020},
+        "soybean": {"Medchal": 4300, "Bowenpally": 4450, "Erragadda": 4380, "Warangal": 4600, "Siddipet": 4520},
+        "jowar": {"Medchal": 2850, "Bowenpally": 3000, "Erragadda": 2930, "Warangal": 3150, "Siddipet": 3070},
+        "bajra": {"Medchal": 2400, "Bowenpally": 2550, "Erragadda": 2480, "Warangal": 2700, "Siddipet": 2620},
+        "castor": {"Medchal": 5400, "Bowenpally": 5550, "Erragadda": 5480, "Warangal": 5700, "Siddipet": 5620},
+        "sesame": {"Medchal": 7600, "Bowenpally": 7750, "Erragadda": 7680, "Warangal": 7900, "Siddipet": 7820},
+        "sunflower": {"Medchal": 5900, "Bowenpally": 6050, "Erragadda": 5980, "Warangal": 6200, "Siddipet": 6120},
+        "bengal_gram": {"Medchal": 5200, "Bowenpally": 5350, "Erragadda": 5280, "Warangal": 5500, "Siddipet": 5420},
+        "banana": {"Medchal": 1800, "Bowenpally": 1950, "Erragadda": 1880, "Warangal": 2100, "Siddipet": 2020},
+        "mango": {"Medchal": 3200, "Bowenpally": 3350, "Erragadda": 3280, "Warangal": 3500, "Siddipet": 3420},
+        "potato": {"Medchal": 2100, "Bowenpally": 2250, "Erragadda": 2180, "Warangal": 2400, "Siddipet": 2320},
     }
     # Small synthetic movements are only for trying the UI; every result carries
     # source=demo and the page shows a prominent sample-data notice.
@@ -237,11 +301,11 @@ def normalized_name(value: str) -> str:
 
 
 def crop_from_official_name(value: str) -> str | None:
-    normalized = normalized_name(value)
-    if normalized in {"green chili", "green chilli", "green chilly", "green chillies"}:
+    normalized = normalized_name(value)    if normalized in {"green chili", "green chilli", "green chilly", "green chillies"}:
         return "green_chilli"
     for crop_id, crop in CROPS.items():
-        if normalized in {normalized_name(crop["label"]), normalized_name(crop["api_name"])}:
+        official_names = {crop["label"], crop["api_name"], *crop.get("api_aliases", [])}
+        if normalized in {normalized_name(name) for name in official_names}:
             return crop_id
     return None
 
