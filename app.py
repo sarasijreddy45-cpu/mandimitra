@@ -425,7 +425,7 @@ def get_crops() -> list[dict[str, str]]:
 
 @app.get("/api/locations")
 def get_locations() -> list[dict[str, Any]]:
-    return [{"name": name, **details} for name, details in LOCATIONS.items()]
+    return [{"name": name, **details} for name, details in LOCATIONS.items() if name != "Medchal"]
 
 
 @app.get("/api/status")
