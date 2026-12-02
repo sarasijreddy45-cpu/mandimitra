@@ -1,0 +1,166 @@
+const translations = {
+  en: {tagline:"Your crop. Your best market.",language:"Language",eyebrow:"A clearer way to choose a mandi",headline:"Know what you’ll keep<br>after the truck leaves.",intro:"Compare nearby market prices after estimated transport cost, then check the recent price direction.",detailsTitle:"Your harvest details",detailsHelp:"A quick estimate, made for your journey.",cropLabel:"What are you selling?",quantityLabel:"How much?",locationLabel:"Your village or district",transportLabel:"Transport cost estimate",voice:"Speak details",distanceNote:"Distance is estimated from district centres; actual road distance can vary.",compare:"Compare mandis",rankedEyebrow:"YOUR MARKETS",rankedTitle:"Best net return first",refresh:"Refresh prices",limitation:"Estimates use modal prices and your transport-cost assumption. Mandi fees, quality grades and actual route costs can change the amount you receive.",empty:"Enter your crop and location to see which nearby mandi may leave you with more.",footer:"Made for farmers, with open price data.",sample:"Illustrative sample prices are shown. Click Refresh prices to load the official daily snapshot when data.gov.in is available.",official:"Official prices are cached from data.gov.in. Check the arrival date on each market card.",best:"Best estimated return for",net:"Estimated net for your harvest",gross:"Gross value",transport:"Transport estimate",modal:"Modal price / qtl",trend:"Recent trend",rank:"NET RETURN",first:"BEST MATCH",asof:"Price date",rising:"Rising",falling:"Falling",steady:"Fairly steady",insufficient:"Not enough history",loading:"Finding your best markets…",refreshing:"Checking data.gov.in…",noKey:"Official prices could not be loaded. Sample data remains available.",refreshOk:"Official price cache refreshed.",refreshZero:"No official rows were loaded. Check the connection or add a personal API key.",listening:"Listening… say crop, quantity and village",voiceUnsupported:"Voice input is not supported in this browser.",voiceError:"Could not hear that. Try again or type the details.",resultError:"Could not load prices. Check the location and try again.",sourceDemo:"SAMPLE",sourceOfficial:"AGMARKNET",perQtl:"per quintal",km:"km est.",sellHint:"The trend is only a recent guide, not a price promise."},
+  te: {tagline:"మీ పంటకు మంచి మార్కెట్",language:"భాష",eyebrow:"మార్కెట్ ఎంచుకోవడం సులభం",headline:"రవాణా ఖర్చు తీసేసి<br>మీకు మిగిలేదెంతో తెలుసుకోండి.",intro:"రవాణా అంచనా ఖర్చు తర్వాత మార్కెట్ ధరలను పోల్చండి. ఇటీవలి ధరల దిశను కూడా చూడండి.",detailsTitle:"మీ పంట వివరాలు",detailsHelp:"మీ ప్రయాణానికి సరిపోయే త్వరిత అంచనా.",cropLabel:"ఏ పంట అమ్ముతున్నారు?",quantityLabel:"ఎంత పరిమాణం?",locationLabel:"మీ గ్రామం లేదా జిల్లా",transportLabel:"రవాణా ఖర్చు అంచనా",voice:"మాట్లాడి చెప్పండి",distanceNote:"జిల్లా కేంద్రాల ఆధారంగా దూరం అంచనా. రహదారి దూరం మారవచ్చు.",compare:"మార్కెట్లను పోల్చండి",rankedEyebrow:"మీ మార్కెట్లు",rankedTitle:"ఎక్కువ నికర ఆదాయం ముందుగా",refresh:"ధరలను నవీకరించు",limitation:"అంచనాలో మోడల్ ధర, మీరు ఇచ్చిన రవాణా ఖర్చు మాత్రమే ఉన్నాయి. మార్కెట్ ఫీజులు, నాణ్యత, నిజమైన రవాణా ఖర్చు మారవచ్చు.",empty:"మీ పంట, ప్రాంతం ఎంచుకుని ఏ మార్కెట్లో ఎక్కువ మిగులుతుందో చూడండి.",footer:"రైతుల కోసం, బహిరంగ ధరల సమాచారంతో.",sample:"ప్రయత్నించడానికి నమూనా ధరలు చూపిస్తున్నాం. అధికారిక రోజువారీ ధరల కోసం ధరలను నవీకరించండి.",official:"data.gov.in నుంచి అధికారిక ధరలు నిల్వయ్యాయి. ప్రతి మార్కెట్ ధర తేదీని చూడండి.",best:"అత్యుత్తమ అంచనా ఆదాయం",net:"మీ పంటకు అంచనా నికర ఆదాయం",gross:"మొత్తం విలువ",transport:"రవాణా అంచనా",modal:"మోడల్ ధర / క్వింటాల్",trend:"ఇటీవలి ధోరణి",rank:"నికర ఆదాయం",first:"మంచి ఎంపిక",asof:"ధర తేదీ",rising:"పెరుగుతోంది",falling:"తగ్గుతోంది",steady:"స్థిరంగా ఉంది",insufficient:"సరిపడా చరిత్ర లేదు",loading:"మంచి మార్కెట్లు చూస్తున్నాం…",refreshing:"ధరలను చూస్తున్నాం…",noKey:"data.gov.in API కీ లేదు. నమూనా ధరలు చూపిస్తున్నాం.",refreshOk:"అధికారిక ధరలు నవీకరించబడ్డాయి.",refreshZero:"అధికారిక ధరలు రాలేదు. API కీ లేదా అనుమతులను చూడండి.",listening:"వింటున్నాం… పంట, పరిమాణం, గ్రామం చెప్పండి",voiceUnsupported:"ఈ బ్రౌజర్‌లో వాయిస్ సదుపాయం లేదు.",voiceError:"వినలేకపోయాం. మళ్లీ ప్రయత్నించండి లేదా టైప్ చేయండి.",resultError:"ధరలు రాలేదు. ప్రాంతాన్ని చూసి మళ్లీ ప్రయత్నించండి.",resultDemo:"నమూనా",sourceOfficial:"AGMARKNET",perQtl:"క్వింటాల్‌కు",km:"కి.మీ. అంచనా",sellHint:"ధోరణి ఒక సూచన మాత్రమే; ధరకు హామీ కాదు."},
+  hi: {tagline:"आपकी फसल, आपके लिए सही मंडी",language:"भाषा",eyebrow:"मंडी चुनना अब आसान",headline:"ट्रक का खर्च घटाकर<br>आपके पास कितना बचेगा जानें।",intro:"ढुलाई के अनुमानित खर्च के बाद पास की मंडियों के भाव की तुलना करें और हाल का रुझान देखें।",detailsTitle:"आपकी फसल का विवरण",detailsHelp:"आपके सफर के हिसाब से एक आसान अनुमान।",cropLabel:"आप क्या बेच रहे हैं?",quantityLabel:"कितनी मात्रा?",locationLabel:"आपका गाँव या ज़िला",transportLabel:"ढुलाई खर्च का अनुमान",voice:"बोलकर बताएं",distanceNote:"दूरी ज़िला केंद्रों से अनुमानित है; सड़क की दूरी अलग हो सकती है।",compare:"मंडियों की तुलना करें",rankedEyebrow:"आपकी मंडियां",rankedTitle:"सबसे अच्छा शुद्ध लाभ पहले",refresh:"भाव ताज़ा करें",limitation:"अनुमान में मॉडल भाव और आपका ढुलाई खर्च शामिल है। मंडी शुल्क, गुणवत्ता और असली रास्ते का खर्च बदल सकते हैं।",empty:"अपनी फसल और जगह डालें और देखें किस मंडी में ज़्यादा बचेगा।",footer:"किसानों के लिए, खुले भाव के डेटा के साथ।",sample:"ऐप आज़माने के लिए नमूना भाव दिखाए गए हैं। असली भाव के लिए data.gov.in API key जोड़कर ताज़ा करें।",official:"data.gov.in के आधिकारिक भाव कैश किए गए हैं। हर मंडी की भाव तारीख देखें।",best:"सबसे अच्छा अनुमानित लाभ",net:"आपकी फसल का अनुमानित शुद्ध लाभ",gross:"कुल कीमत",transport:"ढुलाई का अनुमान",modal:"मॉडल भाव / क्विंटल",trend:"हाल का रुझान",rank:"शुद्ध लाभ",first:"सबसे अच्छा विकल्प",asof:"भाव की तारीख",rising:"बढ़ रहा है",falling:"घट रहा है",steady:"लगभग स्थिर",insufficient:"इतिहास कम है",loading:"अच्छी मंडियां देख रहे हैं…",refreshing:"भाव देख रहे हैं…",noKey:"अभी आधिकारिक भाव नहीं आए। नमूना भाव उपलब्ध हैं।",refreshOk:"आधिकारिक भाव कैश ताज़ा हुआ।",refreshZero:"आधिकारिक भाव नहीं आए। API key या एक्सेस देखें।",listening:"सुन रहे हैं… फसल, मात्रा और गाँव बताएं",voiceUnsupported:"इस ब्राउज़र में आवाज़ की सुविधा नहीं है।",voiceError:"सुन नहीं पाए। फिर से बोलें या टाइप करें।",resultError:"भाव नहीं मिले। जगह जाँचकर फिर कोशिश करें।",sourceDemo:"नमूना",sourceOfficial:"AGMARKNET",perQtl:"प्रति क्विंटल",km:"कि.मी. अनुमान",sellHint:"रुझान केवल संकेत है; भाव की गारंटी नहीं।"}
+};
+
+let currentLanguage = "en";
+let lastResult = null;
+const $ = (id) => document.getElementById(id);
+const fmtMoney = (value) => new Intl.NumberFormat("en-IN", {style:"currency", currency:"INR", maximumFractionDigits:0}).format(value);
+const t = (key) => translations[currentLanguage][key] || translations.en[key] || key;
+
+function setLanguage(language) {
+  currentLanguage = translations[language] ? language : "en";
+  document.documentElement.lang = currentLanguage === "te" ? "te" : currentLanguage === "hi" ? "hi" : "en";
+  document.querySelectorAll("[data-i18n]").forEach((node) => {
+    const value = translations[currentLanguage][node.dataset.i18n];
+    if (value) node.innerHTML = value;
+  });
+  if (lastResult) renderResults(lastResult);
+}
+
+async function loadLocations() {
+  try {
+    const response = await fetch("/api/locations");
+    const locations = await response.json();
+    $("location-options").innerHTML = locations.map((item) => `<option value="${escapeHtml(item.name)}">${escapeHtml(item.district)} · ${escapeHtml(item.state)}</option>`).join("");
+  } catch (_) { /* The default Medchal value still works if this list cannot load. */ }
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (ch) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "'":"&#39;"}[ch]));
+}
+
+async function loadStatus() {
+  try {
+    const response = await fetch("/api/status");
+    const status = await response.json();
+    const notice = $("data-notice");
+    notice.hidden = status.mode === "official";
+    if (status.mode !== "official") notice.textContent = t("sample");
+    notice.classList.toggle("official", false);
+  } catch (_) { /* Keep the form usable when status is unavailable. */ }
+}
+
+function trendMarkup(item) {
+  const direction = item.trend.direction;
+  const label = direction === "rising" ? t("rising") : direction === "falling" ? t("falling") : direction === "steady" ? t("steady") : t("insufficient");
+  const arrow = direction === "rising" ? "↗" : direction === "falling" ? "↘" : direction === "steady" ? "→" : "·";
+  const change = item.trend.change_pct == null ? "" : ` ${Math.abs(item.trend.change_pct).toFixed(1)}%`;
+  return `<span class="trend-pill ${direction}">${arrow} ${label}${change}</span>`;
+}
+
+function renderResults(data) {
+  lastResult = data;
+  const notice = $("data-notice");
+  notice.hidden = data.source !== "demo";
+  if (data.source === "demo") notice.textContent = t("sample");
+  notice.classList.toggle("official", false);
+  const best = data.recommendations[0];
+  const summaryTitle = `${t("best")} · ${escapeHtml(best.mandi)}`;
+  $("summary").innerHTML = `<div class="signal-icon">${data.signal.code === "rising" ? "↗" : data.signal.code === "falling" ? "↘" : "₹"}</div><div class="summary-copy"><p class="summary-label">${t("best")}</p><h3>${summaryTitle}</h3><p>${escapeHtml(data.signal.text)} ${t("sellHint")}</p></div>`;
+  $("market-list").innerHTML = data.recommendations.map((item, index) => `
+    <article class="market-card ${index === 0 ? "best" : ""}">
+      <div class="market-name"><span class="market-rank">${index === 0 ? "★" : String(index + 1).padStart(2, "0")}</span><div><h3>${escapeHtml(item.mandi)}${index === 0 ? ` <span class="trend-pill up">${t("first")}</span>` : ""}</h3><p>${escapeHtml(item.district)}, ${escapeHtml(item.state)} · ${item.distance_km} ${t("km")}</p></div></div>
+      <div class="market-metric price"><span>${t("modal")}</span><strong>${fmtMoney(item.modal_price)}</strong></div>
+      <div class="market-metric trend-metric"><span>${t("trend")}</span>${trendMarkup(item)}</div>
+      <div class="net-metric"><span class="summary-label">${t("rank")}</span><strong>${fmtMoney(item.net_total)}</strong><small>${fmtMoney(item.transport_cost)} ${t("transport").toLowerCase()} · ${t("asof")} ${escapeHtml(item.price_date)}</small></div>
+    </article>`).join("");
+  $("results").hidden = false;
+  $("empty-state").hidden = true;
+}
+
+function showError(message) {
+  const box = $("error-box");
+  box.textContent = message;
+  box.hidden = false;
+}
+
+function hideError() { $("error-box").hidden = true; }
+
+async function compare(event) {
+  event.preventDefault();
+  hideError();
+  const button = $("submit-button");
+  const old = button.innerHTML;
+  button.disabled = true;
+  button.querySelector("span:first-child").textContent = t("loading");
+  const params = new URLSearchParams({crop:$("crop").value, quantity:$("quantity").value, location:$("location").value.trim(), transport_rate:$("transport-rate").value});
+  try {
+    const response = await fetch(`/api/recommendations?${params}`);
+    const body = await response.json();
+    if (!response.ok) throw new Error(typeof body.detail === "string" ? body.detail : body.detail?.message || t("resultError"));
+    renderResults(body);
+  } catch (error) { showError(error.message || t("resultError")); }
+  finally { button.disabled = false; button.innerHTML = old; }
+}
+
+async function refreshPrices() {
+  const button = $("refresh-button");
+  const old = button.innerHTML;
+  button.disabled = true;
+  button.innerHTML = `↻ ${t("refreshing")}`;
+  try {
+    const response = await fetch("/api/refresh", {method:"POST"});
+    const body = await response.json();
+    showToast(body.updated > 0 ? t("refreshOk") : (body.message.includes("No data.gov.in API key") ? t("noKey") : t("refreshZero")));
+    await loadStatus();
+    if (lastResult) await compare(new Event("submit"));
+  } catch (_) { showToast(t("refreshZero")); }
+  finally { button.disabled = false; button.innerHTML = old; }
+}
+
+function showToast(message) {
+  const toast = $("toast");
+  toast.textContent = message;
+  toast.hidden = false;
+  window.setTimeout(() => { toast.hidden = true; }, 3600);
+}
+
+function startVoice() {
+  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!Recognition) { showToast(t("voiceUnsupported")); return; }
+  const recognition = new Recognition();
+  recognition.lang = currentLanguage === "te" ? "te-IN" : currentLanguage === "hi" ? "hi-IN" : "en-IN";
+  recognition.interimResults = false;
+  const button = $("voice-button");
+  button.classList.add("listening");
+  button.querySelector("span:last-child").textContent = t("listening");
+  recognition.onresult = (event) => {
+    const spoken = event.results[0][0].transcript.toLowerCase();
+    const cropHints = [
+      ["tomato", "టమాట", "टमाटर", "tomato"], ["onion", "ఉల్లిపాయ", "ఉల్లిగడ్డ", "प्याज", "प्याज़"],
+      ["green_chilli", "పచ్చిమిర్చి", "మిర్చి", "हरी मिर्च", "green chilli", "green chili"],
+      ["paddy", "వరి", "धान", "paddy", "rice"], ["maize", "మొక్కజొన్న", "मक्का", "maize", "corn"],
+      ["groundnut", "వేరుశెనగ", "मूंगफली", "groundnut", "peanut"], ["turmeric", "పసుపు", "हल्दी", "turmeric"]
+    ];
+    for (const [id, ...hints] of cropHints) if (hints.some((word) => spoken.includes(word))) { $("crop").value = id; break; }
+    const digitText = spoken.replace(/[०-९]/g, (ch) => String("०१२३४५६७८९".indexOf(ch))).replace(/[౦-౯]/g, (ch) => String("౦౧౨౩౪౫౬౭౮౯".indexOf(ch)));
+    const quantityMatch = digitText.match(/\b(\d+(?:\.\d+)?)\b/);
+    if (quantityMatch) $("quantity").value = quantityMatch[1];
+    else {
+      const numberWords = [["twenty five", "ఇరవై ఐదు", "पच्चीस", 25], ["twenty", "ఇరవై", "बीस", 20], ["fifteen", "పదిహేను", "पंद्रह", 15], ["ten", "పది", "दस", 10], ["five", "ఐదు", "पाँच", 5], ["వంద", "सौ", "hundred", 100]];
+      const spokenAmount = numberWords.find((item) => item.slice(0, 3).some((word) => spoken.includes(word)));
+      if (spokenAmount) $("quantity").value = spokenAmount[3];
+    }
+    const locationTerms = [
+      ["Medchal", "మెద్చల్", "मेडचल"], ["Hyderabad", "హైదరాబాద్", "हैदराबाद"], ["Rangareddy", "రంగారెడ్డి", "रंगारेड्डी"],
+      ["Siddipet", "సిద్దిపేట", "सिद्दीपेट"], ["Karimnagar", "కరీంనగర్", "करीमनगर"], ["Warangal", "వరంగల్", "वारंगल"],
+      ["Nalgonda", "నల్గొండ", "नलगोंडा"], ["Khammam", "ఖమ్మం", "खम्मम"], ["Nizamabad", "నిజామాబాద్", "निजामाबाद"]
+    ];
+    const foundLocation = locationTerms.find(([name, te, hi]) => [name, te, hi].some((term) => spoken.includes(term.toLowerCase())));
+    if (foundLocation) $("location").value = foundLocation[0];
+    showToast(spoken);
+  };
+  recognition.onerror = () => showToast(t("voiceError"));
+  recognition.onend = () => { button.classList.remove("listening"); button.querySelector("span:last-child").textContent = t("voice"); };
+  recognition.start();
+}
+
+$("search-form").addEventListener("submit", compare);
+$("language").addEventListener("change", (event) => { setLanguage(event.target.value); loadStatus(); });
+$("refresh-button").addEventListener("click", refreshPrices);
+$("voice-button").addEventListener("click", startVoice);
+loadLocations();
+loadStatus();
