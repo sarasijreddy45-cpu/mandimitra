@@ -63,8 +63,8 @@
             <span class="input-unit"><input id="quantity" name="quantity" type="number" min="0.1" max="10000" step="0.1" value="20" required><em>quintals</em></span>
           </label>
           <label class="field"><span data-i18n="locationLabel">Your village or district</span>
-            <input id="location" name="location" list="location-options" value="Medchal-Malkajgiri" autocomplete="off" required placeholder="e.g. Medchal-Malkajgiri">
-            <datalist id="location-options"></datalist>
+            <select id="location" name="location" required>
+            <option value="Medchal-Malkajgiri">Medchal-Malkajgiri</option></select>
           </label>
           <label class="field"><span data-i18n="transportLabel">Transport cost estimate</span>
             <span class="input-unit"><input id="transport-rate" name="transport_rate" type="number" min="0" max="100" step="0.1" value="1.5" required><em>₹ / km / qtl</em></span>
