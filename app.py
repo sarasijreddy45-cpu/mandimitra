@@ -25,7 +25,8 @@ from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parent
 load_dotenv(ROOT / ".env")
-DB_PATH = Path(os.getenv("MANDI_DB_PATH", ROOT / "mandi_cache.sqlite3"))
+DEFAULT_DB_PATH = Path("/tmp/mandi_cache.sqlite3") if os.getenv("VERCEL") else ROOT / "mandi_cache.sqlite3"
+DB_PATH = Path(os.getenv("MANDI_DB_PATH", str(DEFAULT_DB_PATH)))
 API_KEY = os.getenv("DATA_GOV_IN_API_KEY", "").strip()
 RESOURCE_ID = "9ef84268-d588-465a-a308-a864a43d0070"
 API_URL = f"https://api.data.gov.in/resource/{RESOURCE_ID}"
@@ -463,4 +464,3 @@ def recommendations(
         "signal": {"code": signal_code, "text": signal, "market": best["mandi"]},
         "recommendations": items,
     }
-
