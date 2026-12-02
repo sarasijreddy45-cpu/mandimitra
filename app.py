@@ -119,8 +119,9 @@ MANDIS: dict[str, dict[str, Any]] = {
 MARKET_ALIASES = {
     "mahboob manison": "Mahboob Mansion",
     "pavilion ground khammam": "Khammam",
-    "sattupalli ramalayam": "Sattupalli",
-}CROPS: dict[str, dict[str, Any]] = {
+    "sattupalli ramalayam": "Sattupalli",}
+
+CROPS: dict[str, dict[str, Any]] = {
     "tomato": {"label": "Tomato", "api_name": "Tomato"},
     "onion": {"label": "Onion", "api_name": "Onion"},
     "green_chilli": {"label": "Green chilli", "api_name": "Green Chilli"},
