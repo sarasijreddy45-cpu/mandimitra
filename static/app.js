@@ -121,8 +121,14 @@ function startVoice() {
     const cropHints = [
       ["tomato", "టమాట", "टमाटर", "tomato"], ["onion", "ఉల్లిపాయ", "ఉల్లిగడ్డ", "प्याज", "प्याज़"],
       ["green_chilli", "పచ్చిమిర్చి", "మిర్చి", "हरी मिर्च", "green chilli", "green chili"],
-      ["paddy", "వరి", "धान", "paddy", "rice"], ["maize", "మొక్కజొన్న", "मक्का", "maize", "corn"],
-      ["groundnut", "వేరుశెనగ", "मूंगफली", "groundnut", "peanut"], ["turmeric", "పసుపు", "हल्दी", "turmeric"]
+      ["paddy", "వరి", "धान", "paddy", "rice"], ["maize", "మొక్కజొన్న", "मक्का", "maize", "corn"],      ["groundnut", "వేరుశెనగ", "मूंगफली", "groundnut", "peanut"], ["turmeric", "పసుపు", "हल्दी", "turmeric"],
+      ["cotton", "పత్తి", "कपास", "cotton"], ["red_chilli", "ఎండుమిర్చి", "लाल मिर्च", "red chilli", "red chili"],
+      ["red_gram", "కంది", "अरहर", "red gram", "arhar"], ["green_gram", "పెసలు", "मूंग", "green gram", "moong"],
+      ["black_gram", "మినుములు", "उड़द", "black gram", "urad"], ["soybean", "సోయాబీన్", "सोयाबीन", "soybean", "soyabean"],
+      ["jowar", "జొన్న", "ज्वार", "jowar", "sorghum"], ["bajra", "సజ్జలు", "बाजरा", "bajra", "pearl millet"],
+      ["castor", "ఆముదం", "अरंडी", "castor"], ["sesame", "నువ్వులు", "तिल", "sesame", "gingelly", "til"],
+      ["sunflower", "పొద్దుతిరుగుడు", "सूरजमुखी", "sunflower"], ["bengal_gram", "శనగలు", "चना", "bengal gram", "chana"],
+      ["banana", "అరటి", "केला", "banana"], ["mango", "మామిడి", "आम", "mango"], ["potato", "బంగాళాదుంప", "आलू", "potato"]
     ];
     for (const [id, ...hints] of cropHints) if (hints.some((word) => spoken.includes(word))) { $("crop").value = id; break; }
     const digitText = spoken.replace(/[०-९]/g, (ch) => String("०१२३४५६७८९".indexOf(ch))).replace(/[౦-౯]/g, (ch) => String("౦౧౨౩౪౫౬౭౮౯".indexOf(ch)));
@@ -133,10 +139,20 @@ function startVoice() {
       const spokenAmount = numberWords.find((item) => item.slice(0, 3).some((word) => spoken.includes(word)));
       if (spokenAmount) $("quantity").value = spokenAmount[3];
     }
-    const locationTerms = [
-      ["Medchal", "మెద్చల్", "मेडचल"], ["Hyderabad", "హైదరాబాద్", "हैदराबाद"], ["Rangareddy", "రంగారెడ్డి", "रंगारेड्डी"],
+    const locationTerms = [      ["Medchal", "మెద్చల్", "मेडचल"], ["Hyderabad", "హైదరాబాద్", "हैदराबाद"], ["Rangareddy", "రంగారెడ్డి", "रंगारेड्डी"],
       ["Siddipet", "సిద్దిపేట", "सिद्दीपेट"], ["Karimnagar", "కరీంనగర్", "करीमनगर"], ["Warangal", "వరంగల్", "वारंगल"],
-      ["Nalgonda", "నల్గొండ", "नलगोंडा"], ["Khammam", "ఖమ్మం", "खम्मम"], ["Nizamabad", "నిజామాబాద్", "निजामाबाद"]
+      ["Nalgonda", "నల్గొండ", "नलगोंडा"], ["Khammam", "ఖమ్మం", "खम्मम"], ["Nizamabad", "నిజామాబాద్", "निजामाबाद"],
+      ["Adilabad", "ఆదిలాబాద్", "आदिलाबाद"], ["Bhadradri Kothagudem", "భద్రాద్రి కొత్తగూడెం", "भद्राद्री कोठागुडेम"],
+      ["Hanumakonda", "హనుమకొండ", "हनुमाकोंडा"], ["Jagtial", "జగిత్యాల", "जगतियाल"], ["Jangaon", "జనగామ", "जनगांव"],
+      ["Jayashankar Bhupalpally", "జయశంకర్ భూపాలపల్లి", "जयशंकर भूपालपल्ली"], ["Jogulamba Gadwal", "జోగులాంబ గద్వాల", "जोगुलांबा गडवाल"],
+      ["Kamareddy", "కామారెడ్డి", "कामारेड्डी"], ["Kumuram Bheem", "కుమురం భీం", "कुमुरम भीम"],
+      ["Mahabubabad", "మహబూబాబాద్", "महबूबाबाद"], ["Mahabubnagar", "మహబూబ్‌నగర్", "महबूबनगर"],
+      ["Mancherial", "మంచిర్యాల", "मंचेरियल"], ["Medak", "మెదక్", "मेडक"], ["Mulugu", "ములుగు", "मुलुगु"],
+      ["Nagarkurnool", "నాగర్‌కర్నూల్", "नगरकुरनूल"], ["Narayanpet", "నారాయణపేట", "नारायणपेट"],
+      ["Nirmal", "నిర్మల్", "निर्मल"], ["Peddapalli", "పెద్దపల్లి", "पेद्दापल्ली"],
+      ["Rajanna Sircilla", "రాజన్న సిరిసిల్ల", "राजन्ना सिरसिल्ला"], ["Sangareddy", "సంగారెడ్డి", "संगारेड्डी"],
+      ["Suryapet", "సూర్యాపేట", "सूर्यापेट"], ["Vikarabad", "వికారాబాద్", "विकाराबाद"],
+      ["Wanaparthy", "వనపర్తి", "वानापर्थी"], ["Yadadri Bhuvanagiri", "యాదాద్రి భువనగిరి", "यादाद्रि भुवनगिरि"]
     ];
     const foundLocation = locationTerms.find(([name, te, hi]) => [name, te, hi].some((term) => spoken.includes(term.toLowerCase())));
     if (foundLocation) $("location").value = foundLocation[0];
