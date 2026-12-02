@@ -24,7 +24,7 @@ async function loadLocations() {
   try {
     const response = await fetch("/api/locations");
     const locations = await response.json();
-    $("location-options").innerHTML = locations.map((item) => `<option value="${escapeHtml(item.name)}">${escapeHtml(item.district)} · ${escapeHtml(item.state)}</option>`).join("");
+    const select = $("location"); const selected = select.value; [...locations].sort((a, b) => a.name.localeCompare(b.name)).forEach((item) => { if (!Array.from(select.options).some((option) => option.value === item.name)) select.add(new Option(`${item.district} · ${item.state}`, item.name)); }); if (Array.from(select.options).some((option) => option.value === selected)) select.value = selected;
   } catch (_) { /* The default Medchal value still works if this list cannot load. */ }
 }
 
@@ -154,7 +154,7 @@ function startVoice() {
       ["Suryapet", "సూర్యాపేట", "सूर्यापेट"], ["Vikarabad", "వికారాబాద్", "विकाराबाद"],
       ["Wanaparthy", "వనపర్తి", "वानापर्थी"], ["Yadadri Bhuvanagiri", "యాదాద్రి భువనగిరి", "यादाद्रि भुवनगिरि"]
     ];
-    const foundLocation = locationTerms.find(([name, te, hi]) => [name, te, hi].some((term) => spoken.includes(term.toLowerCase())));
+    const foundLocation = locationTerms.find(([name, ...terms]) => [name, ...terms].some((term) => spoken.includes(term.toLowerCase())));
     if (foundLocation) $("location").value = foundLocation[0];
     showToast(spoken);
   };
