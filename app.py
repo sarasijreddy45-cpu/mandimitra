@@ -301,8 +301,8 @@ def normalized_name(value: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9]+", " ", value.casefold())).strip()
 
 
-def crop_from_official_name(value: str) -> str | None:
-    normalized = normalized_name(value)    if normalized in {"green chili", "green chilli", "green chilly", "green chillies"}:
+def crop_from_official_name(value: str) -> str | None:    normalized = normalized_name(value)
+    if normalized in {"green chili", "green chilli", "green chilly", "green chillies"}:
         return "green_chilli"
     for crop_id, crop in CROPS.items():
         official_names = {crop["label"], crop["api_name"], *crop.get("api_aliases", [])}
