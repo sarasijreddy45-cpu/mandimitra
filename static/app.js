@@ -139,7 +139,7 @@ function startVoice() {
       const spokenAmount = numberWords.find((item) => item.slice(0, 3).some((word) => spoken.includes(word)));
       if (spokenAmount) $("quantity").value = spokenAmount[3];
     }
-    const locationTerms = [      ["Medchal", "మెద్చల్", "मेडचल"], ["Hyderabad", "హైదరాబాద్", "हैदराबाद"], ["Rangareddy", "రంగారెడ్డి", "रंगारेड्डी"],
+    const locationTerms = [      ["Medchal-Malkajgiri", "మెద్చల్", "मेडचल", "Medchal"], ["Hyderabad", "హైదరాబాద్", "हैदराबाद"], ["Rangareddy", "రంగారెడ్డి", "रंगारेड्डी"],
       ["Siddipet", "సిద్దిపేట", "सिद्दीपेट"], ["Karimnagar", "కరీంనగర్", "करीमनगर"], ["Warangal", "వరంగల్", "वारंगल"],
       ["Nalgonda", "నల్గొండ", "नलगोंडा"], ["Khammam", "ఖమ్మం", "खम्मम"], ["Nizamabad", "నిజామాబాద్", "निजामाबाद"],
       ["Adilabad", "ఆదిలాబాద్", "आदिलाबाद"], ["Bhadradri Kothagudem", "భద్రాద్రి కొత్తగూడెం", "भद्राद्री कोठागुडेम"],
