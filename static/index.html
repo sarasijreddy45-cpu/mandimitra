@@ -30,8 +30,6 @@
       <div class="tomato-art" aria-hidden="true"><span>🍅</span><i>✳</i><b>✦</b></div>
     </section>
 
-    <div id="data-notice" class="data-notice" role="status" hidden></div>
-
     <section class="workspace" aria-label="Price comparison">
       <form id="search-form" class="form-card">
         <div class="section-heading"><span class="step">01</span><div><h2 data-i18n="detailsTitle">Your harvest details</h2><p data-i18n="detailsHelp">A quick estimate, made for your journey.</p></div></div>
@@ -67,7 +65,7 @@
 
       <section id="results" class="results" aria-live="polite" hidden>
         <div id="summary" class="summary-card"></div>
-        <div class="results-heading"><div><p class="eyebrow" data-i18n="rankedEyebrow">YOUR MARKETS</p><h2 data-i18n="rankedTitle">Best net return first</h2></div><button class="refresh-button" id="refresh-button" type="button" title="Refresh official price cache"><span>↻</span><span data-i18n="refresh">Refresh prices</span></button></div>
+        <div class="results-heading"><div><p class="eyebrow" data-i18n="rankedEyebrow">YOUR MARKETS</p><h2 data-i18n="rankedTitle">Best net return first</h2><span id="data-source" class="trend-pill flat" hidden></span></div><button class="refresh-button" id="refresh-button" type="button" title="Refresh official price cache"><span>↻</span><span data-i18n="refresh">Refresh prices</span></button></div>
         <div id="market-list" class="market-list"></div>
         <p class="footnote" data-i18n="limitation">Estimates use modal prices and your transport-cost assumption. Mandi fees, quality grades and actual route costs can change the amount you receive.</p>
       </section>
