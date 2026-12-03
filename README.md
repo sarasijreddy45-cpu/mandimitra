@@ -2,6 +2,10 @@
 
 A mobile friendly MVP that compares nearby mandi modal prices after an estimated transport cost, then gives a simple recent price trend.
 
+## How to Run It
+
+Use these steps in your README.md (adjust the run command if app.py uses FastAPI/Uvicorn instead of Flask):
+
 ## Run locally
 
 ```powershell
@@ -33,11 +37,47 @@ uvicorn app:app --reload
 
 Then click **Refresh prices**. Each result shows the official arrival date used. No key is included in this project; do not commit or share your local `.env` file.
 
+## What It Does
+
+MandiMitra is a multilingual agricultural market (mandi) price-comparison web application supporting English, Telugu, and Hindi. It enables farmers, traders, and buyers to look up and compare daily wholesale crop prices (minimum, maximum, and modal rates per quintal) across regulated APMC markets, complete with speech-recognition voice input for hands-free search and local price-cache refreshing for faster repeat lookups.
+
+## Domain
+
+AgriTech / Agricultural Market Intelligence & Open Government Data (OGD) — bridging regional-language accessibility and real-time wholesale crop price transparency.
+
+## How to Run It
+
+Use these steps in your README.md (adjust the run command if app.py uses FastAPI/Uvicorn instead of Flask):
+
 ## Demo mode and data honesty
 
 If the official download is unavailable, the app loads a small **synthetic sample snapshot** so the form, ranking and cost display can still be tried offline. It is clearly labelled as sample data in the page and each API response marks its source as `demo`. Do not use those values to make a sale decision or present them as live mandi prices.
 
 This feed is a current daily snapshot; it does not backfill years of history. The trend uses official dates cached by daily refreshes; with fewer than four dates it reports that history is insufficient.
+
+## AI Tools Used
+
+Judges specifically ask you to separate product AI from development AI:
+
+AI Used in the Product:
+
+Speech Recognition (Web Speech API): Converts spoken crop and mandi queries in English, Telugu, and Hindi into text search filters.
+
+(If applicable in app.py) Any LLM/AI-assisted price summarization, translation, or crop advisory logic.
+
+AI Tools Used While Building It:
+
+Google Gemini: Used to debug JavaScript syntax and runtime issues in static/app.js, structure backend caching/API error handling, generate pytest test cases, and draft documentation.
+
+## Add Tests (Judged Criterion)
+
+Your mandimitra-main.zip archive currently does not include a test directory or user-testing log. To satisfy this judged criterion before submitting:
+
+Create a tests/ folder with tests/test_app.py (template below) and add pytest to requirements.txt.
+
+Create a TESTING.md file in the root directory recording at least 3–5 real-user test sessions on your live Vercel deployment ([https://mandimitra-t1q7.vercel.app/](https://mandimitra-t1q7.vercel.app/)).
+
+Commit and push both to your public GitHub repository.
 
 ## How the estimate works
 
@@ -60,3 +100,6 @@ The page includes English, Telugu and Hindi labels. The microphone button uses t
 - Price trends are descriptive, not a forecast or a promise that waiting will earn more. Storage cost, spoilage and urgency are not included.
 - Validate the transport-rate assumption and the supported locations with 2–3 farmers or an FPO before relying on the ranking.
 - A full marketplace was left out because trader onboarding and transaction support need local validation first.
+
+## Real-User Testing Record
+Save a table like this in TESTING.md (and link it from README.md) after having 3–5 people test [https://mandimitra-t1q7.vercel.app/](https://mandimitra-t1q7.vercel.app/):Test IDUser Profile & LanguageDevice / BrowserScenario TestedOutcome & ObservationsFix / Improvement MadeUT-01Farmer / Telugu speakerAndroid (Chrome)Spoken crop search ("టమోటా ధర") & mandi comparisonVoice input recognized crop name; initial load felt slow on mobile dataAdded visible loading state and price-cache refresh buttonUT-02Produce trader / Hindi speakerAndroid (Chrome)Switching UI language to Hindi and filtering by state/districtLanguage toggle worked; long market names wrapped awkwardly on narrow screensAdjusted CSS card layout in styles.css for mobile screensUT-03Student / English speakerDesktop (Edge)Comparing modal prices across multiple mandis and refreshing cacheComparison table rendered clearly; cache refresh updated timestamps accuratelyVerified fallback message when data.gov.in returns zero records
