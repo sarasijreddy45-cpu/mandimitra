@@ -32,7 +32,7 @@ RESOURCE_ID = "9ef84268-d588-465a-a308-a864a43d0070"
 API_URL = f"https://api.data.gov.in/resource/{RESOURCE_ID}"
 RESOURCE_PAGE = "https://www.data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi"
 ROAD_DISTANCE_FACTOR = 1.25  # straight-line distance -> estimated road distance
-MAX_DISTANCE_KM = 300
+MAX_DISTANCE_KM = 300; NEARBY_MANDI_LIMIT = 5
 
 app = FastAPI(title="Mandi Mitra", description="Compare mandi prices after estimated transport cost")
 app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
@@ -498,10 +498,10 @@ def recommendations(
             "transport_cost": round(transport_total),
             "net_total": round(net),
             "net_per_quintal": round(net / quantity, 2),
-            "trend": trend_for(rows),
+            "trend": trend_for(rows), "_distance_exact_km": road_distance,
             "source": source,
         })
-    items.sort(key=lambda item: item["net_total"], reverse=True)
+    items.sort(key=lambda item: item["_distance_exact_km"]); items = items[:NEARBY_MANDI_LIMIT]; items.sort(key=lambda item: (item["net_total"], -item["_distance_exact_km"]), reverse=True); [item.pop("_distance_exact_km", None) for item in items]
     if not items:
         raise HTTPException(status_code=404, detail="No price records found for nearby mandis. Refresh the cache or try another location.")
     best = items[0]
