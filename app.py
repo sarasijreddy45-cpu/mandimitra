@@ -18,6 +18,7 @@ import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
+
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
@@ -33,7 +34,7 @@ RESOURCE_ID = "9ef84268-d588-465a-a308-a864a43d0070"
 API_URL = f"https://api.data.gov.in/resource/{RESOURCE_ID}"
 RESOURCE_PAGE = "https://www.data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi"
 ROAD_DISTANCE_FACTOR = 1.25  # straight-line distance -> estimated road distance
-MAX_DISTANCE_KM = 300; NEARBY_MANDI_LIMIT = 5
+NEARBY_MANDI_LIMIT = 5
 DEMO_FARMER_PHONE = "9999999999"
 DEMO_FARMER_PIN = "123456"
 DEMO_SESSION_TOKEN = "mandi-mitra-shared-demo-session-v1"
@@ -44,16 +45,17 @@ app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
 # Coordinates are approximate market/district centres for this MVP. Add or correct
 # entries after checking with local farmers and mandi operators.
 LOCATIONS: dict[str, dict[str, Any]] = {
-    "Medchal": {"district": "Medchal–Malkajgiri", "state": "Telangana", "lat": 17.6299, "lon": 78.4814},
-    "Hyderabad": {"district": "Hyderabad", "state": "Telangana", "lat": 17.3850, "lon": 78.4867},    "Rangareddy": {"district": "Rangareddy", "state": "Telangana", "lat": 17.2500, "lon": 78.2500},
     "Adilabad": {"district": "Adilabad", "state": "Telangana", "lat": 19.6641, "lon": 78.5320},
     "Bhadradri Kothagudem": {"district": "Bhadradri Kothagudem", "state": "Telangana", "lat": 17.5510, "lon": 80.6190},
     "Hanumakonda": {"district": "Hanumakonda", "state": "Telangana", "lat": 18.0066, "lon": 79.5588},
+    "Hyderabad": {"district": "Hyderabad", "state": "Telangana", "lat": 17.3850, "lon": 78.4867},
     "Jagtial": {"district": "Jagtial", "state": "Telangana", "lat": 18.7947, "lon": 78.9166},
     "Jangaon": {"district": "Jangaon", "state": "Telangana", "lat": 17.7260, "lon": 79.1520},
     "Jayashankar Bhupalpally": {"district": "Jayashankar Bhupalpally", "state": "Telangana", "lat": 18.4300, "lon": 79.8600},
     "Jogulamba Gadwal": {"district": "Jogulamba Gadwal", "state": "Telangana", "lat": 16.2333, "lon": 77.8050},
     "Kamareddy": {"district": "Kamareddy", "state": "Telangana", "lat": 18.3210, "lon": 78.3370},
+    "Karimnagar": {"district": "Karimnagar", "state": "Telangana", "lat": 18.4386, "lon": 79.1288},
+    "Khammam": {"district": "Khammam", "state": "Telangana", "lat": 17.2473, "lon": 80.1514},
     "Kumuram Bheem": {"district": "Kumuram Bheem", "state": "Telangana", "lat": 19.3600, "lon": 79.2800},
     "Mahabubabad": {"district": "Mahabubabad", "state": "Telangana", "lat": 17.5970, "lon": 80.0050},
     "Mahabubnagar": {"district": "Mahabubnagar", "state": "Telangana", "lat": 16.7370, "lon": 78.0080},
@@ -62,21 +64,28 @@ LOCATIONS: dict[str, dict[str, Any]] = {
     "Medchal-Malkajgiri": {"district": "Medchal-Malkajgiri", "state": "Telangana", "lat": 17.6299, "lon": 78.4814},
     "Mulugu": {"district": "Mulugu", "state": "Telangana", "lat": 18.1900, "lon": 79.9400},
     "Nagarkurnool": {"district": "Nagarkurnool", "state": "Telangana", "lat": 16.4800, "lon": 78.3200},
+    "Nalgonda": {"district": "Nalgonda", "state": "Telangana", "lat": 17.0575, "lon": 79.2690},
     "Narayanpet": {"district": "Narayanpet", "state": "Telangana", "lat": 16.7470, "lon": 77.4950},
     "Nirmal": {"district": "Nirmal", "state": "Telangana", "lat": 19.0965, "lon": 78.3440},
+    "Nizamabad": {"district": "Nizamabad", "state": "Telangana", "lat": 18.6725, "lon": 78.0941},
     "Peddapalli": {"district": "Peddapalli", "state": "Telangana", "lat": 18.6150, "lon": 79.3790},
     "Rajanna Sircilla": {"district": "Rajanna Sircilla", "state": "Telangana", "lat": 18.3880, "lon": 78.8100},
+    "Rangareddy": {"district": "Rangareddy", "state": "Telangana", "lat": 17.2500, "lon": 78.2500},
     "Sangareddy": {"district": "Sangareddy", "state": "Telangana", "lat": 17.6230, "lon": 78.0860},
+    "Siddipet": {"district": "Siddipet", "state": "Telangana", "lat": 18.1018, "lon": 78.8520},
     "Suryapet": {"district": "Suryapet", "state": "Telangana", "lat": 17.1400, "lon": 79.6200},
     "Vikarabad": {"district": "Vikarabad", "state": "Telangana", "lat": 17.3380, "lon": 77.9040},
     "Wanaparthy": {"district": "Wanaparthy", "state": "Telangana", "lat": 16.3700, "lon": 78.0600},
-    "Yadadri Bhuvanagiri": {"district": "Yadadri Bhuvanagiri", "state": "Telangana", "lat": 17.5150, "lon": 78.8860},
-    "Siddipet": {"district": "Siddipet", "state": "Telangana", "lat": 18.1018, "lon": 78.8520},
-    "Karimnagar": {"district": "Karimnagar", "state": "Telangana", "lat": 18.4386, "lon": 79.1288},
     "Warangal": {"district": "Warangal", "state": "Telangana", "lat": 17.9689, "lon": 79.5941},
-    "Nalgonda": {"district": "Nalgonda", "state": "Telangana", "lat": 17.0575, "lon": 79.2690},
-    "Khammam": {"district": "Khammam", "state": "Telangana", "lat": 17.2473, "lon": 80.1514},
-    "Nizamabad": {"district": "Nizamabad", "state": "Telangana", "lat": 18.6725, "lon": 78.0941},
+    "Yadadri Bhuvanagiri": {"district": "Yadadri Bhuvanagiri", "state": "Telangana", "lat": 17.5150, "lon": 78.8860},
+}
+
+LOCATION_ALIASES = {
+    "medchal": "Medchal-Malkajgiri",
+    "kumuram bheem asifabad": "Kumuram Bheem",
+    "komaram bheem asifabad": "Kumuram Bheem",
+    "asifabad": "Kumuram Bheem",
+    "yadadri bhongir": "Yadadri Bhuvanagiri",
 }
 
 MANDIS: dict[str, dict[str, Any]] = {
@@ -123,27 +132,29 @@ MANDIS: dict[str, dict[str, Any]] = {
 MARKET_ALIASES = {
     "mahboob manison": "Mahboob Mansion",
     "pavilion ground khammam": "Khammam",
-    "sattupalli ramalayam": "Sattupalli",}
+    "sattupalli ramalayam": "Sattupalli",
+}
 
 CROPS: dict[str, dict[str, Any]] = {
     "tomato": {"label": "Tomato", "api_name": "Tomato"},
     "onion": {"label": "Onion", "api_name": "Onion"},
-    "green_chilli": {"label": "Green chilli", "api_name": "Green Chilli"},
+    "green_chilli": {"label": "Green chilli", "api_name": "Green Chilli", "api_aliases": ["Green Chili", "Green Chilly"]},
     "paddy": {"label": "Paddy", "api_name": "Paddy(Dhan)(Common)"},
     "maize": {"label": "Maize", "api_name": "Maize"},
-    "groundnut": {"label": "Groundnut", "api_name": "Groundnut"},    "turmeric": {"label": "Turmeric", "api_name": "Turmeric"},
-    "cotton": {"label": "Cotton", "api_name": "Cotton", "api_aliases": ["Cotton (Kapas)"]},
-    "red_chilli": {"label": "Red chilli", "api_name": "Chilli Red", "api_aliases": ["Chilli Red", "Chilli Dry"]},
-    "red_gram": {"label": "Red gram", "api_name": "Arhar (Tur/Red Gram)", "api_aliases": ["Arhar (Tur/Red Gram)"]},
-    "green_gram": {"label": "Green gram", "api_name": "Green Gram (Moong)(Whole)", "api_aliases": ["Green Gram", "Moong"]},
-    "black_gram": {"label": "Black gram", "api_name": "Black Gram (Urd Beans)(Whole)", "api_aliases": ["Black Gram", "Urad"]},
-    "soybean": {"label": "Soybean", "api_name": "Soyabean", "api_aliases": ["Soybean", "Soyabean"]},
+    "groundnut": {"label": "Groundnut", "api_name": "Groundnut"},
+    "turmeric": {"label": "Turmeric", "api_name": "Turmeric"},
+    "cotton": {"label": "Cotton", "api_name": "Cotton"},
+    "red_chilli": {"label": "Red chilli", "api_name": "Chilli Red", "api_aliases": ["Red Chilli", "Red Chili", "Dry Chilli"]},
+    "red_gram": {"label": "Red gram", "api_name": "Arhar (Tur/Red Gram)", "api_aliases": ["Red Gram", "Arhar", "Tur"]},
+    "green_gram": {"label": "Green gram", "api_name": "Green Gram (Moong)(Whole)", "api_aliases": ["Green Gram", "Moong", "Green Gram (Moong)"]},
+    "black_gram": {"label": "Black gram", "api_name": "Black Gram (Urd Beans)(Whole)", "api_aliases": ["Black Gram", "Urad", "Black Gram (Urd Beans)"]},
+    "soybean": {"label": "Soybean", "api_name": "Soyabean", "api_aliases": ["Soybean"]},
     "jowar": {"label": "Jowar", "api_name": "Jowar(Sorghum)", "api_aliases": ["Jowar", "Sorghum"]},
     "bajra": {"label": "Bajra", "api_name": "Bajra(Pearl Millet/Cumbu)", "api_aliases": ["Bajra", "Pearl Millet"]},
     "castor": {"label": "Castor seed", "api_name": "Castor Seed", "api_aliases": ["Castor"]},
-    "sesame": {"label": "Sesame", "api_name": "Sesamum(Sesame,Gingelly,Til)", "api_aliases": ["Sesame", "Gingelly", "Til"]},
+    "sesame": {"label": "Sesame", "api_name": "Sesamum(Sesame,Gingelly,Til)", "api_aliases": ["Sesame", "Sesamum", "Gingelly", "Til"]},
     "sunflower": {"label": "Sunflower", "api_name": "Sunflower"},
-    "bengal_gram": {"label": "Bengal gram", "api_name": "Bengal Gram(Gram)(Whole)", "api_aliases": ["Bengal Gram", "Chana"]},
+    "bengal_gram": {"label": "Bengal gram", "api_name": "Bengal Gram(Gram)(Whole)", "api_aliases": ["Bengal Gram", "Chickpea"]},
     "banana": {"label": "Banana", "api_name": "Banana"},
     "mango": {"label": "Mango", "api_name": "Mango"},
     "potato": {"label": "Potato", "api_name": "Potato"},
@@ -155,22 +166,23 @@ ALIASES = {
     "green chilli": "green_chilli", "green chili": "green_chilli", "మిర్చి": "green_chilli", "పచ్చిమిర్చి": "green_chilli", "हरी मिर्च": "green_chilli", "मिर्च": "green_chilli",
     "paddy": "paddy", "rice": "paddy", "వరి": "paddy", "धान": "paddy", "चावल": "paddy",
     "maize": "maize", "corn": "maize", "మొక్కజొన్న": "maize", "मक्का": "maize",
-    "groundnut": "groundnut", "peanut": "groundnut", "వేరుశెనగ": "groundnut", "मूंगफली": "groundnut",    "turmeric": "turmeric", "పసుపు": "turmeric", "हल्दी": "turmeric",
+    "groundnut": "groundnut", "peanut": "groundnut", "వేరుశెనగ": "groundnut", "मूंगफली": "groundnut",
+    "turmeric": "turmeric", "పసుపు": "turmeric", "हल्दी": "turmeric",
     "cotton": "cotton", "పత్తి": "cotton", "कपास": "cotton",
-    "red chilli": "red_chilli", "red chili": "red_chilli", "ఎండుమిర్చి": "red_chilli", "लाल मिर्च": "red_chilli",
-    "red gram": "red_gram", "arhar": "red_gram", "కంది": "red_gram", "अरहर": "red_gram",
-    "green gram": "green_gram", "moong": "green_gram", "పెసలు": "green_gram", "मूंग": "green_gram",
-    "black gram": "black_gram", "urad": "black_gram", "మినుములు": "black_gram", "उड़द": "black_gram",
+    "red chilli": "red_chilli", "red chili": "red_chilli", "chilli red": "red_chilli", "ఎర్ర మిరప": "red_chilli", "ఎండు మిరప": "red_chilli", "लाल मिर्च": "red_chilli",
+    "red gram": "red_gram", "arhar": "red_gram", "tur": "red_gram", "కందులు": "red_gram", "కందిపప్పు": "red_gram", "अरहर": "red_gram", "तूर": "red_gram",
+    "green gram": "green_gram", "moong": "green_gram", "పెసలు": "green_gram", "పెసర": "green_gram", "मूंग": "green_gram",
+    "black gram": "black_gram", "urad": "black_gram", "మినుములు": "black_gram", "మినుము": "black_gram", "उड़द": "black_gram",
     "soybean": "soybean", "soyabean": "soybean", "సోయాబీన్": "soybean", "सोयाबीन": "soybean",
-    "jowar": "jowar", "sorghum": "jowar", "జొన్న": "jowar", "ज्वार": "jowar",
-    "bajra": "bajra", "pearl millet": "bajra", "సజ్జలు": "bajra", "बाजरा": "bajra",
+    "jowar": "jowar", "sorghum": "jowar", "జొన్న": "jowar", "జొన్నలు": "jowar", "ज्वार": "jowar",
+    "bajra": "bajra", "pearl millet": "bajra", "సజ్జ": "bajra", "సజ్జలు": "bajra", "बाजरा": "bajra",
     "castor": "castor", "castor seed": "castor", "ఆముదం": "castor", "अरंडी": "castor",
-    "sesame": "sesame", "gingelly": "sesame", "til": "sesame", "నువ్వులు": "sesame", "तिल": "sesame",
-    "sunflower": "sunflower", "పొద్దుతిరుగుడు": "sunflower", "सूरजमुखी": "sunflower",
-    "bengal gram": "bengal_gram", "chana": "bengal_gram", "శనగలు": "bengal_gram", "चना": "bengal_gram",
-    "banana": "banana", "అరటి": "banana", "केला": "banana",
+    "sesame": "sesame", "sesamum": "sesame", "gingelly": "sesame", "నువ్వులు": "sesame", "తిల": "sesame", "तिल": "sesame",
+    "sunflower": "sunflower", "పొద్దుతిరుగుడు": "sunflower", "సూర్యకాంతి": "sunflower", "सूरजमुखी": "sunflower",
+    "bengal gram": "bengal_gram", "chickpea": "bengal_gram", "శనగలు": "bengal_gram", "శనగ": "bengal_gram", "चना": "bengal_gram",
+    "banana": "banana", "అరటి": "banana", "అరటిపండు": "banana", "केला": "banana",
     "mango": "mango", "మామిడి": "mango", "आम": "mango",
-    "potato": "potato", "బంగాళాదుంప": "potato", "आलू": "potato",
+    "potato": "potato", "బంగాళదుంప": "potato", "ఆలుగడ్డ": "potato", "आलू": "potato",
 }
 
 
@@ -196,6 +208,26 @@ def connect_db() -> sqlite3.Connection:
         key TEXT PRIMARY KEY,
         value TEXT NOT NULL
     )""")
+    db.execute("""CREATE TABLE IF NOT EXISTS farmers (
+        id INTEGER PRIMARY KEY,
+        name TEXT NOT NULL,
+        phone TEXT NOT NULL UNIQUE,
+        pin_salt TEXT NOT NULL,
+        pin_hash TEXT NOT NULL,
+        created_at TEXT NOT NULL
+    )""")
+    db.execute("""CREATE TABLE IF NOT EXISTS farmer_sessions (
+        token_hash TEXT PRIMARY KEY,
+        farmer_id INTEGER NOT NULL,
+        expires_at TEXT NOT NULL,
+        created_at TEXT NOT NULL,
+        FOREIGN KEY(farmer_id) REFERENCES farmers(id) ON DELETE CASCADE
+    )""")
+    db.execute("""CREATE TABLE IF NOT EXISTS farmer_auth_failures (
+        id INTEGER PRIMARY KEY,
+        phone TEXT NOT NULL,
+        attempted_at TEXT NOT NULL
+    )""")
     db.commit()
     return db
 
@@ -208,22 +240,23 @@ def seed_demo_data() -> None:
         "green_chilli": {"Medchal": 3900, "Bowenpally": 4200, "Erragadda": 4050, "Shamirpet": 3850, "Warangal": 4340, "Siddipet": 4150},
         "paddy": {"Medchal": 2250, "Bowenpally": 2290, "Erragadda": 2260, "Shamirpet": 2210, "Warangal": 2330, "Siddipet": 2300},
         "maize": {"Medchal": 2050, "Bowenpally": 2140, "Erragadda": 2090, "Shamirpet": 2000, "Warangal": 2180, "Siddipet": 2120},
-        "groundnut": {"Medchal": 5700, "Bowenpally": 5850, "Erragadda": 5780, "Shamirpet": 5600, "Warangal": 5920, "Siddipet": 5810},        "turmeric": {"Medchal": 6800, "Bowenpally": 7040, "Erragadda": 6950, "Shamirpet": 6700, "Warangal": 7120, "Siddipet": 7010},
-        "cotton": {"Medchal": 7200, "Bowenpally": 7350, "Erragadda": 7280, "Warangal": 7480, "Siddipet": 7400},
-        "red_chilli": {"Medchal": 9200, "Bowenpally": 9600, "Erragadda": 9450, "Warangal": 9900, "Siddipet": 9720},
-        "red_gram": {"Medchal": 6100, "Bowenpally": 6250, "Erragadda": 6180, "Warangal": 6400, "Siddipet": 6320},
-        "green_gram": {"Medchal": 7100, "Bowenpally": 7250, "Erragadda": 7180, "Warangal": 7400, "Siddipet": 7320},
-        "black_gram": {"Medchal": 6800, "Bowenpally": 6950, "Erragadda": 6880, "Warangal": 7100, "Siddipet": 7020},
-        "soybean": {"Medchal": 4300, "Bowenpally": 4450, "Erragadda": 4380, "Warangal": 4600, "Siddipet": 4520},
-        "jowar": {"Medchal": 2850, "Bowenpally": 3000, "Erragadda": 2930, "Warangal": 3150, "Siddipet": 3070},
-        "bajra": {"Medchal": 2400, "Bowenpally": 2550, "Erragadda": 2480, "Warangal": 2700, "Siddipet": 2620},
-        "castor": {"Medchal": 5400, "Bowenpally": 5550, "Erragadda": 5480, "Warangal": 5700, "Siddipet": 5620},
-        "sesame": {"Medchal": 7600, "Bowenpally": 7750, "Erragadda": 7680, "Warangal": 7900, "Siddipet": 7820},
-        "sunflower": {"Medchal": 5900, "Bowenpally": 6050, "Erragadda": 5980, "Warangal": 6200, "Siddipet": 6120},
-        "bengal_gram": {"Medchal": 5200, "Bowenpally": 5350, "Erragadda": 5280, "Warangal": 5500, "Siddipet": 5420},
-        "banana": {"Medchal": 1800, "Bowenpally": 1950, "Erragadda": 1880, "Warangal": 2100, "Siddipet": 2020},
-        "mango": {"Medchal": 3200, "Bowenpally": 3350, "Erragadda": 3280, "Warangal": 3500, "Siddipet": 3420},
-        "potato": {"Medchal": 2100, "Bowenpally": 2250, "Erragadda": 2180, "Warangal": 2400, "Siddipet": 2320},
+        "groundnut": {"Medchal": 5700, "Bowenpally": 5850, "Erragadda": 5780, "Shamirpet": 5600, "Warangal": 5920, "Siddipet": 5810},
+        "turmeric": {"Medchal": 6800, "Bowenpally": 7040, "Erragadda": 6950, "Shamirpet": 6700, "Warangal": 7120, "Siddipet": 7010},
+        "cotton": {"Medchal": 6900, "Bowenpally": 7050, "Erragadda": 6980, "Shamirpet": 6800, "Warangal": 7120, "Siddipet": 7010},
+        "red_chilli": {"Medchal": 9200, "Bowenpally": 9600, "Erragadda": 9450, "Shamirpet": 9000, "Warangal": 9850, "Siddipet": 9500},
+        "red_gram": {"Medchal": 6800, "Bowenpally": 6950, "Erragadda": 6900, "Shamirpet": 6700, "Warangal": 7100, "Siddipet": 7000},
+        "green_gram": {"Medchal": 7200, "Bowenpally": 7400, "Erragadda": 7300, "Shamirpet": 7050, "Warangal": 7500, "Siddipet": 7350},
+        "black_gram": {"Medchal": 7000, "Bowenpally": 7200, "Erragadda": 7100, "Shamirpet": 6850, "Warangal": 7300, "Siddipet": 7150},
+        "soybean": {"Medchal": 4100, "Bowenpally": 4250, "Erragadda": 4180, "Shamirpet": 4000, "Warangal": 4320, "Siddipet": 4220},
+        "jowar": {"Medchal": 2750, "Bowenpally": 2860, "Erragadda": 2800, "Shamirpet": 2670, "Warangal": 2920, "Siddipet": 2840},
+        "bajra": {"Medchal": 2250, "Bowenpally": 2340, "Erragadda": 2290, "Shamirpet": 2180, "Warangal": 2400, "Siddipet": 2320},
+        "castor": {"Medchal": 5350, "Bowenpally": 5520, "Erragadda": 5450, "Shamirpet": 5200, "Warangal": 5600, "Siddipet": 5480},
+        "sesame": {"Medchal": 8900, "Bowenpally": 9200, "Erragadda": 9050, "Shamirpet": 8700, "Warangal": 9400, "Siddipet": 9180},
+        "sunflower": {"Medchal": 5900, "Bowenpally": 6100, "Erragadda": 6000, "Shamirpet": 5750, "Warangal": 6250, "Siddipet": 6080},
+        "bengal_gram": {"Medchal": 5200, "Bowenpally": 5350, "Erragadda": 5280, "Shamirpet": 5050, "Warangal": 5450, "Siddipet": 5320},
+        "banana": {"Medchal": 1850, "Bowenpally": 1980, "Erragadda": 1920, "Shamirpet": 1780, "Warangal": 2050, "Siddipet": 1950},
+        "mango": {"Medchal": 3200, "Bowenpally": 3450, "Erragadda": 3330, "Shamirpet": 3050, "Warangal": 3600, "Siddipet": 3420},
+        "potato": {"Medchal": 1550, "Bowenpally": 1680, "Erragadda": 1620, "Shamirpet": 1480, "Warangal": 1750, "Siddipet": 1650},
     }
     # Small synthetic movements are only for trying the UI; every result carries
     # source=demo and the page shows a prominent sample-data notice.
@@ -310,8 +343,7 @@ def crop_from_official_name(value: str) -> str | None:
     if normalized in {"green chili", "green chilli", "green chilly", "green chillies"}:
         return "green_chilli"
     for crop_id, crop in CROPS.items():
-        official_names = [crop["label"], crop["api_name"]]
-        official_names.extend(crop.get("api_aliases", []))
+        official_names = {crop["label"], crop["api_name"], *crop.get("api_aliases", [])}
         if normalized in {normalized_name(name) for name in official_names}:
             return crop_id
     return None
@@ -417,8 +449,61 @@ def startup() -> None:
     seed_demo_data()
 
 
+def normalize_farmer_phone(value: Any) -> str:
+    phone = re.sub(r"\D", "", str(value or ""))
+    if phone.startswith("91") and len(phone) == 12:
+        phone = phone[2:]
+    if len(phone) != 10 or phone[0] not in "6789":
+        raise HTTPException(status_code=422, detail="Enter a valid 10-digit Indian mobile number.")
+    return phone
+
+
+def hash_farmer_pin(pin: str, salt: bytes | None = None) -> tuple[str, str]:
+    salt = salt or secrets.token_bytes(16)
+    derived = hashlib.pbkdf2_hmac("sha256", pin.encode("utf-8"), salt, 180_000)
+    return salt.hex(), derived.hex()
+
+
+def create_farmer_session(db: sqlite3.Connection, farmer_id: int, request: Request, response: JSONResponse) -> None:
+    now = datetime.now(timezone.utc)
+    token = secrets.token_urlsafe(32)
+    expires_at = (now + timedelta(days=7)).isoformat(timespec="seconds")
+    db.execute("DELETE FROM farmer_sessions WHERE expires_at <= ?", (now.isoformat(timespec="seconds"),))
+    db.execute(
+        "INSERT INTO farmer_sessions(token_hash, farmer_id, expires_at, created_at) VALUES (?, ?, ?, ?)",
+        (hashlib.sha256(token.encode("utf-8")).hexdigest(), farmer_id, expires_at, now.isoformat(timespec="seconds")),
+    )
+    db.commit()
+    response.set_cookie(
+        "farmer_session",
+        token,
+        max_age=7 * 24 * 60 * 60,
+        httponly=True,
+        secure=request.url.scheme == "https",
+        samesite="lax",
+        path="/",
+    )
+
+
+def current_farmer(request: Request) -> dict[str, Any] | None:
+    token = request.cookies.get("farmer_session")
+    if not token:
+        return None
+    if secrets.compare_digest(token, DEMO_SESSION_TOKEN):
+        return {"name": "Demo Farmer", "phone": DEMO_FARMER_PHONE, "demo": True}
+    db = connect_db()
+    row = db.execute(
+        """SELECT farmers.id, farmers.name, farmers.phone
+        FROM farmer_sessions JOIN farmers ON farmers.id = farmer_sessions.farmer_id
+        WHERE farmer_sessions.token_hash = ? AND farmer_sessions.expires_at > ?""",
+        (hashlib.sha256(token.encode("utf-8")).hexdigest(), datetime.now(timezone.utc).isoformat(timespec="seconds")),
+    ).fetchone()
+    db.close()
+    return dict(row) if row else None
+
+
 @app.get("/")
-def index():
+def index() -> RedirectResponse:
     return RedirectResponse(url="/login?next=%2Fmarket", status_code=303)
 
 
@@ -429,6 +514,129 @@ def market(request: Request):
     return FileResponse(ROOT / "static" / "index.html")
 
 
+@app.get("/comparison")
+def comparison_page(request: Request):
+    if not current_farmer(request):
+        destination = "/comparison"
+        if request.url.query:
+            destination += f"?{request.url.query}"
+        login_next = urllib.parse.quote(destination, safe="")
+        return RedirectResponse(url=f"/login?next={login_next}", status_code=303)
+    return FileResponse(ROOT / "static" / "comparison.html")
+
+
+@app.get("/login")
+def login_page() -> FileResponse:
+    return FileResponse(ROOT / "static" / "login.html")
+
+
+@app.post("/api/auth/register")
+async def register_farmer(request: Request) -> JSONResponse:
+    try:
+        payload = await request.json()
+    except Exception:
+        raise HTTPException(status_code=400, detail="Enter your account details and try again.")
+    if not isinstance(payload, dict):
+        raise HTTPException(status_code=400, detail="Enter your account details and try again.")
+    name = str(payload.get("name", "")).strip()[:80]
+    phone = normalize_farmer_phone(payload.get("phone"))
+    pin = str(payload.get("pin", ""))
+    if phone == DEMO_FARMER_PHONE:
+        raise HTTPException(status_code=409, detail="This mobile number is reserved for the shared demo account.")
+    if not name:
+        raise HTTPException(status_code=422, detail="Enter your name.")
+    if not re.fullmatch(r"[0-9]{6}", pin):
+        raise HTTPException(status_code=422, detail="Choose a 6-digit PIN.")
+    salt, pin_hash = hash_farmer_pin(pin)
+    db = connect_db()
+    try:
+        cursor = db.execute(
+            "INSERT INTO farmers(name, phone, pin_salt, pin_hash, created_at) VALUES (?, ?, ?, ?, ?)",
+            (name, phone, salt, pin_hash, datetime.now(timezone.utc).isoformat(timespec="seconds")),
+        )
+    except sqlite3.IntegrityError:
+        db.close()
+        raise HTTPException(status_code=409, detail="An account already uses this mobile number. Sign in instead.")
+    farmer_id = int(cursor.lastrowid)
+    response = JSONResponse({"farmer": {"name": name, "phone": phone}}, status_code=201)
+    create_farmer_session(db, farmer_id, request, response)
+    db.close()
+    return response
+
+
+@app.post("/api/auth/login")
+async def login_farmer(request: Request) -> JSONResponse:
+    try:
+        payload = await request.json()
+    except Exception:
+        raise HTTPException(status_code=400, detail="Enter your mobile number and PIN.")
+    if not isinstance(payload, dict):
+        raise HTTPException(status_code=400, detail="Enter your mobile number and PIN.")
+    phone = normalize_farmer_phone(payload.get("phone"))
+    pin = str(payload.get("pin", ""))
+    if phone == DEMO_FARMER_PHONE and secrets.compare_digest(pin, DEMO_FARMER_PIN):
+        response = JSONResponse({"farmer": {"name": "Demo Farmer", "phone": DEMO_FARMER_PHONE, "demo": True}})
+        response.set_cookie(
+            "farmer_session",
+            DEMO_SESSION_TOKEN,
+            max_age=7 * 24 * 60 * 60,
+            httponly=True,
+            secure=request.url.scheme == "https",
+            samesite="lax",
+            path="/",
+        )
+        return response
+    db = connect_db()
+    now = datetime.now(timezone.utc)
+    db.execute("DELETE FROM farmer_auth_failures WHERE attempted_at <= ?", ((now - timedelta(minutes=15)).isoformat(timespec="seconds"),))
+    failures = db.execute(
+        "SELECT COUNT(*) AS count FROM farmer_auth_failures WHERE phone = ? AND attempted_at > ?",
+        (phone, (now - timedelta(minutes=15)).isoformat(timespec="seconds")),
+    ).fetchone()["count"]
+    if failures >= 8:
+        db.close()
+        raise HTTPException(status_code=429, detail="Too many attempts. Wait 15 minutes and try again.")
+    farmer = db.execute("SELECT * FROM farmers WHERE phone = ?", (phone,)).fetchone()
+    valid = False
+    if farmer and re.fullmatch(r"[0-9]{6}", pin):
+        _, attempted_hash = hash_farmer_pin(pin, bytes.fromhex(farmer["pin_salt"]))
+        valid = secrets.compare_digest(attempted_hash, farmer["pin_hash"])
+    if not valid:
+        db.execute(
+            "INSERT INTO farmer_auth_failures(phone, attempted_at) VALUES (?, ?)",
+            (phone, now.isoformat(timespec="seconds")),
+        )
+        db.commit()
+        db.close()
+        raise HTTPException(status_code=401, detail="Mobile number or PIN is incorrect.")
+    db.execute("DELETE FROM farmer_auth_failures WHERE phone = ?", (phone,))
+    response = JSONResponse({"farmer": {"name": farmer["name"], "phone": farmer["phone"]}})
+    create_farmer_session(db, int(farmer["id"]), request, response)
+    db.close()
+    return response
+
+
+@app.get("/api/auth/me")
+def farmer_session(request: Request) -> dict[str, Any]:
+    farmer = current_farmer(request)
+    if not farmer:
+        raise HTTPException(status_code=401, detail="Sign in to continue.")
+    return {"farmer": farmer}
+
+
+@app.post("/api/auth/logout")
+def logout_farmer(request: Request) -> JSONResponse:
+    token = request.cookies.get("farmer_session")
+    if token:
+        db = connect_db()
+        db.execute("DELETE FROM farmer_sessions WHERE token_hash = ?", (hashlib.sha256(token.encode("utf-8")).hexdigest(),))
+        db.commit()
+        db.close()
+    response = JSONResponse({"message": "Signed out."})
+    response.delete_cookie("farmer_session", httponly=True, secure=request.url.scheme == "https", samesite="lax", path="/")
+    return response
+
+
 @app.get("/api/crops")
 def get_crops() -> list[dict[str, str]]:
     return [{"id": key, "name": crop["label"]} for key, crop in CROPS.items()]
@@ -436,7 +644,7 @@ def get_crops() -> list[dict[str, str]]:
 
 @app.get("/api/locations")
 def get_locations() -> list[dict[str, Any]]:
-    return [{"name": name, **details} for name, details in LOCATIONS.items() if name != "Medchal"]
+    return [{"name": name, **details} for name, details in LOCATIONS.items()]
 
 
 @app.get("/api/status")
@@ -472,7 +680,7 @@ def recommendations(
     longitude: float | None = Query(None, ge=-180, le=180),
 ) -> dict[str, Any]:
     if not current_farmer(request):
-        raise HTTPException(status_code=401, detail="Sign in to continue.")
+        raise HTTPException(status_code=401, detail="Sign in to compare mandi prices.")
     crop_id = ALIASES.get(crop.strip().casefold(), crop.strip().casefold())
     if crop_id not in CROPS:
         raise HTTPException(status_code=422, detail="Choose one of the supported crops.")
@@ -480,11 +688,14 @@ def recommendations(
         raise HTTPException(status_code=422, detail="Both location coordinates are required.")
     if latitude is not None and longitude is not None:
         place_key = "Current device location"
+        place = {"lat": latitude, "lon": longitude}
     else:
-        place_key = next((key for key in LOCATIONS if key.casefold() == location.strip().casefold()), None)
-    if not place_key:
-        raise HTTPException(status_code=422, detail={"message": "Choose a supported village or district centre.", "locations": list(LOCATIONS)})
-    place = {"lat": latitude, "lon": longitude} if latitude is not None and longitude is not None else LOCATIONS[place_key]
+        place_input = location.strip().casefold()
+        place_key = next((key for key in LOCATIONS if key.casefold() == place_input), None)
+        place_key = place_key or LOCATION_ALIASES.get(place_input)
+        if not place_key:
+            raise HTTPException(status_code=422, detail={"message": "Choose a supported village or district centre.", "locations": list(LOCATIONS)})
+        place = LOCATIONS[place_key]
     db = connect_db()
     official_rows = db.execute("SELECT COUNT(*) n FROM prices WHERE crop=? AND source='data.gov.in'", (crop_id,)).fetchone()["n"]
     source = "data.gov.in" if official_rows else "demo"
@@ -499,8 +710,6 @@ def recommendations(
     for mandi, rows in by_market.items():
         market = MANDIS[mandi]
         road_distance = haversine_km(place["lat"], place["lon"], market["lat"], market["lon"]) * ROAD_DISTANCE_FACTOR
-        if road_distance > MAX_DISTANCE_KM:
-            continue
         display_distance_km = round(road_distance)
         latest = rows[-1]
         price = float(latest["modal_price"])
@@ -519,10 +728,17 @@ def recommendations(
             "transport_cost": round(transport_total),
             "net_total": round(net),
             "net_per_quintal": round(net / quantity, 2),
-            "trend": trend_for(rows), "_distance_exact_km": road_distance,
+            "trend": trend_for(rows),
             "source": source,
+            "_distance_exact_km": road_distance,
         })
-    items.sort(key=lambda item: item["_distance_exact_km"]); items = items[:NEARBY_MANDI_LIMIT]; items.sort(key=lambda item: (item["net_total"], -item["_distance_exact_km"]), reverse=True); [item.pop("_distance_exact_km", None) for item in items]
+    # Pick the five nearest markets that have a price for this crop, then rank
+    # those options by net return. Keep exact distance for selection and ties.
+    items.sort(key=lambda item: item["_distance_exact_km"])
+    items = items[:NEARBY_MANDI_LIMIT]
+    items.sort(key=lambda item: (item["net_total"], -item["_distance_exact_km"]), reverse=True)
+    for item in items:
+        item.pop("_distance_exact_km", None)
     if not items:
         raise HTTPException(status_code=404, detail="No price records found for nearby mandis. Refresh the cache or try another location.")
     best = items[0]
@@ -553,146 +769,3 @@ def recommendations(
         "recommendations": items,
     }
 
-
-def farmer_auth_db() -> sqlite3.Connection:
-    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
-    db = sqlite3.connect(DB_PATH)
-    db.row_factory = sqlite3.Row
-    db.execute("CREATE TABLE IF NOT EXISTS farmers (id INTEGER PRIMARY KEY, name TEXT NOT NULL, phone TEXT NOT NULL UNIQUE, pin_salt TEXT NOT NULL, pin_hash TEXT NOT NULL, created_at TEXT NOT NULL)")
-    db.execute("CREATE TABLE IF NOT EXISTS farmer_sessions (token_hash TEXT PRIMARY KEY, farmer_id INTEGER NOT NULL, expires_at TEXT NOT NULL, created_at TEXT NOT NULL)")
-    db.execute("CREATE TABLE IF NOT EXISTS farmer_auth_failures (id INTEGER PRIMARY KEY, phone TEXT NOT NULL, attempted_at TEXT NOT NULL)")
-    db.commit()
-    return db
-
-
-def normalize_farmer_phone(value: Any) -> str:
-    phone = re.sub(r"\D", "", str(value or ""))
-    if phone.startswith("91") and len(phone) == 12:
-        phone = phone[2:]
-    if len(phone) != 10 or phone[0] not in "6789":
-        raise HTTPException(status_code=422, detail="Enter a valid 10-digit Indian mobile number.")
-    return phone
-
-
-def hash_farmer_pin(pin: str, salt: bytes | None = None) -> tuple[str, str]:
-    salt = salt or secrets.token_bytes(16)
-    derived = hashlib.pbkdf2_hmac("sha256", pin.encode("utf-8"), salt, 180_000)
-    return salt.hex(), derived.hex()
-
-
-def create_farmer_session(db: sqlite3.Connection, farmer_id: int, request: Request, response: JSONResponse) -> None:
-    now = datetime.now(timezone.utc)
-    token = secrets.token_urlsafe(32)
-    expires_at = (now + timedelta(days=7)).isoformat(timespec="seconds")
-    db.execute("DELETE FROM farmer_sessions WHERE expires_at <= ?", (now.isoformat(timespec="seconds"),))
-    db.execute("INSERT INTO farmer_sessions(token_hash, farmer_id, expires_at, created_at) VALUES (?, ?, ?, ?)", (hashlib.sha256(token.encode("utf-8")).hexdigest(), farmer_id, expires_at, now.isoformat(timespec="seconds")))
-    db.commit()
-    response.set_cookie("farmer_session", token, max_age=604800, httponly=True, secure=request.url.scheme == "https", samesite="lax", path="/")
-
-
-def current_farmer(request: Request) -> dict[str, Any] | None:
-    token = request.cookies.get("farmer_session")
-    if not token:
-        return None
-    if secrets.compare_digest(token, DEMO_SESSION_TOKEN):
-        return {"name": "Demo Farmer", "phone": DEMO_FARMER_PHONE, "demo": True}
-    db = farmer_auth_db()
-    row = db.execute("SELECT farmers.id, farmers.name, farmers.phone FROM farmer_sessions JOIN farmers ON farmers.id = farmer_sessions.farmer_id WHERE farmer_sessions.token_hash = ? AND farmer_sessions.expires_at > ?", (hashlib.sha256(token.encode("utf-8")).hexdigest(), datetime.now(timezone.utc).isoformat(timespec="seconds"))).fetchone()
-    db.close()
-    return dict(row) if row else None
-
-
-@app.get("/login")
-def login_page() -> FileResponse:
-    return FileResponse(ROOT / "static" / "login.html")
-
-
-@app.post("/api/auth/register")
-async def register_farmer(request: Request) -> JSONResponse:
-    try:
-        payload = await request.json()
-    except Exception:
-        raise HTTPException(status_code=400, detail="Enter your account details and try again.")
-    if not isinstance(payload, dict):
-        raise HTTPException(status_code=400, detail="Enter your account details and try again.")
-    name = str(payload.get("name", "")).strip()[:80]
-    phone = normalize_farmer_phone(payload.get("phone"))
-    pin = str(payload.get("pin", ""))
-    if phone == DEMO_FARMER_PHONE:
-        raise HTTPException(status_code=409, detail="This mobile number is reserved for the shared demo account.")
-    if not name:
-        raise HTTPException(status_code=422, detail="Enter your name.")
-    if not re.fullmatch(r"[0-9]{6}", pin):
-        raise HTTPException(status_code=422, detail="Choose a 6-digit PIN.")
-    salt, pin_hash = hash_farmer_pin(pin)
-    db = farmer_auth_db()
-    try:
-        cursor = db.execute("INSERT INTO farmers(name, phone, pin_salt, pin_hash, created_at) VALUES (?, ?, ?, ?, ?)", (name, phone, salt, pin_hash, datetime.now(timezone.utc).isoformat(timespec="seconds")))
-    except sqlite3.IntegrityError:
-        db.close()
-        raise HTTPException(status_code=409, detail="An account already uses this mobile number. Sign in instead.")
-    response = JSONResponse({"farmer": {"name": name, "phone": phone}}, status_code=201)
-    create_farmer_session(db, int(cursor.lastrowid), request, response)
-    db.close()
-    return response
-
-
-@app.post("/api/auth/login")
-async def login_farmer(request: Request) -> JSONResponse:
-    try:
-        payload = await request.json()
-    except Exception:
-        raise HTTPException(status_code=400, detail="Enter your mobile number and PIN.")
-    if not isinstance(payload, dict):
-        raise HTTPException(status_code=400, detail="Enter your mobile number and PIN.")
-    phone = normalize_farmer_phone(payload.get("phone"))
-    pin = str(payload.get("pin", ""))
-    db = farmer_auth_db()
-    now = datetime.now(timezone.utc)
-    cutoff = (now - timedelta(minutes=15)).isoformat(timespec="seconds")
-    db.execute("DELETE FROM farmer_auth_failures WHERE attempted_at <= ?", (cutoff,))
-    failures = db.execute("SELECT COUNT(*) AS count FROM farmer_auth_failures WHERE phone = ? AND attempted_at > ?", (phone, cutoff)).fetchone()["count"]
-    if phone == DEMO_FARMER_PHONE and secrets.compare_digest(pin, DEMO_FARMER_PIN):
-        db.close()
-        response = JSONResponse({"farmer": {"name": "Demo Farmer", "phone": DEMO_FARMER_PHONE, "demo": True}})
-        response.set_cookie("farmer_session", DEMO_SESSION_TOKEN, max_age=604800, httponly=True, secure=request.url.scheme == "https", samesite="lax", path="/")
-        return response
-    if failures >= 8:
-        db.close()
-        raise HTTPException(status_code=429, detail="Too many attempts. Wait 15 minutes and try again.")
-    farmer = db.execute("SELECT * FROM farmers WHERE phone = ?", (phone,)).fetchone()
-    valid = False
-    if farmer and re.fullmatch(r"[0-9]{6}", pin):
-        _, attempted_hash = hash_farmer_pin(pin, bytes.fromhex(farmer["pin_salt"]))
-        valid = secrets.compare_digest(attempted_hash, farmer["pin_hash"])
-    if not valid:
-        db.execute("INSERT INTO farmer_auth_failures(phone, attempted_at) VALUES (?, ?)", (phone, now.isoformat(timespec="seconds")))
-        db.commit()
-        db.close()
-        raise HTTPException(status_code=401, detail="Mobile number or PIN is incorrect.")
-    db.execute("DELETE FROM farmer_auth_failures WHERE phone = ?", (phone,))
-    response = JSONResponse({"farmer": {"name": farmer["name"], "phone": farmer["phone"]}})
-    create_farmer_session(db, int(farmer["id"]), request, response)
-    db.close()
-    return response
-
-
-@app.get("/api/auth/me")
-def farmer_session(request: Request) -> dict[str, Any]:
-    farmer = current_farmer(request)
-    if not farmer:
-        raise HTTPException(status_code=401, detail="Sign in to continue.")
-    return {"farmer": farmer}
-
-
-@app.post("/api/auth/logout")
-def logout_farmer(request: Request) -> JSONResponse:
-    token = request.cookies.get("farmer_session")
-    if token:
-        db = farmer_auth_db()
-        db.execute("DELETE FROM farmer_sessions WHERE token_hash = ?", (hashlib.sha256(token.encode("utf-8")).hexdigest(),))
-        db.commit()
-        db.close()
-    response = JSONResponse({"message": "Signed out."})
-    response.delete_cookie("farmer_session", httponly=True, secure=request.url.scheme == "https", samesite="lax", path="/")
-    return response
