@@ -19,7 +19,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 from fastapi import FastAPI, HTTPException, Query, Request
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from dotenv import load_dotenv
 
@@ -418,7 +418,9 @@ def startup() -> None:
 
 
 @app.get("/")
-def index() -> FileResponse:
+def index(request: Request):
+    if not current_farmer(request):
+        return RedirectResponse(url="/login?next=%2F", status_code=303)
     return FileResponse(ROOT / "static" / "index.html")
 
 
@@ -456,6 +458,7 @@ def refresh() -> dict[str, Any]:
 
 @app.get("/api/recommendations")
 def recommendations(
+    request: Request,
     crop: str = Query(...),
     quantity: float = Query(..., gt=0, le=10000),
     location: str = Query(...),
@@ -463,6 +466,8 @@ def recommendations(
     latitude: float | None = Query(None, ge=-90, le=90),
     longitude: float | None = Query(None, ge=-180, le=180),
 ) -> dict[str, Any]:
+    if not current_farmer(request):
+        raise HTTPException(status_code=401, detail="Sign in to continue.")
     crop_id = ALIASES.get(crop.strip().casefold(), crop.strip().casefold())
     if crop_id not in CROPS:
         raise HTTPException(status_code=422, detail="Choose one of the supported crops.")
