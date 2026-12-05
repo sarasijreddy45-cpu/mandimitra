@@ -14,7 +14,7 @@
         <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M19.5 4.5c-6.3.2-11.4 2.6-13.2 6.9-1.2 2.8.1 5.8 2.9 5.8 5.2 0 9.8-5.2 10.3-12.7Z"/><path d="M4.4 20.2c3.6-4.5 7.4-7.6 12.1-10.8M9.8 14.2l-.2-3.5m4.3.5 3.1.1"/></svg></span>
         <span><strong>Mandi Mitra</strong><small data-i18n="tagline">Your crop. Your best market.</small></span>
       </a>
-      <label class="language-wrap"><span class="sr-only" data-i18n="language">Language</span>
+      <a class="login-link" href="/login" data-i18n="farmerLogin">Farmer sign in</a><label class="language-wrap"><span class="sr-only" data-i18n="language">Language</span>
         <select id="language" aria-label="Language">
           <option value="en">English</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option>
         </select>
@@ -35,7 +35,7 @@
         <div class="section-heading"><span class="step">01</span><div><h2 data-i18n="detailsTitle">Your harvest details</h2><p data-i18n="detailsHelp">A quick estimate, made for your journey.</p></div></div>
         <div class="field-grid">
           <label class="field crop-field"><span data-i18n="cropLabel">What are you selling?</span>
-            <select id="crop" name="crop" required>
+            <input id="crop-search" type="search" list="crop-suggestions" autocomplete="off" required aria-label="Search agricultural products" data-i18n-placeholder="cropSearchPlaceholder" placeholder="Search products…"><datalist id="crop-suggestions"></datalist><select id="crop" name="crop" hidden aria-hidden="true" tabindex="-1">
               <option value="tomato">Tomato / టమాటా / टमाटर</option>
               <option value="onion">🧅 Onion / ఉల్లిపాయ / प्याज</option>
               <option value="green_chilli">🌶 Green chilli / పచ్చిమిర్చి / हरी मिर्च</option>
