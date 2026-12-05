@@ -34,6 +34,9 @@ API_URL = f"https://api.data.gov.in/resource/{RESOURCE_ID}"
 RESOURCE_PAGE = "https://www.data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi"
 ROAD_DISTANCE_FACTOR = 1.25  # straight-line distance -> estimated road distance
 MAX_DISTANCE_KM = 300; NEARBY_MANDI_LIMIT = 5
+DEMO_FARMER_PHONE = "9999999999"
+DEMO_FARMER_PIN = "123456"
+DEMO_SESSION_TOKEN = "mandi-mitra-shared-demo-session-v1"
 
 app = FastAPI(title="Mandi Mitra", description="Compare mandi prices after estimated transport cost")
 app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
@@ -457,14 +460,21 @@ def recommendations(
     quantity: float = Query(..., gt=0, le=10000),
     location: str = Query(...),
     transport_rate: float = Query(1.5, ge=0, le=100),
+    latitude: float | None = Query(None, ge=-90, le=90),
+    longitude: float | None = Query(None, ge=-180, le=180),
 ) -> dict[str, Any]:
     crop_id = ALIASES.get(crop.strip().casefold(), crop.strip().casefold())
     if crop_id not in CROPS:
         raise HTTPException(status_code=422, detail="Choose one of the supported crops.")
-    place_key = next((key for key in LOCATIONS if key.casefold() == location.strip().casefold()), None)
+    if (latitude is None) != (longitude is None):
+        raise HTTPException(status_code=422, detail="Both location coordinates are required.")
+    if latitude is not None and longitude is not None:
+        place_key = "Current device location"
+    else:
+        place_key = next((key for key in LOCATIONS if key.casefold() == location.strip().casefold()), None)
     if not place_key:
         raise HTTPException(status_code=422, detail={"message": "Choose a supported village or district centre.", "locations": list(LOCATIONS)})
-    place = LOCATIONS[place_key]
+    place = {"lat": latitude, "lon": longitude} if latitude is not None and longitude is not None else LOCATIONS[place_key]
     db = connect_db()
     official_rows = db.execute("SELECT COUNT(*) n FROM prices WHERE crop=? AND source='data.gov.in'", (crop_id,)).fetchone()["n"]
     source = "data.gov.in" if official_rows else "demo"
@@ -526,7 +536,7 @@ def recommendations(
         "location": place_key,
         "transport_rate": transport_rate,
         "transport_rate_unit": "₹/km/quintal",
-        "distance_method": "Estimated road distance (straight-line distance × 1.25)",
+        "distance_method": "Estimated road distance from device coordinates (straight-line distance × 1.25)" if latitude is not None else "Estimated road distance from district centre (straight-line distance × 1.25)",
         "source": source,
         "data_as_of": max(item["price_date"] for item in items),
         "signal": {"code": signal_code, "text": signal, "market": best["mandi"]},
@@ -574,6 +584,8 @@ def current_farmer(request: Request) -> dict[str, Any] | None:
     token = request.cookies.get("farmer_session")
     if not token:
         return None
+    if secrets.compare_digest(token, DEMO_SESSION_TOKEN):
+        return {"name": "Demo Farmer", "phone": DEMO_FARMER_PHONE, "demo": True}
     db = farmer_auth_db()
     row = db.execute("SELECT farmers.id, farmers.name, farmers.phone FROM farmer_sessions JOIN farmers ON farmers.id = farmer_sessions.farmer_id WHERE farmer_sessions.token_hash = ? AND farmer_sessions.expires_at > ?", (hashlib.sha256(token.encode("utf-8")).hexdigest(), datetime.now(timezone.utc).isoformat(timespec="seconds"))).fetchone()
     db.close()
@@ -596,6 +608,8 @@ async def register_farmer(request: Request) -> JSONResponse:
     name = str(payload.get("name", "")).strip()[:80]
     phone = normalize_farmer_phone(payload.get("phone"))
     pin = str(payload.get("pin", ""))
+    if phone == DEMO_FARMER_PHONE:
+        raise HTTPException(status_code=409, detail="This mobile number is reserved for the shared demo account.")
     if not name:
         raise HTTPException(status_code=422, detail="Enter your name.")
     if not re.fullmatch(r"[0-9]{6}", pin):
@@ -628,6 +642,11 @@ async def login_farmer(request: Request) -> JSONResponse:
     cutoff = (now - timedelta(minutes=15)).isoformat(timespec="seconds")
     db.execute("DELETE FROM farmer_auth_failures WHERE attempted_at <= ?", (cutoff,))
     failures = db.execute("SELECT COUNT(*) AS count FROM farmer_auth_failures WHERE phone = ? AND attempted_at > ?", (phone, cutoff)).fetchone()["count"]
+    if phone == DEMO_FARMER_PHONE and secrets.compare_digest(pin, DEMO_FARMER_PIN):
+        db.close()
+        response = JSONResponse({"farmer": {"name": "Demo Farmer", "phone": DEMO_FARMER_PHONE, "demo": True}})
+        response.set_cookie("farmer_session", DEMO_SESSION_TOKEN, max_age=604800, httponly=True, secure=request.url.scheme == "https", samesite="lax", path="/")
+        return response
     if failures >= 8:
         db.close()
         raise HTTPException(status_code=429, detail="Too many attempts. Wait 15 minutes and try again.")
