@@ -28,7 +28,62 @@ async function loadLocations() {
     const select = $("location"); const selected = select.value; [...locations].sort((a, b) => a.name.localeCompare(b.name)).forEach((item) => { if (!Array.from(select.options).some((option) => option.value === item.name)) select.add(new Option(`${item.district} · ${item.state}`, item.name)); }); if (Array.from(select.options).some((option) => option.value === selected)) select.value = selected;
   } catch (_) { /* The default Medchal value still works if this list cannot load. */ }
 }function setCrop(cropId){const crop=$("crop");const option=Array.from(crop.options).find((item)=>item.value===cropId);if(!option)return;crop.value=cropId;const search=$("crop-search");search.value=option.textContent.trim();search.setCustomValidity("");}
-function initializeCropSearch(){const crop=$("crop");const search=$("crop-search");const suggestions=$("crop-suggestions");Array.from(crop.options).forEach((option)=>{const item=document.createElement("option");item.value=option.textContent.trim();suggestions.appendChild(item);});setCrop(crop.value);const sync=()=>{const value=search.value.trim().toLocaleLowerCase();const options=Array.from(crop.options);const exact=options.find((option)=>option.textContent.trim().toLocaleLowerCase()===value||option.value.toLocaleLowerCase()===value);const matches=value?options.filter((option)=>option.textContent.trim().toLocaleLowerCase().includes(value)||option.value.toLocaleLowerCase().includes(value)):[];const match=exact||(matches.length===1?matches[0]:null);crop.value=match?match.value:"";search.setCustomValidity(match?"":t("cropPickError"));};search.addEventListener("input",sync);search.addEventListener("change",sync);$("crop-picker-toggle").addEventListener("click",()=>{search.focus();if(typeof search.showPicker==="function"){try{search.showPicker();}catch{search.click();}}else{search.click();}});}
+function initializeCropSearch(){
+  const crop=$("crop");
+  const search=$("crop-search");
+  const menu=$("crop-options");
+  const toggle=$("crop-picker-toggle");
+  setCrop(crop.value);
+  const sourceOptions=Array.from(crop.options);
+  const setExpanded=(expanded)=>{
+    menu.hidden=!expanded;
+    toggle.setAttribute("aria-expanded",String(expanded));
+    search.setAttribute("aria-expanded",String(expanded));
+  };
+  const closeMenu=()=>setExpanded(false);
+  const renderOptions=()=>{
+    const query=search.value.trim().toLocaleLowerCase();
+    const matches=sourceOptions.filter((option)=>!query||option.textContent.trim().toLocaleLowerCase().includes(query)||option.value.toLocaleLowerCase().includes(query));
+    menu.replaceChildren();
+    matches.forEach((option)=>{
+      const item=document.createElement("button");
+      item.type="button";
+      item.className="crop-option";
+      item.setAttribute("role","option");
+      item.setAttribute("aria-selected",String(option.value===crop.value));
+      item.textContent=option.textContent.trim();
+      item.addEventListener("mousedown",(event)=>event.preventDefault());
+      item.addEventListener("click",()=>{setCrop(option.value);closeMenu();search.focus();});
+      menu.appendChild(item);
+    });
+    setExpanded(matches.length>0);
+  };
+  const syncSelection=()=>{
+    const value=search.value.trim().toLocaleLowerCase();
+    const exact=sourceOptions.find((option)=>option.textContent.trim().toLocaleLowerCase()===value||option.value.toLocaleLowerCase()===value);
+    const matches=value?sourceOptions.filter((option)=>option.textContent.trim().toLocaleLowerCase().includes(value)||option.value.toLocaleLowerCase().includes(value)):[];
+    const match=exact||(matches.length===1?matches[0]:null);
+    crop.value=match?match.value:"";
+    search.setCustomValidity(match?"":t("cropPickError"));
+  };
+  search.addEventListener("input",()=>{syncSelection();renderOptions();});
+  search.addEventListener("change",syncSelection);
+  search.addEventListener("focus",renderOptions);
+  search.addEventListener("blur",()=>window.setTimeout(closeMenu,120));
+  search.addEventListener("keydown",(event)=>{
+    if(event.key==="Escape"){closeMenu();return;}
+    if(event.key==="ArrowDown"){
+      if(menu.hidden)renderOptions();
+      const first=menu.querySelector(".crop-option");
+      if(first){event.preventDefault();first.focus();}
+    }
+  });
+  toggle.addEventListener("click",()=>{
+    if(!menu.hidden){closeMenu();return;}
+    renderOptions();
+    search.focus();
+  });
+}
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (ch) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "'":"&#39;"}[ch]));
 }
