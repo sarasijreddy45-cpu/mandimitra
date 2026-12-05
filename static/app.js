@@ -14,7 +14,14 @@ const translations = {
     farmerLogin: "Farmer sign in",
     marketHome: "Market home",
     quantityLabel: "How much?",
-    locationLabel: "Your village or district",
+    stateLabel: "State / union territory",
+    districtLabel: "District",
+    villageLabel: "Village (optional)",
+    chooseState: "Choose a state or union territory",
+    chooseDistrict: "Choose a district",
+    villageSearchPlaceholder: "Search villages…",
+    chooseVillage: "Choose a village (optional)",
+    marketCoverage: "Mandi prices are currently available for Telangana and nearby Andhra Pradesh markets.",
     detectLocation: "Use my location",
     currentLocation: "My current location",
     locating: "Finding your location…",
@@ -24,7 +31,7 @@ const translations = {
     locationFailed: "Could not detect your location. Select a district or try again.",
     transportLabel: "Transport cost estimate",
     voice: "Speak details",
-    distanceNote: "Use GPS for a location-based estimate, or choose a district centre. GPS coordinates are only used for this comparison.",
+    distanceNote: "Use GPS for a location-based estimate. District and village choices use an approximate district centre; GPS coordinates are only used for this comparison.",
     compare: "Compare mandis",
     rankedEyebrow: "YOUR MARKETS",
     rankedTitle: "5 nearest mandis, ranked by net return",
@@ -76,7 +83,14 @@ const translations = {
     farmerLogin: "రైతు లాగిన్",
     marketHome: "మార్కెట్ హోమ్",
     quantityLabel: "ఎంత పరిమాణం?",
-    locationLabel: "మీ గ్రామం లేదా జిల్లా",
+    stateLabel: "రాష్ట్రం / కేంద్రపాలిత ప్రాంతం",
+    districtLabel: "జిల్లా",
+    villageLabel: "గ్రామం (ఐచ్ఛికం)",
+    chooseState: "రాష్ట్రం లేదా కేంద్రపాలిత ప్రాంతాన్ని ఎంచుకోండి",
+    chooseDistrict: "జిల్లాను ఎంచుకోండి",
+    villageSearchPlaceholder: "గ్రామాల కోసం వెతకండి…",
+    chooseVillage: "గ్రామాన్ని ఎంచుకోండి (ఐచ్ఛికం)",
+    marketCoverage: "ప్రస్తుతం తెలంగాణ, సమీప ఆంధ్రప్రదేశ్ మార్కెట్ల ధరలు మాత్రమే అందుబాటులో ఉన్నాయి.",
     detectLocation: "నా స్థానాన్ని గుర్తించు",
     currentLocation: "ప్రస్తుత స్థానం",
     locating: "మీ స్థానాన్ని గుర్తిస్తోంది…",
@@ -86,7 +100,7 @@ const translations = {
     locationFailed: "మీ స్థానం గుర్తించలేకపోయాం. జిల్లాను ఎంచుకోండి లేదా మళ్లీ ప్రయత్నించండి.",
     transportLabel: "రవాణా ఖర్చు అంచనా",
     voice: "మాట్లాడి చెప్పండి",
-    distanceNote: "GPSతో మీ స్థానం ఆధారంగా అంచనా పొందండి లేదా జిల్లా కేంద్రాన్ని ఎంచుకోండి. GPS వివరాలు ఈ పోలికకే ఉపయోగిస్తాం.",
+    distanceNote: "స్థాన అంచనా కోసం GPS వాడండి. జిల్లా లేదా గ్రామ ఎంపికకు జిల్లా కేంద్రం సుమారు స్థానంగా వాడతాం; GPS వివరాలు ఈ పోలికకే ఉపయోగిస్తాం.",
     compare: "మార్కెట్లను పోల్చండి",
     rankedEyebrow: "మీ మార్కెట్లు",
     rankedTitle: "సమీపంలోని 5 మార్కెట్లు · నికర ఆదాయం ఆధారంగా",
@@ -138,7 +152,14 @@ const translations = {
     farmerLogin: "किसान लॉग इन",
     marketHome: "मंडी होम",
     quantityLabel: "कितनी मात्रा?",
-    locationLabel: "आपका गाँव या ज़िला",
+    stateLabel: "राज्य / केंद्र शासित प्रदेश",
+    districtLabel: "ज़िला",
+    villageLabel: "गाँव (वैकल्पिक)",
+    chooseState: "राज्य या केंद्र शासित प्रदेश चुनें",
+    chooseDistrict: "ज़िला चुनें",
+    villageSearchPlaceholder: "गाँव खोजें…",
+    chooseVillage: "गाँव चुनें (वैकल्पिक)",
+    marketCoverage: "अभी तेलंगाना और पास के आंध्र प्रदेश के मंडी भाव उपलब्ध हैं।",
     detectLocation: "मेरी जगह पता करें",
     currentLocation: "वर्तमान जगह",
     locating: "आपकी जगह पता की जा रही है…",
@@ -148,7 +169,7 @@ const translations = {
     locationFailed: "आपकी जगह नहीं मिल सकी। ज़िला चुनें या फिर कोशिश करें।",
     transportLabel: "ढुलाई खर्च का अनुमान",
     voice: "बोलकर बताएं",
-    distanceNote: "जगह के आधार पर अनुमान के लिए GPS इस्तेमाल करें या ज़िला केंद्र चुनें। GPS जानकारी सिर्फ़ इस तुलना के लिए इस्तेमाल होगी।",
+    distanceNote: "जगह का अनुमान पाने के लिए GPS इस्तेमाल करें। ज़िला या गाँव चुनने पर ज़िला केंद्र का अनुमान इस्तेमाल होगा; GPS जानकारी सिर्फ़ इस तुलना के लिए इस्तेमाल होगी।",
     compare: "मंडियों की तुलना करें",
     rankedEyebrow: "आपकी मंडियां",
     rankedTitle: "पास की 5 मंडियां · शुद्ध लाभ के अनुसार",
@@ -192,6 +213,23 @@ let lastResult = null;
 let currentCoordinates = null;
 let locationMessageKey = null;
 let locationMessageIsError = false;
+let locationDirectory = { states: [], districts: [] };
+let villageOptions = [];
+const stateLanguageDefaults = {
+  "2": "hi",
+  "4": "hi",
+  "5": "hi",
+  "6": "hi",
+  "7": "hi",
+  "8": "hi",
+  "9": "hi",
+  "10": "hi",
+  "20": "hi",
+  "22": "hi",
+  "23": "hi",
+  "28": "te",
+  "36": "te"
+};
 const $ = (id) => document.getElementById(id);
 const fmtMoney = (value) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(value);
 const t = (key) => translations[currentLanguage][key] || translations.en[key] || key;
@@ -205,8 +243,9 @@ function applyTranslations() {
     const value = translations[currentLanguage][node.dataset.i18nPlaceholder];
     if (value) node.setAttribute("placeholder", value);
   });
-  const gpsOption = $("gps-location-option");
-  if (gpsOption) gpsOption.textContent = t("currentLocation");
+  if ($("state")?.options.length) $("state").options[0].textContent = t("chooseState");
+  if ($("district")?.options.length) $("district").options[0].textContent = t("chooseDistrict");
+  if ($("village-select")?.options.length) $("village-select").options[0].textContent = t("chooseVillage");
   const locationButton = $("detect-location");
   if (locationButton && !locationButton.disabled) {
     locationButton.querySelector("span:last-child").textContent = t("detectLocation");
@@ -220,29 +259,136 @@ function applyTranslations() {
 
 function setLanguage(language) {
   currentLanguage = translations[language] ? language : "en";
+  if ($("language").value !== currentLanguage) $("language").value = currentLanguage;
   document.documentElement.lang = currentLanguage === "te" ? "te" : currentLanguage === "hi" ? "hi" : "en";
   applyTranslations();
   if (lastResult) renderResults(lastResult);
 }
 
-async function loadLocations() {
+function languageForState(stateCode) {
+  return stateLanguageDefaults[stateCode] || "en";
+}
+
+function normalizedPlace(value) {
+  return String(value || "").toLocaleLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+}
+
+function syncLocationValue() {
+  const district = locationDirectory.districts.find((item) => item.code === $("district").value);
+  const village = villageOptions.find((item) => item.code === $("village-select").value);
+  $("location").value = currentCoordinates ? "__gps__" : village?.name || district?.name || "";
+}
+
+function clearDetectedLocation() {
+  currentCoordinates = null;
+  locationMessageKey = null;
+  $("location-status").hidden = true;
+  syncLocationValue();
+}
+
+function populateVillageSelect() {
+  const select = $("village-select");
+  const query = normalizedPlace($("village-filter").value);
+  const selectedCode = select.value;
+  const matches = villageOptions.filter((village) =>
+    !query || [village.name, village.localName, village.subdistrict].some((value) => normalizedPlace(value).includes(query))
+  );
+  select.replaceChildren(new Option(t("chooseVillage"), ""));
+  matches.forEach((village) => {
+    const label = [village.name, village.localName].filter(Boolean).join(" · ");
+    const option = new Option(label, village.code);
+    if (village.subdistrict) option.label = `${label} · ${village.subdistrict}`;
+    select.add(option);
+  });
+  if (matches.some((village) => village.code === selectedCode)) select.value = selectedCode;
+}
+
+function selectedVillage() {
+  return villageOptions.find((item) => item.code === $("village-select").value) || null;
+}
+
+async function loadVillageOptions() {
+  const stateCode = $("state").value;
+  const districtCode = $("district").value;
+  const isVillageState = stateCode === "28" || stateCode === "36";
+  const picker = $("village-picker");
+  const search = $("village-filter");
+  const select = $("village-select");
+  picker.hidden = !isVillageState || !districtCode;
+  search.value = "";
+  select.replaceChildren(new Option(t("chooseVillage"), ""));
+  villageOptions = [];
+  syncLocationValue();
+  if (!isVillageState || !districtCode) return;
+  try {
+    const params = new URLSearchParams({ state_code: stateCode, district_code: districtCode });
+    const response = await fetch(`/api/villages?${params}`);
+    if (!response.ok) return;
+    villageOptions = await response.json();
+    populateVillageSelect();
+  } catch (_) {
+    villageOptions = [];
+  }
+}
+
+async function populateDistricts(stateCode, preferredDistrictCode = "") {
+  const districtPicker = $("district-picker");
+  const districtSelect = $("district");
+  const hasState = locationDirectory.states.some((item) => item.code === stateCode);
+  const districts = locationDirectory.districts
+    .filter((item) => item.stateCode === stateCode)
+    .sort((a, b) => a.name.localeCompare(b.name));
+  districtPicker.hidden = !hasState;
+  districtSelect.disabled = !hasState;
+  districtSelect.replaceChildren(new Option(t("chooseDistrict"), ""));
+  districts.forEach((item) => districtSelect.add(new Option(item.name, item.code)));
+  districtSelect.value = districts.some((item) => item.code === preferredDistrictCode)
+    ? preferredDistrictCode
+    : "";
+  await loadVillageOptions();
+}
+
+async function selectDistrictByName(name) {
+  if (!locationDirectory.districts.length) return;
+  const district = locationDirectory.districts.find((item) => normalizedPlace(item.name) === normalizedPlace(name));
+  if (!district) return;
+  $("state").value = district.stateCode;
+  setLanguage(languageForState(district.stateCode));
+  await populateDistricts(district.stateCode, district.code);
+  clearDetectedLocation();
+}
+
+async function loadLocations(initialSearch = new URLSearchParams(window.location.search)) {
   try {
     const response = await fetch("/api/locations");
-    const locations = await response.json();
-    const select = $("location");
-    const selected = select.value;
-    [...locations]
-      .sort((a, b) => a.name.localeCompare(b.name))
-      .forEach((item) => {
-        if (!Array.from(select.options).some((option) => option.value === item.name)) {
-          select.add(new Option(`${item.district} · ${item.state}`, item.name));
-        }
-      });
-    if (Array.from(select.options).some((option) => option.value === selected)) {
-      select.value = selected;
+    locationDirectory = await response.json();
+    const stateSelect = $("state");
+    stateSelect.replaceChildren(new Option(t("chooseState"), ""));
+    locationDirectory.states.forEach((state) => {
+      const type = state.type === "U" ? "UT" : "State";
+      stateSelect.add(new Option(`${state.name} · ${type}`, state.code));
+    });
+    const initialLocation = initialSearch.get("location") || "";
+    let selectedDistrict = initialSearch.get("district_code")
+      ? locationDirectory.districts.find((item) => item.code === initialSearch.get("district_code"))
+      : null;
+    if (!selectedDistrict && initialLocation && initialLocation !== "__gps__") {
+      selectedDistrict = locationDirectory.districts.find((item) => normalizedPlace(item.name) === normalizedPlace(initialLocation));
     }
+    const stateCode = initialSearch.get("state_code") || selectedDistrict?.stateCode || "";
+    stateSelect.value = locationDirectory.states.some((item) => item.code === stateCode) ? stateCode : "";
+    setLanguage(initialSearch.get("language") || languageForState(stateSelect.value));
+    await populateDistricts(stateSelect.value, selectedDistrict?.code || "");
+    const initialVillage = villageOptions.find((item) => normalizedPlace(item.name) === normalizedPlace(initialSearch.get("village")));
+    if (initialVillage) {
+      $("village-filter").value = initialVillage.name;
+      populateVillageSelect();
+      $("village-select").value = initialVillage.code;
+    }
+    syncLocationValue();
   } catch (_) {
-    /* The default Medchal value still works if this list cannot load. */
+    $("location-status").textContent = t("resultError");
+    $("location-status").hidden = false;
   }
 }
 
@@ -430,8 +576,12 @@ async function fetchRecommendations() {
     crop: $("crop").value,
     quantity: $("quantity").value,
     location: $("location").value.trim(),
+    state_code: $("state").value,
+    district_code: $("district").value,
     transport_rate: $("transport-rate").value
   });
+  const village = selectedVillage();
+  if (village && !currentCoordinates) params.set("village", village.name);
   if (currentCoordinates) {
     params.set("latitude", currentCoordinates.latitude);
     params.set("longitude", currentCoordinates.longitude);
@@ -456,13 +606,18 @@ async function fetchRecommendations() {
 
 async function compare(event) {
   event.preventDefault();
+  const village = selectedVillage();
+  syncLocationValue();
   const params = new URLSearchParams({
     crop: $("crop").value,
     quantity: $("quantity").value,
     location: $("location").value.trim(),
+    state_code: $("state").value,
+    district_code: $("district").value,
     transport_rate: $("transport-rate").value,
     language: $("language").value
   });
+  if (village && !currentCoordinates) params.set("village", village.name);
   if (currentCoordinates) {
     params.set("latitude", currentCoordinates.latitude);
     params.set("longitude", currentCoordinates.longitude);
@@ -493,14 +648,7 @@ function detectCurrentLocation() {
         latitude: position.coords.latitude,
         longitude: position.coords.longitude
       };
-      const select = $("location");
-      let gpsOption = $("gps-location-option");
-      if (!gpsOption) {
-        gpsOption = new Option(t("currentLocation"), "__gps__");
-        gpsOption.id = "gps-location-option";
-        select.add(gpsOption);
-      }
-      select.value = "__gps__";
+      syncLocationValue();
       button.disabled = false;
       label.textContent = t("detectLocation");
       setStatus("locationReady");
@@ -660,13 +808,13 @@ function startVoice() {
     const foundLocation = locationTerms.find(([name, ...terms]) =>
       [name, ...terms].some((term) => spoken.includes(term.toLowerCase()))
     );
+    const spokenDistrict = [...locationDirectory.districts]
+      .sort((a, b) => b.name.length - a.name.length)
+      .find((item) => item.name.length > 3 && spoken.includes(item.name.toLocaleLowerCase()));
     if (foundLocation) {
-      currentCoordinates = null;
-      locationMessageKey = null;
-      $("location-status").hidden = true;
-      const gpsOption = $("gps-location-option");
-      if (gpsOption) gpsOption.remove();
-      $("location").value = foundLocation[0];
+      selectDistrictByName(foundLocation[0]);
+    } else if (spokenDistrict) {
+      selectDistrictByName(spokenDistrict.name);
     }
     showToast(spoken);
   };
@@ -683,18 +831,28 @@ $("search-form").addEventListener("submit", compare);
 $("language").addEventListener("change", (event) => setLanguage(event.target.value));
 $("voice-button").addEventListener("click", startVoice);
 $("detect-location").addEventListener("click", detectCurrentLocation);
-$("location").addEventListener("change", () => {
-  if ($("location").value !== "__gps__") {
-    currentCoordinates = null;
-    locationMessageKey = null;
-    $("location-status").hidden = true;
-    const gpsOption = $("gps-location-option");
-    if (gpsOption) gpsOption.remove();
-  }
+$("state").addEventListener("change", async () => {
+  setLanguage(languageForState($("state").value));
+  clearDetectedLocation();
+  await populateDistricts($("state").value);
+});
+$("district").addEventListener("change", async () => {
+  clearDetectedLocation();
+  await loadVillageOptions();
+});
+$("village-filter").addEventListener("input", () => {
+  clearDetectedLocation();
+  $("village-select").value = "";
+  populateVillageSelect();
+  syncLocationValue();
+});
+$("village-select").addEventListener("change", () => {
+  clearDetectedLocation();
+  syncLocationValue();
 });
 initializeCropSearch();
 const initialSearch = new URLSearchParams(window.location.search);
-loadLocations().then(() => {
+loadLocations(initialSearch).then(() => {
   if (initialSearch.has("crop")) setCrop(initialSearch.get("crop"));
   if (initialSearch.has("quantity")) $("quantity").value = initialSearch.get("quantity");
   if (initialSearch.has("transport_rate")) $("transport-rate").value = initialSearch.get("transport_rate");
@@ -704,13 +862,7 @@ loadLocations().then(() => {
   if (initialSearch.has("latitude") && initialSearch.has("longitude") && Number.isFinite(latitude) && Number.isFinite(longitude)) {
     currentCoordinates = { latitude, longitude };
   }
-  if (initialLocation === "__gps__" && currentCoordinates) {
-    const gpsOption = new Option(t("currentLocation"), "__gps__");
-    gpsOption.id = "gps-location-option";
-    $("location").add(gpsOption);
-    $("location").value = "__gps__";
-  } else if (initialLocation && Array.from($("location").options).some((option) => option.value === initialLocation)) {
-    $("location").value = initialLocation;
-  }
+  if (initialLocation === "__gps__" && currentCoordinates) $("location").value = "__gps__";
   if (initialSearch.has("language")) setLanguage(initialSearch.get("language"));
+  syncLocationValue();
 });

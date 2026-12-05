@@ -129,7 +129,7 @@ function setComparisonLanguage(language) {
 
 function updateBackLinks() {
   const backParams = new URLSearchParams();
-  ["crop", "quantity", "location", "transport_rate", "latitude", "longitude"].forEach((key) => {
+  ["crop", "quantity", "location", "state_code", "district_code", "village", "transport_rate", "latitude", "longitude"].forEach((key) => {
     if (comparisonParams.has(key)) backParams.set(key, comparisonParams.get(key));
   });
   backParams.set("language", comparisonLanguage);
@@ -180,7 +180,7 @@ function renderComparison(data) {
 
 function comparisonApiParams() {
   const apiParams = new URLSearchParams();
-  ["crop", "quantity", "location", "transport_rate", "latitude", "longitude"].forEach((key) => {
+  ["crop", "quantity", "location", "state_code", "district_code", "village", "transport_rate", "latitude", "longitude"].forEach((key) => {
     if (comparisonParams.has(key)) apiParams.set(key, comparisonParams.get(key));
   });
   return apiParams;
