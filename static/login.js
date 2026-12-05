@@ -1,5 +1,5 @@
 const requestedNext = new URLSearchParams(window.location.search).get("next");
-const safeNext = requestedNext && requestedNext.startsWith("/") && !requestedNext.startsWith("//") && !requestedNext.startsWith("/login") ? requestedNext : "/";
+const safeNext = requestedNext && requestedNext.startsWith("/") && !requestedNext.startsWith("//") && !["/", "/login"].includes(requestedNext) ? requestedNext : "/market";
 
 const authText = {
   en: { backToMarkets:"← Market home", accountEyebrow:"FARMER ACCOUNT", title:"Sign in to Mandi Mitra", intro:"Use your mobile number and 6-digit PIN to access your farmer account.", signIn:"Sign in", createAccount:"Create account", nameLabel:"Your name", namePlaceholder:"Name", phoneLabel:"Mobile number", phonePlaceholder:"10-digit mobile number", pinLabel:"6-digit PIN", pinPlaceholder:"Enter your 6-digit PIN", prototypeNote:"Prototype sign-in: mobile numbers are not verified. Do not reuse a PIN from another account.", submitLogin:"Sign in", submitRegister:"Create farmer account", signOut:"Sign out", demoTitle:"Shared demo account",demoMobile:"Mobile",demoPin:"PIN",demoWarning:"Shared demo only. Do not enter private information.",demoButton:"Fill sample login", missingName:"Enter your name.", genericError:"Could not sign in. Check your details and try again.", alreadySignedIn:"You are signed in as", signingIn:"Signing in…" },
@@ -31,7 +31,6 @@ async function checkExistingSession() {
     const response = await fetch("/api/auth/me");
     if (!response.ok) return;
     const body = await response.json();
-    auth$("auth-form").hidden = true;
     auth$("signed-in").hidden = false;
     auth$("signed-in-message").textContent = authT("alreadySignedIn") + " " + body.farmer.name;
   } catch (_) { /* Leave the sign-in form available if session lookup fails. */ }
