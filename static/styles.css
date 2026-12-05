@@ -132,4 +132,16 @@
 .market-page .hero-card .location-subfield,.market-page .hero-card .village-picker{color:rgba(245,247,238,.74)}.market-page .hero-card .market-coverage-note{color:rgba(238,242,231,.57)}
 .location-cascade{display:grid;grid-template-columns:1fr;gap:10px}.location-subfield[hidden],#village-picker[hidden]{display:none}.location-subfield select:disabled{opacity:.65}.location-subfield select,.village-picker input,.village-picker select{width:100%;height:43px!important}.village-picker{display:grid;gap:6px;color:#647268;font-size:10px;font-weight:600}.market-page .hero-card .village-picker{color:rgba(245,247,238,.74)}
 #village-select{height:160px!important;min-height:160px;max-height:190px;overflow-y:auto}
+#village-select[size="1"]{height:45px!important;min-height:45px;max-height:45px;overflow:hidden}
 @media(max-width:560px){.location-subfield select,.village-picker input,.village-picker select{height:45px!important}}
+.language-choice-dialog{width:min(430px,calc(100% - 32px));padding:0;border:1px solid rgba(255,255,255,.48);border-radius:20px;background:#f8f8f1;color:#20352b;box-shadow:0 24px 90px rgba(4,17,18,.36)}
+.language-choice-dialog::backdrop{background:rgba(6,22,20,.66);backdrop-filter:blur(4px)}
+.language-choice-card{padding:24px}
+.language-choice-card .eyebrow{margin:0 0 8px;color:#558069}
+.language-choice-card h2{margin:0;font:700 21px/1.2 Manrope,sans-serif;letter-spacing:-.4px}
+.language-choice-message{margin:12px 0 20px;color:#647268;font-size:13px;line-height:1.55}
+.language-choice-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.language-choice-actions button{min-height:44px;padding:10px 12px;border:1px solid #dce3d8;border-radius:11px;background:#fffefa;color:#315b44;font:700 12px 'DM Sans',sans-serif;cursor:pointer}
+.language-choice-actions .language-choice-english{border-color:#28694a;background:#28694a;color:#fff}
+.language-choice-actions button:disabled{background:#eff0e9;color:#929b91;border-color:#e1e4da;cursor:not-allowed}
+@media(max-width:560px){.language-choice-card{padding:20px}.language-choice-card h2{font-size:19px}.language-choice-actions{grid-template-columns:1fr}}

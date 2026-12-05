@@ -115,6 +115,17 @@
           <button type="submit" id="submit-button" class="primary-button"><span data-i18n="compare">Compare mandis</span><span aria-hidden="true">↗</span></button>
         </div>
       </form>
+      <dialog id="language-choice-dialog" class="language-choice-dialog" aria-labelledby="language-choice-title">
+        <div class="language-choice-card">
+          <p class="eyebrow" data-i18n="languagePromptTitle">Choose a display language</p>
+          <h2 id="language-choice-title" data-i18n="languagePromptTitle">Choose a display language</h2>
+          <p id="language-choice-message" class="language-choice-message"></p>
+          <div class="language-choice-actions">
+            <button id="language-state-option" class="language-choice-state" type="button"></button>
+            <button id="language-english-option" class="language-choice-english" type="button"></button>
+          </div>
+        </div>
+      </dialog>
       <div id="toast" class="toast" role="status" hidden></div>
     </div>
     </section>

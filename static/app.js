@@ -66,7 +66,13 @@ const translations = {
     sourceOfficial: "AGMARKNET",
     perQtl: "per quintal",
     km: "km est.",
-    sellHint: "The trend is only a recent guide, not a price promise."
+    sellHint: "The trend is only a recent guide, not a price promise.",
+    languagePromptTitle: "Choose a display language",
+    languagePromptQuestion: "Would you like to see this page in your state's language or English?",
+    languagePromptUnavailable: "This page is not translated into your state's language yet. Would you like to continue in English?",
+    languagePromptStateOption: "Use state language",
+    languagePromptUnavailableOption: "State language unavailable",
+    languagePromptEnglishOption: "Use English"
   },
   te: {
     tagline: "మీ పంటకు మంచి మార్కెట్",
@@ -135,7 +141,13 @@ const translations = {
     sourceOfficial: "AGMARKNET",
     perQtl: "క్వింటాల్‌కు",
     km: "కి.మీ. అంచనా",
-    sellHint: "ధోరణి ఒక సూచన మాత్రమే; ధరకు హామీ కాదు."
+    sellHint: "ధోరణి ఒక సూచన మాత్రమే; ధరకు హామీ కాదు.",
+    languagePromptTitle: "ప్రదర్శన భాషను ఎంచుకోండి",
+    languagePromptQuestion: "ఈ పేజీని మీ రాష్ట్ర భాషలో చూడాలనుకుంటున్నారా లేదా ఇంగ్లీష్‌లోనా?",
+    languagePromptUnavailable: "ఈ పేజీ ఇంకా మీ రాష్ట్ర భాషలో అందుబాటులో లేదు. ఇంగ్లీష్‌లో కొనసాగించాలా?",
+    languagePromptStateOption: "రాష్ట్ర భాషను ఉపయోగించండి",
+    languagePromptUnavailableOption: "రాష్ట్ర భాష ఇంకా అందుబాటులో లేదు",
+    languagePromptEnglishOption: "ఇంగ్లీష్ ఉపయోగించండి"
   },
   hi: {
     tagline: "आपकी फसल, आपके लिए सही मंडी",
@@ -204,7 +216,13 @@ const translations = {
     sourceOfficial: "AGMARKNET",
     perQtl: "प्रति क्विंटल",
     km: "कि.मी. अनुमान",
-    sellHint: "रुझान केवल संकेत है; भाव की गारंटी नहीं।"
+    sellHint: "रुझान केवल संकेत है; भाव की गारंटी नहीं।",
+    languagePromptTitle: "पेज की भाषा चुनें",
+    languagePromptQuestion: "क्या आप यह पेज अपने राज्य की भाषा में देखना चाहेंगे या अंग्रेज़ी में?",
+    languagePromptUnavailable: "यह पेज अभी आपके राज्य की भाषा में उपलब्ध नहीं है। क्या आप अंग्रेज़ी में जारी रखना चाहेंगे?",
+    languagePromptStateOption: "राज्य की भाषा चुनें",
+    languagePromptUnavailableOption: "राज्य की भाषा अभी उपलब्ध नहीं",
+    languagePromptEnglishOption: "अंग्रेज़ी चुनें"
   }
 };
 
@@ -294,6 +312,24 @@ function languageForState(stateCode) {
   return stateLanguageDefaults[stateCode] || "en";
 }
 
+function askForStateLanguage(stateCode) {
+  if (!stateCode) return;
+  const stateLanguage = languageForState(stateCode);
+  const dialog = $("language-choice-dialog");
+  const stateOption = $("language-state-option");
+  $("language-choice-title").textContent = t("languagePromptTitle");
+  $("language-choice-message").textContent = stateLanguage === "en"
+    ? t("languagePromptUnavailable")
+    : t("languagePromptQuestion");
+  stateOption.textContent = stateLanguage === "en"
+    ? t("languagePromptUnavailableOption")
+    : t("languagePromptStateOption");
+  stateOption.disabled = stateLanguage === "en";
+  $("language-english-option").textContent = t("languagePromptEnglishOption");
+  dialog.dataset.stateLanguage = stateLanguage;
+  if (!dialog.open) dialog.showModal();
+}
+
 function normalizedPlace(value) {
   return String(value || "").toLocaleLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 }
@@ -341,6 +377,7 @@ async function loadVillageOptions() {
   const select = $("village-select");
   picker.hidden = !isVillageState || !districtCode;
   search.value = "";
+  select.size = 6;
   select.replaceChildren(new Option(t("chooseVillage"), ""));
   villageOptions = [];
   syncLocationValue();
@@ -377,10 +414,11 @@ async function selectDistrictByName(name) {
   if (!locationDirectory.districts.length) return;
   const district = locationDirectory.districts.find((item) => normalizedPlace(item.name) === normalizedPlace(name));
   if (!district) return;
+  const previousState = $("state").value;
   $("state").value = district.stateCode;
-  setLanguage(languageForState(district.stateCode));
   await populateDistricts(district.stateCode, district.code);
   clearDetectedLocation();
+  if (previousState !== district.stateCode) askForStateLanguage(district.stateCode);
 }
 
 async function loadLocations(initialSearch = new URLSearchParams(window.location.search)) {
@@ -402,7 +440,7 @@ async function loadLocations(initialSearch = new URLSearchParams(window.location
     }
     const stateCode = initialSearch.get("state_code") || selectedDistrict?.stateCode || "";
     stateSelect.value = locationDirectory.states.some((item) => item.code === stateCode) ? stateCode : "";
-    setLanguage(initialSearch.get("language") || languageForState(stateSelect.value));
+    setLanguage(initialSearch.get("language") || "en");
     await populateDistricts(stateSelect.value, selectedDistrict?.code || "");
     const initialVillage = villageOptions.find((item) => normalizedPlace(item.name) === normalizedPlace(initialSearch.get("village")));
     if (initialVillage) {
@@ -854,12 +892,22 @@ function startVoice() {
 
 $("search-form").addEventListener("submit", compare);
 $("language").addEventListener("change", (event) => setLanguage(event.target.value));
+$("language-state-option").addEventListener("click", () => {
+  const stateLanguage = $("language-choice-dialog").dataset.stateLanguage;
+  if (stateLanguage && stateLanguage !== "en") setLanguage(stateLanguage);
+  $("language-choice-dialog").close();
+});
+$("language-english-option").addEventListener("click", () => {
+  setLanguage("en");
+  $("language-choice-dialog").close();
+});
 $("voice-button").addEventListener("click", startVoice);
 $("detect-location").addEventListener("click", detectCurrentLocation);
 $("state").addEventListener("change", async () => {
-  setLanguage(languageForState($("state").value));
+  const stateCode = $("state").value;
   clearDetectedLocation();
-  await populateDistricts($("state").value);
+  await populateDistricts(stateCode);
+  askForStateLanguage(stateCode);
 });
 $("district").addEventListener("change", async () => {
   clearDetectedLocation();
@@ -868,11 +916,17 @@ $("district").addEventListener("change", async () => {
 $("village-filter").addEventListener("input", () => {
   clearDetectedLocation();
   $("village-select").value = "";
+  $("village-select").size = 6;
   populateVillageSelect();
   syncLocationValue();
 });
 $("village-select").addEventListener("change", () => {
   clearDetectedLocation();
+  if ($("village-select").value) {
+    $("village-filter").value = "";
+    populateVillageSelect();
+    $("village-select").size = 1;
+  }
   syncLocationValue();
 });
 initializeCropSearch();
