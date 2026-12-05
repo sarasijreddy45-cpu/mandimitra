@@ -270,6 +270,28 @@ Object.entries(authPhrases).forEach(([code, values]) => {
   window.MandiLanguagePacks[code].auth = Object.fromEntries(authKeyOrder.map((key, index) => [key, values[index]]));
 });
 
+const promptKeyOrder = ["languagePromptTitle", "languagePromptQuestion", "languagePromptStateOption", "languagePromptUnavailable", "languagePromptUnavailableOption", "languagePromptEnglishOption"];
+const promptPhrases = {
+  pa: ["ਦਿਖਾਉਣ ਦੀ ਭਾਸ਼ਾ ਚੁਣੋ", "ਕੀ ਤੁਸੀਂ ਇਹ ਪੰਨਾ {language} ਵਿੱਚ ਦੇਖਣਾ ਚਾਹੁੰਦੇ ਹੋ ਜਾਂ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ?", "{language} ਵਰਤੋ", "ਇਹ ਪੰਨਾ ਤੁਹਾਡੇ ਰਾਜ ਦੀ ਭਾਸ਼ਾ ਵਿੱਚ ਹਾਲੇ ਤਿਆਰ ਨਹੀਂ। ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਜਾਰੀ ਰੱਖੀਏ?", "ਰਾਜ ਦੀ ਭਾਸ਼ਾ ਉਪਲਬਧ ਨਹੀਂ", "ਅੰਗਰੇਜ਼ੀ ਵਰਤੋ"],
+  ne: ["देखाउने भाषा छान्नुहोस्", "यो पृष्ठ {language} मा हेर्नुहुन्छ कि अङ्ग्रेजीमा?", "{language} प्रयोग गर्नुहोस्", "यो पृष्ठ तपाईंको राज्यको भाषामा उपलब्ध छैन। अङ्ग्रेजीमा जारी राख्ने?", "राज्यको भाषा उपलब्ध छैन", "अङ्ग्रेजी प्रयोग गर्नुहोस्"],
+  mni: ["ꯎꯠꯂꯤꯕ ꯂꯣꯟ ꯈꯟꯕꯤꯌꯨ", "ꯅꯪ ꯃꯁꯤ {language} ꯅꯠꯇ꯭ꯔꯒꯥ ꯏꯪꯂꯤꯁꯇꯥ ꯌꯦꯡꯕꯤꯒꯗ꯭ꯔꯥ?", "{language} ꯁꯤꯖꯤꯟꯅꯧ", "ꯃꯁꯤ ꯅꯪꯒꯤ ꯂꯩꯄꯥꯛꯀꯤ ꯂꯣꯟꯗ ꯌꯥꯎꯗꯦ। ꯏꯪꯂꯤꯁꯇꯥ ꯆꯠꯊꯕꯤꯒꯗ꯭ꯔꯥ?", "ꯂꯩꯄꯥꯛꯀꯤ ꯂꯣꯟ ꯐꯪꯗꯦ", "ꯏꯪꯂꯤꯁ ꯁꯤꯖꯤꯟꯅꯧ"],
+  lus: ["Display language thlang rawh", "He pual hi {language} nge English-a i hmu duh?", "{language} hmang rawh", "I state tawngah hian pual hi a la awm lo. English-a kal zel dawn em?", "State tawng a la awm lo", "English hmang rawh"],
+  kha: ["Jied ïa ka ktien ban pyni", "Phi kwah ban peit ïa kane ha {language} ne ha English?", "Pyndonkam {language}", "Ym pat don kane ka ktien. Phi kwah ban bteng ha English?", "Ym pat don ka ktien jylla", "Pybdonkam English"],
+  as: ["দেখুওৱাৰ ভাষা বাছক", "এই পৃষ্ঠাটো {language}ত চাব বিচাৰে নে ইংৰাজীত?", "{language} ব্যৱহাৰ কৰক", "এই পৃষ্ঠাটো আপোনাৰ ৰাজ্যৰ ভাষাত এতিয়াও উপলব্ধ নহয়। ইংৰাজীত চলাই যাব নে?", "ৰাজ্যৰ ভাষা উপলব্ধ নহয়", "ইংৰাজী ব্যৱহাৰ কৰক"],
+  bn: ["দেখানোর ভাষা বেছে নিন", "এই পৃষ্ঠাটি {language} ভাষায় দেখবেন, নাকি ইংরেজিতে?", "{language} ব্যবহার করুন", "এই পৃষ্ঠাটি আপনার রাজ্যের ভাষায় এখনও নেই। ইংরেজিতে চালিয়ে যাবেন?", "রাজ্যের ভাষা নেই", "ইংরেজি ব্যবহার করুন"],
+  or: ["ଦେଖାଇବା ଭାଷା ବାଛନ୍ତୁ", "ଏହି ପୃଷ୍ଠା {language}ରେ ଦେଖିବେ ନା ଇଂରାଜୀରେ?", "{language} ବ୍ୟବହାର କରନ୍ତୁ", "ଏହି ପୃଷ୍ଠା ଆପଣଙ୍କ ରାଜ୍ୟ ଭାଷାରେ ନାହିଁ। ଇଂରାଜୀରେ ଚାଲୁ ରଖିବେ?", "ରାଜ୍ୟ ଭାଷା ଉପଲବ୍ଧ ନାହିଁ", "ଇଂରାଜୀ ବ୍ୟବହାର କରନ୍ତୁ"],
+  gu: ["દર્શાવવાની ભાષા પસંદ કરો", "આ પાનું {language}માં જોવું છે કે અંગ્રેજીમાં?", "{language} વાપરો", "આ પાનું તમારી રાજ્યની ભાષામાં હજી ઉપલબ્ધ નથી. અંગ્રેજીમાં ચાલુ રાખવું છે?", "રાજ્યની ભાષા ઉપલબ્ધ નથી", "અંગ્રેજી વાપરો"],
+  mr: ["दाखवण्याची भाषा निवडा", "हे पान {language}मध्ये पाहायचे की इंग्रजीमध्ये?", "{language} वापरा", "हे पान तुमच्या राज्याच्या भाषेत अजून उपलब्ध नाही. इंग्रजीत पुढे जायचे?", "राज्याची भाषा उपलब्ध नाही", "इंग्रजी वापरा"],
+  kn: ["ತೋರಿಸುವ ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ", "ಈ ಪುಟವನ್ನು {language}ಯಲ್ಲಿ ನೋಡಬೇಕೇ ಅಥವಾ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ?", "{language} ಬಳಸಿ", "ಈ ಪುಟ ನಿಮ್ಮ ರಾಜ್ಯದ ಭಾಷೆಯಲ್ಲಿ ಇನ್ನೂ ಲಭ್ಯವಿಲ್ಲ. ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಮುಂದುವರಿಸಬೇಕೇ?", "ರಾಜ್ಯ ಭಾಷೆ ಲಭ್ಯವಿಲ್ಲ", "ಇಂಗ್ಲಿಷ್ ಬಳಸಿ"],
+  kok: ["Dakhoypachi bhas vinch", "Ho pan {language} bhaxent polle vo English-ant?", "{language} vapr", "Ho pan rajyachea bhasent ajun na. English-ant chalu dovorchem?", "Rajyachi bhas na", "English vapr"],
+  ml: ["പ്രദർശന ഭാഷ തിരഞ്ഞെടുക്കൂ", "ഈ പേജ് {language}യിൽ കാണണോ ഇംഗ്ലീഷിലോ?", "{language} ഉപയോഗിക്കൂ", "ഈ പേജ് നിങ്ങളുടെ സംസ്ഥാന ഭാഷയിൽ ഇതുവരെ ലഭ്യമല്ല. ഇംഗ്ലീഷിൽ തുടരണോ?", "സംസ്ഥാന ഭാഷ ലഭ്യമല്ല", "ഇംഗ്ലീഷ് ഉപയോഗിക്കൂ"],
+  ta: ["காட்டும் மொழியைத் தேர்ந்தெடுங்கள்", "இந்தப் பக்கத்தை {language}ல் பார்க்க வேண்டுமா அல்லது ஆங்கிலத்திலா?", "{language} பயன்படுத்துங்கள்", "இந்தப் பக்கம் உங்கள் மாநில மொழியில் இன்னும் இல்லை. ஆங்கிலத்தில் தொடரலாமா?", "மாநில மொழி இல்லை", "ஆங்கிலம் பயன்படுத்துங்கள்"],
+  ur: ["صفحے کی زبان چنیں", "یہ صفحہ {language} میں دیکھنا ہے یا انگریزی میں؟", "{language} استعمال کریں", "یہ صفحہ ابھی آپ کی ریاستی زبان میں نہیں ہے۔ انگریزی میں جاری رکھیں؟", "ریاستی زبان دستیاب نہیں", "انگریزی استعمال کریں"]
+};
+Object.entries(promptPhrases).forEach(([code, values]) => {
+  Object.assign(window.MandiLanguagePacks[code].app, Object.fromEntries(promptKeyOrder.map((key, index) => [key, values[index]])));
+});
+
 /* Map the common market labels into the comparison page's own vocabulary. */
 const comparisonKeys = {
   eyebrow: "rankedEyebrow", title: "rankedTitle", markets: "rankedEyebrow", ranked: "rankedTitle",
