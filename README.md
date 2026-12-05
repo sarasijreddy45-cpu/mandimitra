@@ -56,7 +56,7 @@ This feed is a current daily snapshot; it does not backfill years of history. Th
 
 ## Voice and language
 
-The page includes English, Telugu and Hindi labels. The microphone button uses the browser's built-in Web Speech API when available; support and Telugu/Hindi recognition quality vary by browser and device. Voice input only fills the form fields, and the farmer can correct them before comparing.
+The interface offers English, Hindi, Telugu, Assamese, Bengali, Gujarati, Kannada, Konkani, Khasi, Mizo, Malayalam, Meitei/Manipuri, Marathi, Nepali, Odia, Punjabi, Tamil and Urdu. After a state is selected, the farmer is asked whether to continue in that state's primary language or English; the language is not changed automatically. States whose administration uses English as the primary official language retain English as the state-language choice. Some secondary wording and browser voice recognition may fall back to English or may not be supported on every device. The microphone button uses the browser's built-in Web Speech API when available; voice input only fills the form fields, and the farmer can correct them before comparing.
 
 ## Farmer sign-in prototype
 
