@@ -15,3 +15,57 @@
 .hero-art svg{display:block;width:100%;height:auto}
 @media(max-width:850px){.hero-art{flex-basis:250px;width:250px;margin-left:8px}}
 @media(max-width:560px){.intro{align-items:flex-start;flex-direction:column}.hero-art{flex:0 0 150px;width:150px;align-self:flex-end;margin:-6px 8px -20px 0}}
+
+
+/* Cinematic market landing page */
+.market-page{background:#e8e9e0;color:#20352b}
+.market-page .shell{width:100%;max-width:1640px;margin:0 auto;padding:clamp(12px,3vw,42px) clamp(14px,5.5vw,88px) 0}
+.market-page .hero-frame{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;min-height:min(800px,calc(100svh - 76px));padding:0 clamp(22px,4.2vw,64px) 34px;border:1px solid rgba(241,245,228,.54);border-radius:34px;color:#f8f8f2;background:#183a35 url("/static/market-hero.svg") center 56%/cover no-repeat;box-shadow:0 26px 80px rgba(24,45,36,.16)}
+.market-page .hero-frame::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,28,27,.79) 0%,rgba(8,30,28,.58) 43%,rgba(6,23,23,.70) 100%),linear-gradient(0deg,rgba(7,24,21,.38),transparent 48%)}
+.market-page .topbar{position:relative;z-index:1;min-height:78px;height:auto;justify-content:space-between;gap:22px;border-bottom:1px solid rgba(244,246,233,.25)}
+.market-page .topbar-start{flex:1;min-width:0;gap:0}
+.market-page .brand{color:#fff;gap:11px}
+.market-page .brand strong{font-size:19px;letter-spacing:-.5px}
+.market-page .brand small{color:rgba(245,246,234,.68)}
+.market-page .topbar-nav{margin-left:auto;gap:4px}
+.market-page .nav-button{padding:10px 13px;border-color:transparent;background:transparent;color:rgba(255,255,255,.88);font-size:12px;font-weight:600}
+.market-page .nav-button:hover{background:rgba(255,255,255,.12);color:#fff}
+.market-page .topbar-actions{margin-left:12px}
+.market-page .language-wrap select{min-width:104px;border-color:rgba(255,255,255,.33);background:rgba(8,25,24,.48);color:#fff}
+.market-page .hero-content{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(350px,420px);align-items:center;gap:clamp(32px,6vw,96px);flex:1;padding:58px 0 38px}
+.market-page .intro{display:block;min-width:0;padding:0}
+.market-page .intro-copy{max-width:690px}
+.market-page .eyebrow{color:#f2c36c;letter-spacing:.19em;font-size:10px}
+.market-page .intro h1{max-width:760px;color:#fff;font:500 clamp(50px,6.6vw,104px)/.97 Manrope,sans-serif;letter-spacing:-.065em}
+.market-page .intro h1 span{display:block;color:rgba(239,243,231,.62);font-weight:400}
+.market-page .intro-text{max-width:450px;margin-top:22px;color:rgba(246,247,236,.83);font-size:15px;line-height:1.7}
+.market-page .hero-proof{max-width:390px;margin:34px 0 0;padding:4px 0 4px 15px;border-left:2px solid #edb75c;color:rgba(249,248,235,.84);font-size:12px;line-height:1.65}
+.market-page .hero-card{width:100%;padding:25px 25px 22px;border:1px solid rgba(255,255,255,.23);border-radius:23px;background:rgba(7,23,24,.72);box-shadow:0 24px 64px rgba(4,17,18,.28);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:#f9f9f4}
+.market-page .hero-card .section-heading{gap:11px;margin-bottom:19px}
+.market-page .hero-card .step{width:30px;height:30px;border-radius:10px;background:rgba(237,183,92,.17);color:#f2c36c}
+.market-page .hero-card .section-heading h2{color:#fff;font-size:19px}
+.market-page .hero-card .section-heading p{color:rgba(238,242,231,.64)}
+.market-page .hero-card .field-grid{grid-template-columns:1fr 1fr;gap:13px 11px}
+.market-page .hero-card .crop-field,.market-page .hero-card .location-field{grid-column:1/-1}
+.market-page .hero-card .field{gap:7px;color:rgba(245,247,238,.8);font-size:10px}
+.market-page .hero-card .field select,.market-page .hero-card .field input{height:44px;border-color:rgba(245,247,238,.17);background:rgba(3,15,17,.48);color:#fff;font-size:12px}
+.market-page .hero-card .field select:focus,.market-page .hero-card .field input:focus{border-color:#e3b765;box-shadow:0 0 0 3px rgba(227,183,101,.15)}
+.market-page .hero-card .field input::placeholder{color:rgba(245,247,238,.58)}
+.market-page .hero-card .input-unit em{color:rgba(245,247,238,.58)}
+.market-page .hero-card .location-button{color:#f0c16c}
+.market-page .hero-card .location-status{color:rgba(246,247,236,.78)}
+.market-page .hero-card .form-foot{display:grid;grid-template-columns:1fr 1.12fr;gap:10px;margin-top:16px}
+.market-page .hero-card .distance-note{grid-column:1/-1;order:0;width:auto;max-width:none;margin:0;color:rgba(238,242,231,.58);font-size:10px}
+.market-page .hero-card .voice-button,.market-page .hero-card .primary-button{width:100%;min-height:43px;justify-content:center;border-radius:10px;padding:11px 12px;font-size:11px}
+.market-page .hero-card .voice-button{border-color:rgba(255,255,255,.23);background:rgba(255,255,255,.08);color:#fff}
+.market-page .hero-card .primary-button{background:#f8f8f1;color:#172d27}
+.market-page .hero-card .primary-button:hover{background:#edc879}
+.market-page .workspace{max-width:1420px;margin:0 auto;padding:48px 0 58px}
+.market-page .results{padding-top:0}
+.market-page .summary-card{border:1px solid #e5eadf;box-shadow:0 14px 38px rgba(32,53,43,.06)}
+.market-page .market-card{box-shadow:0 7px 24px rgba(32,53,43,.035)}
+.market-page .empty-state{min-height:94px;padding:26px 28px;border:1px solid #e4e7dc;border-radius:18px;background:rgba(255,254,250,.72);color:#64736a}
+.market-page footer{max-width:1420px;margin:0 auto;border-top:1px solid rgba(32,53,43,.12);color:#778279}
+@media(max-width:1050px){.market-page .hero-frame{min-height:720px}.market-page .hero-content{grid-template-columns:minmax(0,1fr) minmax(330px,390px);gap:30px;padding:48px 0 30px}.market-page .intro h1{font-size:clamp(48px,6.2vw,76px)}}
+@media(max-width:780px){.market-page .shell{padding:14px 14px 0}.market-page .hero-frame{min-height:0;padding:0 24px 30px;border-radius:26px;background-position:57% center}.market-page .topbar{min-height:72px}.market-page .topbar-start{gap:10px}.market-page .topbar-nav{gap:0}.market-page .nav-button{padding:9px 8px;font-size:11px}.market-page .topbar-actions{margin-left:6px}.market-page .hero-content{grid-template-columns:1fr;gap:30px;padding:43px 0 8px}.market-page .intro h1{max-width:640px;font-size:clamp(56px,10vw,78px)}.market-page .intro-text{max-width:520px}.market-page .hero-proof{margin-top:21px}.market-page .hero-card{max-width:560px}.market-page .workspace{padding:38px 6px 46px}.market-page footer{margin:0 6px}}
+@media(max-width:560px){.market-page .shell{padding:10px 10px 0}.market-page .hero-frame{padding:0 17px 24px;border-radius:21px;background-position:61% center}.market-page .topbar{align-items:flex-start;flex-wrap:wrap;gap:9px;padding:14px 0}.market-page .topbar-start{width:100%;flex-wrap:wrap;gap:9px}.market-page .brand{flex:1}.market-page .brand-mark{width:40px;height:40px}.market-page .topbar-nav{width:100%;margin:0}.market-page .nav-button:first-child{padding-left:0}.market-page .topbar-actions{position:absolute;top:14px;right:0;margin:0}.market-page .language-wrap select{min-width:86px;padding:8px 24px 8px 9px;font-size:11px}.market-page .hero-content{gap:24px;padding:34px 0 4px}.market-page .intro h1{font-size:clamp(47px,12vw,66px);letter-spacing:-.07em}.market-page .intro-text{margin-top:15px;font-size:13px}.market-page .hero-proof{margin-top:18px;font-size:11px}.market-page .hero-card{padding:20px 16px 17px;border-radius:18px}.market-page .hero-card .field-grid{grid-template-columns:1fr;gap:12px}.market-page .hero-card .crop-field,.market-page .hero-card .location-field{grid-column:auto}.market-page .hero-card .form-foot{grid-template-columns:1fr 1fr}.market-page .hero-card .distance-note{font-size:9px}.market-page .workspace{padding:28px 2px 36px}.market-page .summary-card{padding:16px 14px}.market-page .results-heading{align-items:flex-end;gap:8px}.market-page .results-heading h2{max-width:220px;font-size:16px}.market-page .refresh-button{padding:8px 9px;font-size:9px}.market-page .market-card{padding:13px 12px}}
