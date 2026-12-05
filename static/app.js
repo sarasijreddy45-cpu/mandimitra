@@ -125,25 +125,21 @@ function showError(message) {
 
 function hideError() { $("error-box").hidden = true; }
 
-async function compare(event) {
+function compare(event) {
   event.preventDefault();
-  hideError();
-  const button = $("submit-button");
-  const old = button.innerHTML;
-  button.disabled = true;
-  button.querySelector("span:first-child").textContent = t("loading");
-  const params = new URLSearchParams({crop:$("crop").value, quantity:$("quantity").value, location:$("location").value.trim(), transport_rate:$("transport-rate").value});
+  const params = new URLSearchParams({
+    crop: $("crop").value,
+    quantity: $("quantity").value,
+    location: $("location").value.trim(),
+    transport_rate: $("transport-rate").value,
+    language: $("language").value
+  });
   if (currentCoordinates) {
     params.set("latitude", currentCoordinates.latitude);
     params.set("longitude", currentCoordinates.longitude);
   }
-  try {
-    const response = await fetch(`/api/recommendations?${params}`);
-    const body = await response.json();
-    if (!response.ok) throw new Error(typeof body.detail === "string" ? body.detail : body.detail?.message || t("resultError"));
-    renderResults(body);
-  } catch (error) { showError(error.message || t("resultError")); }
-  finally { button.disabled = false; button.innerHTML = old; }}
+  window.location.assign(`/comparison?` + params.toString());
+}
 
 function detectCurrentLocation() {
   const button = $("detect-location");
@@ -260,7 +256,6 @@ function startVoice() {
 
 $("search-form").addEventListener("submit", compare);
 $("language").addEventListener("change", (event) => setLanguage(event.target.value));
-$("refresh-button").addEventListener("click", refreshPrices);
 $("voice-button").addEventListener("click", startVoice);
 $("detect-location").addEventListener("click", detectCurrentLocation);
 $("location").addEventListener("change", () => {
@@ -271,4 +266,25 @@ $("location").addEventListener("change", () => {
     if (gpsOption) gpsOption.remove();
   }
 });
-initializeCropSearch(); loadLocations();
+initializeCropSearch();
+const initialSearch = new URLSearchParams(window.location.search);
+loadLocations().then(() => {
+  if (initialSearch.has("crop")) setCrop(initialSearch.get("crop"));
+  if (initialSearch.has("quantity")) $("quantity").value = initialSearch.get("quantity");
+  if (initialSearch.has("transport_rate")) $("transport-rate").value = initialSearch.get("transport_rate");
+  const initialLocation = initialSearch.get("location");
+  const latitude = Number(initialSearch.get("latitude"));
+  const longitude = Number(initialSearch.get("longitude"));
+  if (initialSearch.has("latitude") && initialSearch.has("longitude") && Number.isFinite(latitude) && Number.isFinite(longitude)) {
+    currentCoordinates = { latitude, longitude };
+  }
+  if (initialLocation === "__gps__" && currentCoordinates) {
+    const gpsOption = new Option(t("currentLocation"), "__gps__");
+    gpsOption.id = "gps-location-option";
+    $("location").add(gpsOption);
+    $("location").value = "__gps__";
+  } else if (initialLocation && Array.from($("location").options).some((option) => option.value === initialLocation)) {
+    $("location").value = initialLocation;
+  }
+  if (initialSearch.has("language")) setLanguage(initialSearch.get("language"));
+});
