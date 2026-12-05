@@ -31,6 +31,10 @@ const authText = {
   }
 };
 
+Object.entries(window.MandiLanguagePacks || {}).forEach(([code, pack]) => {
+  if (pack.auth) authText[code] = { ...authText.en, ...pack.auth };
+});
+
 const auth$ = (id) => document.getElementById(id);
 let authMode = "login";
 let authLanguage = "en";
@@ -45,7 +49,9 @@ function authT(key) {
 
 function applyAuthLanguage() {
   authLanguage = authText[auth$("auth-language").value] ? auth$("auth-language").value : "en";
-  document.documentElement.lang = authLanguage;
+  const locale = window.MandiLanguageCatalog?.[authLanguage];
+  document.documentElement.lang = locale?.tag || authLanguage;
+  document.documentElement.dir = locale?.dir || "ltr";
   document.querySelectorAll("[data-auth-i18n]").forEach((node) => {
     node.textContent = authT(node.dataset.authI18n);
   });
@@ -54,6 +60,16 @@ function applyAuthLanguage() {
   });
   auth$("auth-submit").querySelector("span:first-child").textContent =
     authT(authMode === "login" ? "submitLogin" : "submitRegister");
+}
+
+function populateAuthLanguages() {
+  const select = auth$("auth-language");
+  const selected = select.value || "en";
+  select.replaceChildren();
+  Object.entries(window.MandiLanguageCatalog || {}).forEach(([code, locale]) => {
+    select.add(new Option(locale.name, code));
+  });
+  select.value = authText[selected] ? selected : "en";
 }
 
 function setAuthMode(mode) {
@@ -134,5 +150,6 @@ auth$("logout-button").addEventListener("click", async () => {
   setAuthMode("login");
 });
 
+populateAuthLanguages();
 applyAuthLanguage();
 checkExistingSession();

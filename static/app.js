@@ -68,9 +68,9 @@ const translations = {
     km: "km est.",
     sellHint: "The trend is only a recent guide, not a price promise.",
     languagePromptTitle: "Choose a display language",
-    languagePromptQuestion: "Would you like to see this page in your state's language or English?",
+    languagePromptQuestion: "Would you like to see this page in {language} or English?",
     languagePromptUnavailable: "This page is not translated into your state's language yet. Would you like to continue in English?",
-    languagePromptStateOption: "Use state language",
+    languagePromptStateOption: "Use {language}",
     languagePromptUnavailableOption: "State language unavailable",
     languagePromptEnglishOption: "Use English"
   },
@@ -143,9 +143,9 @@ const translations = {
     km: "కి.మీ. అంచనా",
     sellHint: "ధోరణి ఒక సూచన మాత్రమే; ధరకు హామీ కాదు.",
     languagePromptTitle: "ప్రదర్శన భాషను ఎంచుకోండి",
-    languagePromptQuestion: "ఈ పేజీని మీ రాష్ట్ర భాషలో చూడాలనుకుంటున్నారా లేదా ఇంగ్లీష్‌లోనా?",
+    languagePromptQuestion: "ఈ పేజీని {language}లో చూడాలనుకుంటున్నారా లేదా ఇంగ్లీష్‌లోనా?",
     languagePromptUnavailable: "ఈ పేజీ ఇంకా మీ రాష్ట్ర భాషలో అందుబాటులో లేదు. ఇంగ్లీష్‌లో కొనసాగించాలా?",
-    languagePromptStateOption: "రాష్ట్ర భాషను ఉపయోగించండి",
+    languagePromptStateOption: "{language} ఉపయోగించండి",
     languagePromptUnavailableOption: "రాష్ట్ర భాష ఇంకా అందుబాటులో లేదు",
     languagePromptEnglishOption: "ఇంగ్లీష్ ఉపయోగించండి"
   },
@@ -218,13 +218,18 @@ const translations = {
     km: "कि.मी. अनुमान",
     sellHint: "रुझान केवल संकेत है; भाव की गारंटी नहीं।",
     languagePromptTitle: "पेज की भाषा चुनें",
-    languagePromptQuestion: "क्या आप यह पेज अपने राज्य की भाषा में देखना चाहेंगे या अंग्रेज़ी में?",
+    languagePromptQuestion: "क्या आप यह पेज {language} में देखना चाहेंगे या अंग्रेज़ी में?",
     languagePromptUnavailable: "यह पेज अभी आपके राज्य की भाषा में उपलब्ध नहीं है। क्या आप अंग्रेज़ी में जारी रखना चाहेंगे?",
-    languagePromptStateOption: "राज्य की भाषा चुनें",
+    languagePromptStateOption: "{language} चुनें",
     languagePromptUnavailableOption: "राज्य की भाषा अभी उपलब्ध नहीं",
     languagePromptEnglishOption: "अंग्रेज़ी चुनें"
   }
 };
+
+const languageCatalog = window.MandiLanguageCatalog || {};
+Object.entries(window.MandiLanguagePacks || {}).forEach(([code, pack]) => {
+  translations[code] = { ...translations.en, ...(pack.app || {}) };
+});
 
 let currentLanguage = "en";
 let lastResult = null;
@@ -234,11 +239,9 @@ let locationMessageIsError = false;
 let locationDirectory = { states: [], districts: [] };
 let villageOptions = [];
 const stateLanguageDefaults = {
-  // Telugu and Hindi have full interface translations. Use English wherever
-  // the state's primary language does not yet have a translated interface.
-  "1": "en",  // Jammu and Kashmir
+  "1": "ur",  // Jammu and Kashmir
   "2": "hi",  // Himachal Pradesh
-  "3": "en",  // Punjab
+  "3": "pa",  // Punjab
   "4": "hi",  // Chandigarh
   "5": "hi",  // Uttarakhand
   "6": "hi",  // Haryana
@@ -246,44 +249,54 @@ const stateLanguageDefaults = {
   "8": "hi",  // Rajasthan
   "9": "hi",  // Uttar Pradesh
   "10": "hi", // Bihar
-  "11": "en", // Sikkim
+  "11": "ne", // Sikkim
   "12": "en", // Arunachal Pradesh
   "13": "en", // Nagaland
-  "14": "en", // Manipur
-  "15": "en", // Mizoram
-  "16": "en", // Tripura
-  "17": "en", // Meghalaya
-  "18": "en", // Assam
-  "19": "en", // West Bengal
+  "14": "mni", // Manipur
+  "15": "lus", // Mizoram
+  "16": "bn", // Tripura
+  "17": "kha", // Meghalaya
+  "18": "as",  // Assam
+  "19": "bn", // West Bengal
   "20": "hi", // Jharkhand
-  "21": "en", // Odisha
+  "21": "or", // Odisha
   "22": "hi", // Chhattisgarh
   "23": "hi", // Madhya Pradesh
-  "24": "en", // Gujarat
-  "27": "en", // Maharashtra
+  "24": "gu", // Gujarat
+  "27": "mr", // Maharashtra
   "28": "te",
-  "29": "en", // Karnataka
-  "30": "en", // Goa
-  "31": "en", // Lakshadweep
-  "32": "en", // Kerala
-  "33": "en", // Tamil Nadu
-  "34": "en", // Puducherry
+  "29": "kn", // Karnataka
+  "30": "kok", // Goa
+  "31": "ml", // Lakshadweep
+  "32": "ml", // Kerala
+  "33": "ta", // Tamil Nadu
+  "34": "ta", // Puducherry
   "35": "en", // Andaman and Nicobar Islands
   "36": "te",
-  "37": "en", // Ladakh
-  "38": "en"  // Dadra and Nagar Haveli and Daman and Diu
+  "37": "ur", // Ladakh
+  "38": "gu"  // Dadra and Nagar Haveli and Daman and Diu
 };
 const $ = (id) => document.getElementById(id);
 const fmtMoney = (value) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(value);
 const t = (key) => translations[currentLanguage][key] || translations.en[key] || key;
 
+function populateLanguageOptions() {
+  const select = $("language");
+  const selected = select.value || currentLanguage;
+  select.replaceChildren();
+  Object.entries(languageCatalog).forEach(([code, language]) => {
+    select.add(new Option(language.name, code));
+  });
+  select.value = languageCatalog[selected] ? selected : "en";
+}
+
 function applyTranslations() {
   document.querySelectorAll("[data-i18n]").forEach((node) => {
-    const value = translations[currentLanguage][node.dataset.i18n];
+    const value = translations[currentLanguage][node.dataset.i18n] || translations.en[node.dataset.i18n];
     if (value) node.innerHTML = value;
   });
   document.querySelectorAll("[data-i18n-placeholder]").forEach((node) => {
-    const value = translations[currentLanguage][node.dataset.i18nPlaceholder];
+    const value = translations[currentLanguage][node.dataset.i18nPlaceholder] || translations.en[node.dataset.i18nPlaceholder];
     if (value) node.setAttribute("placeholder", value);
   });
   if ($("state")?.options.length) $("state").options[0].textContent = t("chooseState");
@@ -303,7 +316,8 @@ function applyTranslations() {
 function setLanguage(language) {
   currentLanguage = translations[language] ? language : "en";
   if ($("language").value !== currentLanguage) $("language").value = currentLanguage;
-  document.documentElement.lang = currentLanguage === "te" ? "te" : currentLanguage === "hi" ? "hi" : "en";
+  document.documentElement.lang = languageCatalog[currentLanguage]?.tag || currentLanguage;
+  document.documentElement.dir = languageCatalog[currentLanguage]?.dir || "ltr";
   applyTranslations();
   if (lastResult) renderResults(lastResult);
 }
@@ -315,15 +329,16 @@ function languageForState(stateCode) {
 function askForStateLanguage(stateCode) {
   if (!stateCode) return;
   const stateLanguage = languageForState(stateCode);
+  const stateLanguageName = languageCatalog[stateLanguage]?.name || stateLanguage;
   const dialog = $("language-choice-dialog");
   const stateOption = $("language-state-option");
   $("language-choice-title").textContent = t("languagePromptTitle");
   $("language-choice-message").textContent = stateLanguage === "en"
     ? t("languagePromptUnavailable")
-    : t("languagePromptQuestion");
+    : t("languagePromptQuestion").replace("{language}", stateLanguageName);
   stateOption.textContent = stateLanguage === "en"
     ? t("languagePromptUnavailableOption")
-    : t("languagePromptStateOption");
+    : t("languagePromptStateOption").replace("{language}", stateLanguageName);
   stateOption.disabled = stateLanguage === "en";
   $("language-english-option").textContent = t("languagePromptEnglishOption");
   dialog.dataset.stateLanguage = stateLanguage;
@@ -768,7 +783,7 @@ function startVoice() {
   }
 
   const recognition = new Recognition();
-  recognition.lang = currentLanguage === "te" ? "te-IN" : currentLanguage === "hi" ? "hi-IN" : "en-IN";
+  recognition.lang = languageCatalog[currentLanguage]?.speech || "en-IN";
   recognition.interimResults = false;
 
   const button = $("voice-button");
@@ -891,6 +906,7 @@ function startVoice() {
 }
 
 $("search-form").addEventListener("submit", compare);
+populateLanguageOptions();
 $("language").addEventListener("change", (event) => setLanguage(event.target.value));
 $("language-state-option").addEventListener("click", () => {
   const stateLanguage = $("language-choice-dialog").dataset.stateLanguage;

@@ -91,6 +91,10 @@ const comparisonCopy = {
   }
 };
 
+Object.entries(window.MandiLanguagePacks || {}).forEach(([code, pack]) => {
+  if (pack.comparison) comparisonCopy[code] = { ...comparisonCopy.en, ...pack.comparison };
+});
+
 const comparisonParams = new URLSearchParams(window.location.search);
 const requestedLanguage = comparisonParams.get("language") || "en";
 let comparisonLanguage = comparisonCopy[requestedLanguage] ? requestedLanguage : "en";
@@ -117,7 +121,9 @@ function comparisonMoney(value) {
 
 function setComparisonLanguage(language) {
   comparisonLanguage = comparisonCopy[language] ? language : "en";
-  document.documentElement.lang = comparisonLanguage === "te" ? "te" : comparisonLanguage === "hi" ? "hi" : "en";
+  const locale = window.MandiLanguageCatalog?.[comparisonLanguage];
+  document.documentElement.lang = locale?.tag || comparisonLanguage;
+  document.documentElement.dir = locale?.dir || "ltr";
   document.querySelectorAll("[data-copy]").forEach((element) => {
     element.textContent = comparisonText(element.dataset.copy);
   });
@@ -125,6 +131,16 @@ function setComparisonLanguage(language) {
   if (select) select.value = comparisonLanguage;
   updateBackLinks();
   if (comparisonData) renderComparison(comparisonData);
+}
+
+function populateComparisonLanguages() {
+  const select = comparison$("comparison-language");
+  const selected = comparisonLanguage;
+  select.replaceChildren();
+  Object.entries(window.MandiLanguageCatalog || {}).forEach(([code, locale]) => {
+    select.add(new Option(locale.name, code));
+  });
+  select.value = selected;
 }
 
 function updateBackLinks() {
@@ -231,5 +247,6 @@ async function refreshComparison() {
 
 comparison$("comparison-language").addEventListener("change", (event) => setComparisonLanguage(event.target.value));
 comparison$("comparison-refresh").addEventListener("click", refreshComparison);
+populateComparisonLanguages();
 setComparisonLanguage(comparisonLanguage);
 loadComparison();
