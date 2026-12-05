@@ -103,3 +103,8 @@ The page includes English, Telugu and Hindi labels. The microphone button uses t
 
 ## Real-User Testing Record
 Save a table like this in TESTING.md (and link it from README.md) after having 3–5 people test [https://mandimitra-t1q7.vercel.app/](https://mandimitra-t1q7.vercel.app/):Test IDUser Profile & LanguageDevice / BrowserScenario TestedOutcome & ObservationsFix / Improvement MadeUT-01Farmer / Telugu speakerAndroid (Chrome)Spoken crop search ("టమోటా ధర") & mandi comparisonVoice input recognized crop name; initial load felt slow on mobile dataAdded visible loading state and price-cache refresh buttonUT-02Produce trader / Hindi speakerAndroid (Chrome)Switching UI language to Hindi and filtering by state/districtLanguage toggle worked; long market names wrapped awkwardly on narrow screensAdjusted CSS card layout in styles.css for mobile screensUT-03Student / English speakerDesktop (Edge)Comparing modal prices across multiple mandis and refreshing cacheComparison table rendered clearly; cache refresh updated timestamps accuratelyVerified fallback message when data.gov.in returns zero records
+
+
+## Product search and farmer sign-in
+
+The crop picker supports direct search across the product names. The /login page provides farmer account creation and sign-in using a mobile number and six-digit PIN. PINs are stored as PBKDF2 hashes, sessions use HttpOnly cookies, and repeated failed PIN attempts are temporarily limited. Phone ownership is not verified because this MVP has no SMS/OTP provider. On Vercel, the app currently uses temporary SQLite storage, so farmer accounts and sessions can be lost when an instance restarts. Connect a persistent database and phone verification before using this with real farmer accounts or personal data.
