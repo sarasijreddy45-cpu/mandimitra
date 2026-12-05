@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102e29">
+  <title>Nearby market comparison — Mandi Mitra</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="comparison-page">
+  <main class="shell">
+    <section class="comparison-frame">
+      <header class="topbar">
+        <div class="topbar-start">
+          <a class="brand" href="/market" aria-label="Mandi Mitra home">
+            <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M19.5 4.5c-6.3.2-11.4 2.6-13.2 6.9-1.2 2.8.1 5.8 2.9 5.8 5.2 0 9.8-5.2 10.3-12.7Z"/><path d="M4.4 20.2c3.6-4.5 7.4-7.6 12.1-10.8M9.8 14.2l-.2-3.5m4.3.5 3.1.1"/></svg></span>
+            <span><strong>Mandi Mitra</strong><small>Your crop. Your best market.</small></span>
+          </a>
+          <nav class="topbar-nav" aria-label="Main navigation">
+            <a class="nav-button change-details" data-copy="back" href="/market">← Change harvest details</a>
+          </nav>
+        </div>
+        <div class="topbar-actions">
+          <label class="language-wrap"><span class="sr-only">Language</span>
+            <select id="comparison-language" aria-label="Language">
+              <option value="en">English</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option>
+            </select>
+          </label>
+        </div>
+      </header>
+
+      <section class="comparison-content" aria-labelledby="comparison-title">
+        <p class="eyebrow" data-copy="eyebrow">Your market comparison</p>
+        <h1 id="comparison-title" data-copy="title">Nearby mandis, ranked for your harvest.</h1>
+        <p id="comparison-context" class="comparison-context" data-copy="loading">Calculating your estimated returns…</p>
+
+        <div id="comparison-loading" class="comparison-state" role="status" data-copy="loading">Calculating your estimated returns…</div>
+        <div id="comparison-error" class="error-box" role="alert" hidden></div>
+
+        <section id="comparison-results" class="comparison-results" hidden aria-live="polite">
+          <div id="comparison-summary" class="summary-card"></div>
+          <div class="results-heading">
+            <div>
+              <p class="eyebrow" data-copy="markets">Your markets</p>
+              <h2 data-copy="ranked">Five nearest mandis, ranked by net return</h2>
+              <span id="comparison-source" class="trend-pill flat" hidden></span>
+            </div>
+            <button class="refresh-button" id="comparison-refresh" type="button"><span>↻</span><span data-copy="refresh">Refresh prices</span></button>
+          </div>
+          <div id="comparison-market-list" class="market-list"></div>
+          <p class="footnote" data-copy="limitation">Estimates use modal prices and your transport-cost assumption. Mandi fees, quality grades and actual route costs can change the amount you receive.</p>
+        </section>
+
+        <a class="comparison-back primary-button change-details" data-copy="backBottom" href="/market">← Change crop or location</a>
+      </section>
+      <div id="comparison-toast" class="toast" role="status" hidden></div>
+    </section>
+    <footer><span>Mandi Mitra</span><span data-copy="footer">Made for farmers, with open price data.</span></footer>
+  </main>
+  <script src="/static/comparison.js" defer></script>
+</body>
+</html>

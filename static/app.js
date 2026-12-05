@@ -1,97 +1,367 @@
 const translations = {
-  en: {tagline:"Your crop. Your best market.",language:"Language",eyebrow:"A clearer way to choose a mandi",headline:"Find a better mandi.<br><span>Keep more.</span>",intro:"Compare nearby market prices after estimated transport cost, then check the recent price direction.",heroProof:"Five nearby markets, ranked by net return. Transport estimate included.",detailsTitle:"Your harvest details",detailsHelp:"A quick estimate, made for your journey.",cropLabel:"What are you selling?",cropSearchPlaceholder:"Search crops…",cropPickError:"Choose a crop from the suggestions.",farmerLogin:"Farmer sign in",marketHome:"Market home",quantityLabel:"How much?",locationLabel:"Your village or district",detectLocation:"Use my location",currentLocation:"My current location",locating:"Finding your location…",locationReady:"Location detected. It will be used for this comparison only and will not be saved.",locationDenied:"Location permission was denied. Select a district instead.",locationUnavailable:"Location detection is not available in this browser.",locationFailed:"Could not detect your location. Select a district or try again.",transportLabel:"Transport cost estimate",voice:"Speak details",distanceNote:"Use GPS for a location-based estimate, or choose a district centre. GPS coordinates are only used for this comparison.",compare:"Compare mandis",rankedEyebrow:"YOUR MARKETS",rankedTitle:"5 nearest mandis, ranked by net return",refresh:"Refresh prices",limitation:"Estimates use modal prices and your transport-cost assumption. Mandi fees, quality grades and actual route costs can change the amount you receive.",empty:"Enter your crop and location to see which nearby mandi may leave you with more.",footer:"Made for farmers, with open price data.",official:"Official prices are cached from data.gov.in. Check the arrival date on each market card.",best:"Best estimated return for",net:"Estimated net for your harvest",gross:"Gross value",transport:"Transport estimate",modal:"Modal price / qtl",trend:"Recent trend",rank:"NET RETURN",first:"BEST MATCH",asof:"Price date",rising:"Rising",falling:"Falling",steady:"Fairly steady",insufficient:"Not enough history",loading:"Finding your best markets…",refreshing:"Checking data.gov.in…",noKey:"Official prices could not be loaded. Sample data remains available.",refreshOk:"Official price cache refreshed.",refreshZero:"No official rows were loaded. Check the connection or add a personal API key.",listening:"Listening… say crop, quantity and village",voiceUnsupported:"Voice input is not supported in this browser.",voiceError:"Could not hear that. Try again or type the details.",resultError:"Could not load prices. Check the location and try again.",sourceDemo:"SAMPLE PRICES",sourceOfficial:"AGMARKNET",perQtl:"per quintal",km:"km est.",sellHint:"The trend is only a recent guide, not a price promise."},
-  te: {tagline:"మీ పంటకు మంచి మార్కెట్",language:"భాష",eyebrow:"మార్కెట్ ఎంచుకోవడం సులభం",headline:"మంచి మార్కెట్ ఎంచుకోండి.<br><span>మరింత ఆదాయం పొందండి.</span>",intro:"రవాణా అంచనా ఖర్చు తర్వాత మార్కెట్ ధరలను పోల్చండి. ఇటీవలి ధరల దిశను కూడా చూడండి.",heroProof:"రవాణా అంచనాతో నికర ఆదాయం ఆధారంగా 5 సమీప మార్కెట్లు.",detailsTitle:"మీ పంట వివరాలు",detailsHelp:"మీ ప్రయాణానికి సరిపోయే త్వరిత అంచనా.",cropLabel:"ఏ పంట అమ్ముతున్నారు?",cropSearchPlaceholder:"పంట కోసం వెతకండి…",cropPickError:"సూచనలలోని పంటను ఎంచుకోండి.",farmerLogin:"రైతు లాగిన్",marketHome:"మార్కెట్ హోమ్",quantityLabel:"ఎంత పరిమాణం?",locationLabel:"మీ గ్రామం లేదా జిల్లా",detectLocation:"నా స్థానాన్ని గుర్తించు",currentLocation:"ప్రస్తుత స్థానం",locating:"మీ స్థానాన్ని గుర్తిస్తోంది…",locationReady:"స్థానం గుర్తించబడింది. ఈ పోలిక కోసం మాత్రమే ఉపయోగిస్తాం; నిల్వ చేయము.",locationDenied:"స్థాన అనుమతి నిరాకరించబడింది. బదులుగా జిల్లాను ఎంచుకోండి.",locationUnavailable:"ఈ బ్రౌజర్‌లో స్థాన గుర్తింపు అందుబాటులో లేదు.",locationFailed:"మీ స్థానం గుర్తించలేకపోయాం. జిల్లాను ఎంచుకోండి లేదా మళ్లీ ప్రయత్నించండి.",transportLabel:"రవాణా ఖర్చు అంచనా",voice:"మాట్లాడి చెప్పండి",distanceNote:"GPSతో మీ స్థానం ఆధారంగా అంచనా పొందండి లేదా జిల్లా కేంద్రాన్ని ఎంచుకోండి. GPS వివరాలు ఈ పోలికకే ఉపయోగిస్తాం.",compare:"మార్కెట్లను పోల్చండి",rankedEyebrow:"మీ మార్కెట్లు",rankedTitle:"సమీపంలోని 5 మార్కెట్లు · నికర ఆదాయం ఆధారంగా",refresh:"ధరలను నవీకరించు",limitation:"అంచనాలో మోడల్ ధర, మీరు ఇచ్చిన రవాణా ఖర్చు మాత్రమే ఉన్నాయి. మార్కెట్ ఫీజులు, నాణ్యత, నిజమైన రవాణా ఖర్చు మారవచ్చు.",empty:"మీ పంట, ప్రాంతం ఎంచుకుని ఏ మార్కెట్లో ఎక్కువ మిగులుతుందో చూడండి.",footer:"రైతుల కోసం, బహిరంగ ధరల సమాచారంతో.",official:"data.gov.in నుంచి అధికారిక ధరలు నిల్వయ్యాయి. ప్రతి మార్కెట్ ధర తేదీని చూడండి.",best:"అత్యుత్తమ అంచనా ఆదాయం",net:"మీ పంటకు అంచనా నికర ఆదాయం",gross:"మొత్తం విలువ",transport:"రవాణా అంచనా",modal:"మోడల్ ధర / క్వింటాల్",trend:"ఇటీవలి ధోరణి",rank:"నికర ఆదాయం",first:"మంచి ఎంపిక",asof:"ధర తేదీ",rising:"పెరుగుతోంది",falling:"తగ్గుతోంది",steady:"స్థిరంగా ఉంది",insufficient:"సరిపడా చరిత్ర లేదు",loading:"మంచి మార్కెట్లు చూస్తున్నాం…",refreshing:"ధరలను చూస్తున్నాం…",noKey:"data.gov.in API కీ లేదు. నమూనా ధరలు చూపిస్తున్నాం.",refreshOk:"అధికారిక ధరలు నవీకరించబడ్డాయి.",refreshZero:"అధికారిక ధరలు రాలేదు. API కీ లేదా అనుమతులను చూడండి.",listening:"వింటున్నాం… పంట, పరిమాణం, గ్రామం చెప్పండి",voiceUnsupported:"ఈ బ్రౌజర్‌లో వాయిస్ సదుపాయం లేదు.",voiceError:"వినలేకపోయాం. మళ్లీ ప్రయత్నించండి లేదా టైప్ చేయండి.",resultError:"ధరలు రాలేదు. ప్రాంతాన్ని చూసి మళ్లీ ప్రయత్నించండి.",resultDemo:"నమూనా",sourceDemo:"నమూనా ధరలు",sourceOfficial:"AGMARKNET",perQtl:"క్వింటాల్‌కు",km:"కి.మీ. అంచనా",sellHint:"ధోరణి ఒక సూచన మాత్రమే; ధరకు హామీ కాదు."},
-  hi: {tagline:"आपकी फसल, आपके लिए सही मंडी",language:"भाषा",eyebrow:"मंडी चुनना अब आसान",headline:"बेहतर मंडी चुनें।<br><span>ज़्यादा कमाएँ।</span>",intro:"ढुलाई के अनुमानित खर्च के बाद पास की मंडियों के भाव की तुलना करें और हाल का रुझान देखें।",heroProof:"ढुलाई का अनुमान जोड़कर शुद्ध लाभ के अनुसार 5 पास की मंडियां.",detailsTitle:"आपकी फसल का विवरण",detailsHelp:"आपके सफर के हिसाब से एक आसान अनुमान।",cropLabel:"आप क्या बेच रहे हैं?",cropSearchPlaceholder:"फसल खोजें…",cropPickError:"सूची से फसल चुनें।",farmerLogin:"किसान लॉग इन",marketHome:"मंडी होम",quantityLabel:"कितनी मात्रा?",locationLabel:"आपका गाँव या ज़िला",detectLocation:"मेरी जगह पता करें",currentLocation:"वर्तमान जगह",locating:"आपकी जगह पता की जा रही है…",locationReady:"जगह मिल गई। इसका इस्तेमाल सिर्फ़ इस तुलना के लिए होगा, इसे सेव नहीं किया जाएगा।",locationDenied:"जगह की अनुमति नहीं मिली। इसके बजाय कोई ज़िला चुनें।",locationUnavailable:"इस ब्राउज़र में जगह पता करने की सुविधा उपलब्ध नहीं है।",locationFailed:"आपकी जगह नहीं मिल सकी। ज़िला चुनें या फिर कोशिश करें।",transportLabel:"ढुलाई खर्च का अनुमान",voice:"बोलकर बताएं",distanceNote:"जगह के आधार पर अनुमान के लिए GPS इस्तेमाल करें या ज़िला केंद्र चुनें। GPS जानकारी सिर्फ़ इस तुलना के लिए इस्तेमाल होगी।",compare:"मंडियों की तुलना करें",rankedEyebrow:"आपकी मंडियां",rankedTitle:"पास की 5 मंडियां · शुद्ध लाभ के अनुसार",refresh:"भाव ताज़ा करें",limitation:"अनुमान में मॉडल भाव और आपका ढुलाई खर्च शामिल है। मंडी शुल्क, गुणवत्ता और असली रास्ते का खर्च बदल सकते हैं।",empty:"अपनी फसल और जगह डालें और देखें किस मंडी में ज़्यादा बचेगा।",footer:"किसानों के लिए, खुले भाव के डेटा के साथ।",official:"data.gov.in के आधिकारिक भाव कैश किए गए हैं। हर मंडी की भाव तारीख देखें।",best:"सबसे अच्छा अनुमानित लाभ",net:"आपकी फसल का अनुमानित शुद्ध लाभ",gross:"कुल कीमत",transport:"ढुलाई का अनुमान",modal:"मॉडल भाव / क्विंटल",trend:"हाल का रुझान",rank:"शुद्ध लाभ",first:"सबसे अच्छा विकल्प",asof:"भाव की तारीख",rising:"बढ़ रहा है",falling:"घट रहा है",steady:"लगभग स्थिर",insufficient:"इतिहास कम है",loading:"अच्छी मंडियां देख रहे हैं…",refreshing:"भाव देख रहे हैं…",noKey:"अभी आधिकारिक भाव नहीं आए। नमूना भाव उपलब्ध हैं।",refreshOk:"आधिकारिक भाव कैश ताज़ा हुआ।",refreshZero:"आधिकारिक भाव नहीं आए। API key या एक्सेस देखें।",listening:"सुन रहे हैं… फसल, मात्रा और गाँव बताएं",voiceUnsupported:"इस ब्राउज़र में आवाज़ की सुविधा नहीं है।",voiceError:"सुन नहीं पाए। फिर से बोलें या टाइप करें।",resultError:"भाव नहीं मिले। जगह जाँचकर फिर कोशिश करें।",sourceDemo:"नमूना भाव",sourceOfficial:"AGMARKNET",perQtl:"प्रति क्विंटल",km:"कि.मी. अनुमान",sellHint:"रुझान केवल संकेत है; भाव की गारंटी नहीं।"}
+  en: {
+    tagline: "Your crop. Your best market.",
+    language: "Language",
+    eyebrow: "A clearer way to choose a mandi",
+    headline: "Find a better mandi.<br><span>Keep more.</span>",
+    intro: "Compare nearby market prices after estimated transport cost, then check the recent price direction.",
+    heroProof: "Five nearby markets, ranked by net return. Transport estimate included.",
+    detailsTitle: "Your harvest details",
+    detailsHelp: "A quick estimate, made for your journey.",
+    cropLabel: "What are you selling?",
+    cropSearchPlaceholder: "Search crops…",
+    cropPickError: "Choose a crop from the suggestions.",
+    farmerLogin: "Farmer sign in",
+    marketHome: "Market home",
+    quantityLabel: "How much?",
+    locationLabel: "Your village or district",
+    detectLocation: "Use my location",
+    currentLocation: "My current location",
+    locating: "Finding your location…",
+    locationReady: "Location detected. It will be used for this comparison only and will not be saved.",
+    locationDenied: "Location permission was denied. Select a district instead.",
+    locationUnavailable: "Location detection is not available in this browser.",
+    locationFailed: "Could not detect your location. Select a district or try again.",
+    transportLabel: "Transport cost estimate",
+    voice: "Speak details",
+    distanceNote: "Use GPS for a location-based estimate, or choose a district centre. GPS coordinates are only used for this comparison.",
+    compare: "Compare mandis",
+    rankedEyebrow: "YOUR MARKETS",
+    rankedTitle: "5 nearest mandis, ranked by net return",
+    refresh: "Refresh prices",
+    limitation: "Estimates use modal prices and your transport-cost assumption. Mandi fees, quality grades and actual route costs can change the amount you receive.",
+    empty: "Enter your crop and location to see which nearby mandi may leave you with more.",
+    footer: "Made for farmers, with open price data.",
+    official: "Official prices are cached from data.gov.in. Check the arrival date on each market card.",
+    best: "Best estimated return for",
+    net: "Estimated net for your harvest",
+    gross: "Gross value",
+    transport: "Transport estimate",
+    modal: "Modal price / qtl",
+    trend: "Recent trend",
+    rank: "NET RETURN",
+    first: "BEST MATCH",
+    asof: "Price date",
+    rising: "Rising",
+    falling: "Falling",
+    steady: "Fairly steady",
+    insufficient: "Not enough history",
+    loading: "Finding your best markets…",
+    refreshing: "Checking data.gov.in…",
+    noKey: "Official prices could not be loaded. Sample data remains available.",
+    refreshOk: "Official price cache refreshed.",
+    refreshZero: "No official rows were loaded. Check the connection or add a personal API key.",
+    listening: "Listening… say crop, quantity and village",
+    voiceUnsupported: "Voice input is not supported in this browser.",
+    voiceError: "Could not hear that. Try again or type the details.",
+    resultError: "Could not load prices. Check the location and try again.",
+    sourceDemo: "SAMPLE PRICES",
+    sourceOfficial: "AGMARKNET",
+    perQtl: "per quintal",
+    km: "km est.",
+    sellHint: "The trend is only a recent guide, not a price promise."
+  },
+  te: {
+    tagline: "మీ పంటకు మంచి మార్కెట్",
+    language: "భాష",
+    eyebrow: "మార్కెట్ ఎంచుకోవడం సులభం",
+    headline: "మంచి మార్కెట్ ఎంచుకోండి.<br><span>మరింత ఆదాయం పొందండి.</span>",
+    intro: "రవాణా అంచనా ఖర్చు తర్వాత మార్కెట్ ధరలను పోల్చండి. ఇటీవలి ధరల దిశను కూడా చూడండి.",
+    heroProof: "రవాణా అంచనాతో నికర ఆదాయం ఆధారంగా 5 సమీప మార్కెట్లు.",
+    detailsTitle: "మీ పంట వివరాలు",
+    detailsHelp: "మీ ప్రయాణానికి సరిపోయే త్వరిత అంచనా.",
+    cropLabel: "ఏ పంట అమ్ముతున్నారు?",
+    cropSearchPlaceholder: "పంట కోసం వెతకండి…",
+    cropPickError: "సూచనలలోని పంటను ఎంచుకోండి.",
+    farmerLogin: "రైతు లాగిన్",
+    marketHome: "మార్కెట్ హోమ్",
+    quantityLabel: "ఎంత పరిమాణం?",
+    locationLabel: "మీ గ్రామం లేదా జిల్లా",
+    detectLocation: "నా స్థానాన్ని గుర్తించు",
+    currentLocation: "ప్రస్తుత స్థానం",
+    locating: "మీ స్థానాన్ని గుర్తిస్తోంది…",
+    locationReady: "స్థానం గుర్తించబడింది. ఈ పోలిక కోసం మాత్రమే ఉపయోగిస్తాం; నిల్వ చేయము.",
+    locationDenied: "స్థాన అనుమతి నిరాకరించబడింది. బదులుగా జిల్లాను ఎంచుకోండి.",
+    locationUnavailable: "ఈ బ్రౌజర్‌లో స్థాన గుర్తింపు అందుబాటులో లేదు.",
+    locationFailed: "మీ స్థానం గుర్తించలేకపోయాం. జిల్లాను ఎంచుకోండి లేదా మళ్లీ ప్రయత్నించండి.",
+    transportLabel: "రవాణా ఖర్చు అంచనా",
+    voice: "మాట్లాడి చెప్పండి",
+    distanceNote: "GPSతో మీ స్థానం ఆధారంగా అంచనా పొందండి లేదా జిల్లా కేంద్రాన్ని ఎంచుకోండి. GPS వివరాలు ఈ పోలికకే ఉపయోగిస్తాం.",
+    compare: "మార్కెట్లను పోల్చండి",
+    rankedEyebrow: "మీ మార్కెట్లు",
+    rankedTitle: "సమీపంలోని 5 మార్కెట్లు · నికర ఆదాయం ఆధారంగా",
+    refresh: "ధరలను నవీకరించు",
+    limitation: "అంచనాలో మోడల్ ధర, మీరు ఇచ్చిన రవాణా ఖర్చు మాత్రమే ఉన్నాయి. మార్కెట్ ఫీజులు, నాణ్యత, నిజమైన రవాణా ఖర్చు మారవచ్చు.",
+    empty: "మీ పంట, ప్రాంతం ఎంచుకుని ఏ మార్కెట్లో ఎక్కువ మిగులుతుందో చూడండి.",
+    footer: "రైతుల కోసం, బహిరంగ ధరల సమాచారంతో.",
+    official: "data.gov.in నుంచి అధికారిక ధరలు నిల్వయ్యాయి. ప్రతి మార్కెట్ ధర తేదీని చూడండి.",
+    best: "అత్యుత్తమ అంచనా ఆదాయం",
+    net: "మీ పంటకు అంచనా నికర ఆదాయం",
+    gross: "మొత్తం విలువ",
+    transport: "రవాణా అంచనా",
+    modal: "మోడల్ ధర / క్వింటాల్",
+    trend: "ఇటీవలి ధోరణి",
+    rank: "నికర ఆదాయం",
+    first: "మంచి ఎంపిక",
+    asof: "ధర తేదీ",
+    rising: "పెరుగుతోంది",
+    falling: "తగ్గుతోంది",
+    steady: "స్థిరంగా ఉంది",
+    insufficient: "సరిపడా చరిత్ర లేదు",
+    loading: "మంచి మార్కెట్లు చూస్తున్నాం…",
+    refreshing: "ధరలను చూస్తున్నాం…",
+    noKey: "data.gov.in API కీ లేదు. నమూనా ధరలు చూపిస్తున్నాం.",
+    refreshOk: "అధికారిక ధరలు నవీకరించబడ్డాయి.",
+    refreshZero: "అధికారిక ధరలు రాలేదు. API కీ లేదా అనుమతులను చూడండి.",
+    listening: "వింటున్నాం… పంట, పరిమాణం, గ్రామం చెప్పండి",
+    voiceUnsupported: "ఈ బ్రౌజర్‌లో వాయిస్ సదుపాయం లేదు.",
+    voiceError: "వినలేకపోయాం. మళ్లీ ప్రయత్నించండి లేదా టైప్ చేయండి.",
+    resultError: "ధరలు రాలేదు. ప్రాంతాన్ని చూసి మళ్లీ ప్రయత్నించండి.",
+    sourceDemo: "నమూనా ధరలు",
+    sourceOfficial: "AGMARKNET",
+    perQtl: "క్వింటాల్‌కు",
+    km: "కి.మీ. అంచనా",
+    sellHint: "ధోరణి ఒక సూచన మాత్రమే; ధరకు హామీ కాదు."
+  },
+  hi: {
+    tagline: "आपकी फसल, आपके लिए सही मंडी",
+    language: "भाषा",
+    eyebrow: "मंडी चुनना अब आसान",
+    headline: "बेहतर मंडी चुनें।<br><span>ज़्यादा कमाएँ।</span>",
+    intro: "ढुलाई के अनुमानित खर्च के बाद पास की मंडियों के भाव की तुलना करें और हाल का रुझान देखें।",
+    heroProof: "ढुलाई का अनुमान जोड़कर शुद्ध लाभ के अनुसार 5 पास की मंडियां।",
+    detailsTitle: "आपकी फसल का विवरण",
+    detailsHelp: "आपके सफर के हिसाब से एक आसान अनुमान।",
+    cropLabel: "आप क्या बेच रहे हैं?",
+    cropSearchPlaceholder: "फसल खोजें…",
+    cropPickError: "सूची से फसल चुनें।",
+    farmerLogin: "किसान लॉग इन",
+    marketHome: "मंडी होम",
+    quantityLabel: "कितनी मात्रा?",
+    locationLabel: "आपका गाँव या ज़िला",
+    detectLocation: "मेरी जगह पता करें",
+    currentLocation: "वर्तमान जगह",
+    locating: "आपकी जगह पता की जा रही है…",
+    locationReady: "जगह मिल गई। इसका इस्तेमाल सिर्फ़ इस तुलना के लिए होगा, इसे सेव नहीं किया जाएगा।",
+    locationDenied: "जगह की अनुमति नहीं मिली। इसके बजाय कोई ज़िला चुनें।",
+    locationUnavailable: "इस ब्राउज़र में जगह पता करने की सुविधा उपलब्ध नहीं है।",
+    locationFailed: "आपकी जगह नहीं मिल सकी। ज़िला चुनें या फिर कोशिश करें।",
+    transportLabel: "ढुलाई खर्च का अनुमान",
+    voice: "बोलकर बताएं",
+    distanceNote: "जगह के आधार पर अनुमान के लिए GPS इस्तेमाल करें या ज़िला केंद्र चुनें। GPS जानकारी सिर्फ़ इस तुलना के लिए इस्तेमाल होगी।",
+    compare: "मंडियों की तुलना करें",
+    rankedEyebrow: "आपकी मंडियां",
+    rankedTitle: "पास की 5 मंडियां · शुद्ध लाभ के अनुसार",
+    refresh: "भाव ताज़ा करें",
+    limitation: "अनुमान में मॉडल भाव और आपका ढुलाई खर्च शामिल है। मंडी शुल्क, गुणवत्ता और असली रास्ते का खर्च बदल सकते हैं।",
+    empty: "अपनी फसल और जगह डालें और देखें किस मंडी में ज़्यादा बचेगा।",
+    footer: "किसानों के लिए, खुले भाव के डेटा के साथ।",
+    official: "data.gov.in के आधिकारिक भाव कैश किए गए हैं। हर मंडी की भाव तारीख देखें।",
+    best: "सबसे अच्छा अनुमानित लाभ",
+    net: "आपकी फसल का अनुमानित शुद्ध लाभ",
+    gross: "कुल कीमत",
+    transport: "ढुलाई का अनुमान",
+    modal: "मॉडल भाव / क्विंटल",
+    trend: "हाल का रुझान",
+    rank: "शुद्ध लाभ",
+    first: "सबसे अच्छा विकल्प",
+    asof: "भाव की तारीख",
+    rising: "बढ़ रहा है",
+    falling: "घट रहा है",
+    steady: "लगभग स्थिर",
+    insufficient: "इतिहास कम है",
+    loading: "अच्छी मंडियां देख रहे हैं…",
+    refreshing: "भाव देख रहे हैं…",
+    noKey: "अभी आधिकारिक भाव नहीं आए। नमूना भाव उपलब्ध हैं।",
+    refreshOk: "आधिकारिक भाव कैश ताज़ा हुआ।",
+    refreshZero: "आधिकारिक भाव नहीं आए। API key या एक्सेस देखें।",
+    listening: "सुन रहे हैं… फसल, मात्रा और गाँव बताएं",
+    voiceUnsupported: "इस ब्राउज़र में आवाज़ की सुविधा नहीं है।",
+    voiceError: "सुन नहीं पाए। फिर से बोलें या टाइप करें।",
+    resultError: "भाव नहीं मिले। जगह जाँचकर फिर कोशिश करें।",
+    sourceDemo: "नमूना भाव",
+    sourceOfficial: "AGMARKNET",
+    perQtl: "प्रति क्विंटल",
+    km: "कि.मी. अनुमान",
+    sellHint: "रुझान केवल संकेत है; भाव की गारंटी नहीं।"
+  }
 };
 
 let currentLanguage = "en";
 let lastResult = null;
 let currentCoordinates = null;
+let locationMessageKey = null;
+let locationMessageIsError = false;
 const $ = (id) => document.getElementById(id);
-const fmtMoney = (value) => new Intl.NumberFormat("en-IN", {style:"currency", currency:"INR", maximumFractionDigits:0}).format(value);
+const fmtMoney = (value) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(value);
 const t = (key) => translations[currentLanguage][key] || translations.en[key] || key;
 
-function setLanguage(language) {
-  currentLanguage = translations[language] ? language : "en";
-  document.documentElement.lang = currentLanguage === "te" ? "te" : currentLanguage === "hi" ? "hi" : "en";
+function applyTranslations() {
   document.querySelectorAll("[data-i18n]").forEach((node) => {
     const value = translations[currentLanguage][node.dataset.i18n];
     if (value) node.innerHTML = value;
   });
-  document.querySelectorAll("[data-i18n-placeholder]").forEach((node)=>{const placeholder=translations[currentLanguage][node.dataset.i18nPlaceholder];if(placeholder)node.setAttribute("placeholder",placeholder);}); if (lastResult) renderResults(lastResult);
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((node) => {
+    const value = translations[currentLanguage][node.dataset.i18nPlaceholder];
+    if (value) node.setAttribute("placeholder", value);
+  });
+  const gpsOption = $("gps-location-option");
+  if (gpsOption) gpsOption.textContent = t("currentLocation");
+  const locationButton = $("detect-location");
+  if (locationButton && !locationButton.disabled) {
+    locationButton.querySelector("span:last-child").textContent = t("detectLocation");
+  }
+  if (locationMessageKey) {
+    const status = $("location-status");
+    status.textContent = t(locationMessageKey);
+    status.classList.toggle("error", locationMessageIsError);
+  }
+}
+
+function setLanguage(language) {
+  currentLanguage = translations[language] ? language : "en";
+  document.documentElement.lang = currentLanguage === "te" ? "te" : currentLanguage === "hi" ? "hi" : "en";
+  applyTranslations();
+  if (lastResult) renderResults(lastResult);
 }
 
 async function loadLocations() {
   try {
     const response = await fetch("/api/locations");
     const locations = await response.json();
-    const select = $("location"); const selected = select.value; [...locations].sort((a, b) => a.name.localeCompare(b.name)).forEach((item) => { if (!Array.from(select.options).some((option) => option.value === item.name)) select.add(new Option(`${item.district} · ${item.state}`, item.name)); }); if (Array.from(select.options).some((option) => option.value === selected)) select.value = selected;
-  } catch (_) { /* The default Medchal value still works if this list cannot load. */ }
-}function setCrop(cropId){const crop=$("crop");const option=Array.from(crop.options).find((item)=>item.value===cropId);if(!option)return;crop.value=cropId;const search=$("crop-search");search.value=option.textContent.trim();search.setCustomValidity("");}
-function initializeCropSearch(){
-  const crop=$("crop");
-  const search=$("crop-search");
-  const menu=$("crop-options");
-  const toggle=$("crop-picker-toggle");
+    const select = $("location");
+    const selected = select.value;
+    [...locations]
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .forEach((item) => {
+        if (!Array.from(select.options).some((option) => option.value === item.name)) {
+          select.add(new Option(`${item.district} · ${item.state}`, item.name));
+        }
+      });
+    if (Array.from(select.options).some((option) => option.value === selected)) {
+      select.value = selected;
+    }
+  } catch (_) {
+    /* The default Medchal value still works if this list cannot load. */
+  }
+}
+
+function setCrop(cropId) {
+  const crop = $("crop");
+  const option = Array.from(crop.options).find((item) => item.value === cropId);
+  if (!option) return;
+  crop.value = cropId;
+  $("crop-search").value = option.textContent.trim();
+  $("crop-search").setCustomValidity("");
+}
+
+function initializeCropSearch() {
+  const crop = $("crop");
+  const search = $("crop-search");
+  const menu = $("crop-options");
+  const toggle = $("crop-picker-toggle");
   setCrop(crop.value);
-  const sourceOptions=Array.from(crop.options);
-  const setExpanded=(expanded)=>{
-    menu.hidden=!expanded;
-    toggle.setAttribute("aria-expanded",String(expanded));
-    search.setAttribute("aria-expanded",String(expanded));
+  const sourceOptions = Array.from(crop.options);
+  const setExpanded = (expanded) => {
+    menu.hidden = !expanded;
+    toggle.setAttribute("aria-expanded", String(expanded));
+    search.setAttribute("aria-expanded", String(expanded));
   };
-  const closeMenu=()=>setExpanded(false);
-  const renderOptions=()=>{
-    const query=search.value.trim().toLocaleLowerCase();
-    const matches=sourceOptions.filter((option)=>!query||option.textContent.trim().toLocaleLowerCase().includes(query)||option.value.toLocaleLowerCase().includes(query));
+  const closeMenu = () => setExpanded(false);
+  const renderOptions = () => {
+    const query = search.value.trim().toLocaleLowerCase();
+    const matches = sourceOptions.filter((option) =>
+      !query || option.textContent.trim().toLocaleLowerCase().includes(query) || option.value.toLocaleLowerCase().includes(query)
+    );
     menu.replaceChildren();
-    matches.forEach((option)=>{
-      const item=document.createElement("button");
-      item.type="button";
-      item.className="crop-option";
-      item.setAttribute("role","option");
-      item.setAttribute("aria-selected",String(option.value===crop.value));
-      item.textContent=option.textContent.trim();
-      item.addEventListener("mousedown",(event)=>event.preventDefault());
-      item.addEventListener("click",()=>{setCrop(option.value);closeMenu();search.focus();});
+    matches.forEach((option) => {
+      const item = document.createElement("button");
+      item.type = "button";
+      item.className = "crop-option";
+      item.setAttribute("role", "option");
+      item.setAttribute("aria-selected", String(option.value === crop.value));
+      item.textContent = option.textContent.trim();
+      item.addEventListener("mousedown", (event) => event.preventDefault());
+      item.addEventListener("click", () => {
+        setCrop(option.value);
+        closeMenu();
+        search.focus();
+      });
       menu.appendChild(item);
     });
-    setExpanded(matches.length>0);
+    setExpanded(matches.length > 0);
   };
-  const syncSelection=()=>{
-    const value=search.value.trim().toLocaleLowerCase();
-    const exact=sourceOptions.find((option)=>option.textContent.trim().toLocaleLowerCase()===value||option.value.toLocaleLowerCase()===value);
-    const matches=value?sourceOptions.filter((option)=>option.textContent.trim().toLocaleLowerCase().includes(value)||option.value.toLocaleLowerCase().includes(value)):[];
-    const match=exact||(matches.length===1?matches[0]:null);
-    crop.value=match?match.value:"";
-    search.setCustomValidity(match?"":t("cropPickError"));
+  const syncSelection = () => {
+    const value = search.value.trim().toLocaleLowerCase();
+    const exact = sourceOptions.find((item) =>
+      item.textContent.trim().toLocaleLowerCase() === value || item.value.toLocaleLowerCase() === value
+    );
+    const matches = value ? sourceOptions.filter((item) =>
+      item.textContent.trim().toLocaleLowerCase().includes(value) || item.value.toLocaleLowerCase().includes(value)
+    ) : [];
+    const option = exact || (matches.length === 1 ? matches[0] : null);
+    crop.value = option ? option.value : "";
+    search.setCustomValidity(option ? "" : t("cropPickError"));
   };
-  search.addEventListener("input",()=>{syncSelection();renderOptions();});
-  search.addEventListener("change",syncSelection);
-  search.addEventListener("focus",renderOptions);
-  search.addEventListener("blur",()=>window.setTimeout(closeMenu,120));
-  search.addEventListener("keydown",(event)=>{
-    if(event.key==="Escape"){closeMenu();return;}
-    if(event.key==="ArrowDown"){
-      if(menu.hidden)renderOptions();
-      const first=menu.querySelector(".crop-option");
-      if(first){event.preventDefault();first.focus();}
+  search.addEventListener("input", () => {
+    syncSelection();
+    renderOptions();
+  });
+  search.addEventListener("change", syncSelection);
+  search.addEventListener("focus", renderOptions);
+  search.addEventListener("blur", () => window.setTimeout(closeMenu, 120));
+  search.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeMenu();
+      return;
+    }
+    if (event.key === "ArrowDown") {
+      if (menu.hidden) renderOptions();
+      const first = menu.querySelector(".crop-option");
+      if (first) {
+        event.preventDefault();
+        first.focus();
+      }
     }
   });
-  toggle.addEventListener("click",()=>{
-    if(!menu.hidden){closeMenu();return;}
+  toggle.addEventListener("click", () => {
+    if (!menu.hidden) {
+      closeMenu();
+      return;
+    }
     renderOptions();
     search.focus();
   });
 }
+
 function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g, (ch) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "'":"&#39;"}[ch]));
+  return String(value).replace(/[&<>"']/g, (ch) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[ch]));
 }
 
 function trendMarkup(item) {
   const direction = item.trend.direction;
-  const label = direction === "rising" ? t("rising") : direction === "falling" ? t("falling") : direction === "steady" ? t("steady") : t("insufficient");
-  const arrow = direction === "rising" ? "↗" : direction === "falling" ? "↘" : direction === "steady" ? "→" : "·";
+  const label =
+    direction === "rising"
+      ? t("rising")
+      : direction === "falling"
+      ? t("falling")
+      : direction === "steady"
+      ? t("steady")
+      : t("insufficient");
+  const arrow =
+    direction === "rising"
+      ? "↗"
+      : direction === "falling"
+      ? "↘"
+      : direction === "steady"
+      ? "→"
+      : "·";
   const change = item.trend.change_pct == null ? "" : ` ${Math.abs(item.trend.change_pct).toFixed(1)}%`;
   return `<span class="trend-pill ${direction}">${arrow} ${label}${change}</span>`;
 }
@@ -103,16 +373,39 @@ function renderResults(data) {
   sourceBadge.classList.toggle("flat", data.source === "demo");
   sourceBadge.classList.toggle("up", data.source !== "demo");
   sourceBadge.hidden = false;
+
   const best = data.recommendations[0];
   const summaryTitle = `${t("best")} · ${escapeHtml(best.mandi)}`;
-  $("summary").innerHTML = `<div class="signal-icon">${data.signal.code === "rising" ? "↗" : data.signal.code === "falling" ? "↘" : "₹"}</div><div class="summary-copy"><p class="summary-label">${t("best")}</p><h3>${summaryTitle}</h3><p>${escapeHtml(data.signal.text)} ${t("sellHint")}</p></div>`;
-  $("market-list").innerHTML = data.recommendations.map((item, index) => `
+  $("summary").innerHTML = `
+    <div class="signal-icon">${data.signal.code === "rising" ? "↗" : data.signal.code === "falling" ? "↘" : "₹"}</div>
+    <div class="summary-copy">
+      <p class="summary-label">${t("best")}</p>
+      <h3>${summaryTitle}</h3>
+      <p>${escapeHtml(data.signal.text)} ${t("sellHint")}</p>
+    </div>`;
+
+  $("market-list").innerHTML = data.recommendations
+    .map(
+      (item, index) => `
     <article class="market-card ${index === 0 ? "best" : ""}">
-      <div class="market-name"><span class="market-rank">${index === 0 ? "★" : String(index + 1).padStart(2, "0")}</span><div><h3>${escapeHtml(item.mandi)}${index === 0 ? ` <span class="trend-pill up">${t("first")}</span>` : ""}</h3><p>${escapeHtml(item.district)}, ${escapeHtml(item.state)} · ${item.distance_km} ${t("km")}</p></div></div>
+      <div class="market-name">
+        <span class="market-rank">${index === 0 ? "★" : String(index + 1).padStart(2, "0")}</span>
+        <div>
+          <h3>${escapeHtml(item.mandi)}${index === 0 ? ` <span class="trend-pill up">${t("first")}</span>` : ""}</h3>
+          <p>${escapeHtml(item.district)}, ${escapeHtml(item.state)} · ${item.distance_km} ${t("km")}</p>
+        </div>
+      </div>
       <div class="market-metric price"><span>${t("modal")}</span><strong>${fmtMoney(item.modal_price)}</strong></div>
       <div class="market-metric trend-metric"><span>${t("trend")}</span>${trendMarkup(item)}</div>
-      <div class="net-metric"><span class="summary-label">${t("rank")}</span><strong>${fmtMoney(item.net_total)}</strong><small>${fmtMoney(item.transport_cost)} ${t("transport").toLowerCase()} · ${t("asof")} ${escapeHtml(item.price_date)}</small></div>
-    </article>`).join("");
+      <div class="net-metric">
+        <span class="summary-label">${t("rank")}</span>
+        <strong>${fmtMoney(item.net_total)}</strong>
+        <small>${fmtMoney(item.transport_cost)} ${t("transport").toLowerCase()} · ${t("asof")} ${escapeHtml(item.price_date)}</small>
+      </div>
+    </article>`
+    )
+    .join("");
+
   $("results").hidden = false;
   $("empty-state").hidden = true;
 }
@@ -123,9 +416,45 @@ function showError(message) {
   box.hidden = false;
 }
 
-function hideError() { $("error-box").hidden = true; }
+function hideError() {
+  $("error-box").hidden = true;
+}
 
-function compare(event) {
+async function fetchRecommendations() {
+  hideError();
+  const button = $("submit-button");
+  const old = button.innerHTML;
+  button.disabled = true;
+  button.querySelector("span:first-child").textContent = t("loading");
+  const params = new URLSearchParams({
+    crop: $("crop").value,
+    quantity: $("quantity").value,
+    location: $("location").value.trim(),
+    transport_rate: $("transport-rate").value
+  });
+  if (currentCoordinates) {
+    params.set("latitude", currentCoordinates.latitude);
+    params.set("longitude", currentCoordinates.longitude);
+  }
+
+  try {
+    const response = await fetch(`/api/recommendations?${params}`);
+    const body = await response.json();
+    if (!response.ok) {
+      throw new Error(typeof body.detail === "string" ? body.detail : body.detail?.message || t("resultError"));
+    }
+    renderResults(body);
+  } catch (error) {
+    $("empty-state").hidden = true;
+    showError(error.message || t("resultError"));
+  } finally {
+    button.disabled = false;
+    button.innerHTML = old;
+    applyTranslations();
+  }
+}
+
+async function compare(event) {
   event.preventDefault();
   const params = new URLSearchParams({
     crop: $("crop").value,
@@ -138,110 +467,202 @@ function compare(event) {
     params.set("latitude", currentCoordinates.latitude);
     params.set("longitude", currentCoordinates.longitude);
   }
-  window.location.assign(`/comparison?` + params.toString());
+  window.location.assign(`/comparison?${params.toString()}`);
 }
 
 function detectCurrentLocation() {
   const button = $("detect-location");
   const label = button.querySelector("span:last-child");
-  const status = $("location-status");
-  const showStatus = (key, isError = false) => {
+  const setStatus = (key, isError = false) => {
+    const status = $("location-status");
+    locationMessageKey = key;
+    locationMessageIsError = isError;
     status.textContent = t(key);
     status.classList.toggle("error", isError);
     status.hidden = false;
   };
-  if (!navigator.geolocation) { showStatus("locationUnavailable", true); return; }
+  if (!navigator.geolocation) {
+    setStatus("locationUnavailable", true);
+    return;
+  }
   button.disabled = true;
   label.textContent = t("locating");
-  navigator.geolocation.getCurrentPosition((position) => {
-    currentCoordinates = {latitude: position.coords.latitude, longitude: position.coords.longitude};
-    const select = $("location");
-    let gpsOption = $("gps-location-option");
-    if (!gpsOption) { gpsOption = new Option(t("currentLocation"), "__gps__"); gpsOption.id = "gps-location-option"; select.add(gpsOption); }
-    select.value = "__gps__";
-    button.disabled = false;
-    label.textContent = t("detectLocation");
-    showStatus("locationReady");
-  }, (error) => {
-    button.disabled = false;
-    label.textContent = t("detectLocation");
-    showStatus(error.code === error.PERMISSION_DENIED ? "locationDenied" : "locationFailed", true);
-  }, {enableHighAccuracy:false, timeout:12000, maximumAge:60000});
+  navigator.geolocation.getCurrentPosition(
+    (position) => {
+      currentCoordinates = {
+        latitude: position.coords.latitude,
+        longitude: position.coords.longitude
+      };
+      const select = $("location");
+      let gpsOption = $("gps-location-option");
+      if (!gpsOption) {
+        gpsOption = new Option(t("currentLocation"), "__gps__");
+        gpsOption.id = "gps-location-option";
+        select.add(gpsOption);
+      }
+      select.value = "__gps__";
+      button.disabled = false;
+      label.textContent = t("detectLocation");
+      setStatus("locationReady");
+    },
+    (error) => {
+      button.disabled = false;
+      label.textContent = t("detectLocation");
+      setStatus(error.code === error.PERMISSION_DENIED ? "locationDenied" : "locationFailed", true);
+    },
+    { enableHighAccuracy: false, timeout: 12000, maximumAge: 60000 }
+  );
 }
-
-
 
 async function refreshPrices() {
   const button = $("refresh-button");
   const old = button.innerHTML;
   button.disabled = true;
   button.innerHTML = `↻ ${t("refreshing")}`;
+
   try {
-    const response = await fetch("/api/refresh", {method:"POST"});
+    const response = await fetch("/api/refresh", { method: "POST" });
     const body = await response.json();
-    showToast(body.updated > 0 ? t("refreshOk") : (body.message.includes("No data.gov.in API key") ? t("noKey") : t("refreshZero")));
-    if (lastResult) await compare(new Event("submit"));
-  } catch (_) { showToast(t("refreshZero")); }
-  finally { button.disabled = false; button.innerHTML = old; }
+    showToast(
+      body.updated > 0
+        ? t("refreshOk")
+        : body.message && body.message.includes("No data.gov.in API key")
+        ? t("noKey")
+        : t("refreshZero")
+    );
+    if (lastResult) await fetchRecommendations();
+  } catch (_) {
+    showToast(t("refreshZero"));
+  } finally {
+    button.disabled = false;
+    button.innerHTML = old;
+    applyTranslations();
+  }
 }
 
 function showToast(message) {
   const toast = $("toast");
   toast.textContent = message;
   toast.hidden = false;
-  window.setTimeout(() => { toast.hidden = true; }, 3600);
+  window.setTimeout(() => {
+    toast.hidden = true;
+  }, 3600);
 }
 
 function startVoice() {
   const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!Recognition) { showToast(t("voiceUnsupported")); return; }
+  if (!Recognition) {
+    showToast(t("voiceUnsupported"));
+    return;
+  }
+
   const recognition = new Recognition();
   recognition.lang = currentLanguage === "te" ? "te-IN" : currentLanguage === "hi" ? "hi-IN" : "en-IN";
   recognition.interimResults = false;
+
   const button = $("voice-button");
   button.classList.add("listening");
   button.querySelector("span:last-child").textContent = t("listening");
+
   recognition.onresult = (event) => {
     const spoken = event.results[0][0].transcript.toLowerCase();
+
     const cropHints = [
-      ["tomato", "టమాట", "टमाटर", "tomato"], ["onion", "ఉల్లిపాయ", "ఉల్లిగడ్డ", "प्याज", "प्याज़"],
+      ["tomato", "టమాట", "टमाटर", "tomato"],
+      ["onion", "ఉల్లిపాయ", "ఉల్లిగడ్డ", "प्याज", "प्याज़"],
       ["green_chilli", "పచ్చిమిర్చి", "మిర్చి", "हरी मिर्च", "green chilli", "green chili"],
-      ["paddy", "వరి", "धान", "paddy", "rice"], ["maize", "మొక్కజొన్న", "मक्का", "maize", "corn"],      ["groundnut", "వేరుశెనగ", "मूंगफली", "groundnut", "peanut"], ["turmeric", "పసుపు", "हल्दी", "turmeric"],
-      ["cotton", "పత్తి", "कपास", "cotton"], ["red_chilli", "ఎండుమిర్చి", "लाल मिर्च", "red chilli", "red chili"],
-      ["red_gram", "కంది", "अरहर", "red gram", "arhar"], ["green_gram", "పెసలు", "मूंग", "green gram", "moong"],
-      ["black_gram", "మినుములు", "उड़द", "black gram", "urad"], ["soybean", "సోయాబీన్", "सोयाबीन", "soybean", "soyabean"],
-      ["jowar", "జొన్న", "ज्वार", "jowar", "sorghum"], ["bajra", "సజ్జలు", "बाजरा", "bajra", "pearl millet"],
-      ["castor", "ఆముదం", "अरंडी", "castor"], ["sesame", "నువ్వులు", "तिल", "sesame", "gingelly", "til"],
-      ["sunflower", "పొద్దుతిరుగుడు", "सूरजमुखी", "sunflower"], ["bengal_gram", "శనగలు", "चना", "bengal gram", "chana"],
-      ["banana", "అరటి", "केला", "banana"], ["mango", "మామిడి", "आम", "mango"], ["potato", "బంగాళాదుంప", "आलू", "potato"]
+      ["paddy", "వరి", "धान", "paddy", "rice"],
+      ["maize", "మొక్కజొన్న", "मक्का", "maize", "corn"],
+      ["groundnut", "వేరుశెనగ", "मूंगफली", "groundnut", "peanut"],
+      ["turmeric", "పసుపు", "हल्दी", "turmeric"],
+      ["cotton", "పత్తి", "कपास", "cotton"],
+      ["red_chilli", "ఎండుమిర్చి", "लाल मिर्च", "red chilli", "red chili"],
+      ["red_gram", "కంది", "अरहर", "red gram", "arhar"],
+      ["green_gram", "పెసలు", "मूंग", "green gram", "moong"],
+      ["black_gram", "మినుములు", "उड़द", "black gram", "urad"],
+      ["soybean", "సోయాబీన్", "सोयाबीन", "soybean", "soyabean"],
+      ["jowar", "జొన్న", "ज्वार", "jowar", "sorghum"],
+      ["bajra", "సజ్జలు", "बाजरा", "bajra", "pearl millet"],
+      ["castor", "ఆముదం", "अरंडी", "castor"],
+      ["sesame", "నువ్వులు", "तिल", "sesame", "gingelly", "til"],
+      ["sunflower", "పొద్దుతిరుగుడు", "सूरजमुखी", "sunflower"],
+      ["bengal_gram", "శనగలు", "चना", "bengal gram", "chana"],
+      ["banana", "అరటి", "केला", "banana"],
+      ["mango", "మామిడి", "आम", "mango"],
+      ["potato", "బంగాళాదుంప", "आलू", "potato"]
     ];
-    for (const [id, ...hints] of cropHints) if (hints.some((word) => spoken.includes(word))) { setCrop(id); break; }
-    const digitText = spoken.replace(/[०-९]/g, (ch) => String("०१२३४५६७८९".indexOf(ch))).replace(/[౦-౯]/g, (ch) => String("౦౧౨౩౪౫౬౭౮౯".indexOf(ch)));
+
+    for (const [id, ...hints] of cropHints) {
+      if (hints.some((word) => spoken.includes(word.toLowerCase()))) {
+        setCrop(id);
+        break;
+      }
+    }
+
+    const digitText = spoken
+      .replace(/[०-९]/g, (ch) => String("०१२३४५६७८९".indexOf(ch)))
+      .replace(/[౦-౯]/g, (ch) => String("౦౧౨౩౪౫౬౭౮౯".indexOf(ch)));
+
     const quantityMatch = digitText.match(/\b(\d+(?:\.\d+)?)\b/);
-    if (quantityMatch) $("quantity").value = quantityMatch[1];
-    else {
-      const numberWords = [["twenty five", "ఇరవై ఐదు", "पच्चीस", 25], ["twenty", "ఇరవై", "बीस", 20], ["fifteen", "పదిహేను", "पंद्रह", 15], ["ten", "పది", "दस", 10], ["five", "ఐదు", "पाँच", 5], ["వంద", "सौ", "hundred", 100]];
-      const spokenAmount = numberWords.find((item) => item.slice(0, 3).some((word) => spoken.includes(word)));
+    if (quantityMatch) {
+      $("quantity").value = quantityMatch[1];
+    } else {
+      const numberWords = [
+        ["twenty five", "ఇరవై ఐదు", "पच्चीस", 25],
+        ["twenty", "ఇరవై", "बीस", 20],
+        ["fifteen", "పదిహేను", "पंद्रह", 15],
+        ["ten", "పది", "दस", 10],
+        ["five", "ఐదు", "पाँच", 5],
+        ["hundred", "వంద", "सौ", 100]
+      ];
+      const spokenAmount = numberWords.find((item) =>
+        item.slice(0, 3).some((word) => spoken.includes(word.toLowerCase()))
+      );
       if (spokenAmount) $("quantity").value = spokenAmount[3];
     }
-    const locationTerms = [      ["Medchal-Malkajgiri", "మెద్చల్", "मेडचल", "Medchal"], ["Hyderabad", "హైదరాబాద్", "हैदराबाद"], ["Rangareddy", "రంగారెడ్డి", "रंगारेड्डी"],
-      ["Siddipet", "సిద్దిపేట", "सिद्दीपेट"], ["Karimnagar", "కరీంనగర్", "करीमनगर"], ["Warangal", "వరంగల్", "वारंगल"],
-      ["Nalgonda", "నల్గొండ", "नलगोंडा"], ["Khammam", "ఖమ్మం", "खम्मम"], ["Nizamabad", "నిజామాబాద్", "निजामाबाद"],
-      ["Adilabad", "ఆదిలాబాద్", "आदिलाबाद"], ["Bhadradri Kothagudem", "భద్రాద్రి కొత్తగూడెం", "भद्राद्री कोठागुडेम"],
-      ["Hanumakonda", "హనుమకొండ", "हनुमाकोंडा"], ["Jagtial", "జగిత్యాల", "जगतियाल"], ["Jangaon", "జనగామ", "जनगांव"],
-      ["Jayashankar Bhupalpally", "జయశంకర్ భూపాలపల్లి", "जयशंकर भूपालपल्ली"], ["Jogulamba Gadwal", "జోగులాంబ గద్వాల", "जोगुलांबा गडवाल"],
-      ["Kamareddy", "కామారెడ్డి", "कामारेड्डी"], ["Kumuram Bheem", "కుమురం భీం", "कुमुरम भीम"],
-      ["Mahabubabad", "మహబూబాబాద్", "महबूबाबाद"], ["Mahabubnagar", "మహబూబ్‌నగర్", "महबूबनगर"],
-      ["Mancherial", "మంచిర్యాల", "मंचेरियल"], ["Medak", "మెదక్", "मेडक"], ["Mulugu", "ములుగు", "मुलुगु"],
-      ["Nagarkurnool", "నాగర్‌కర్నూల్", "नगरकुरनूल"], ["Narayanpet", "నారాయణపేట", "नारायणपेट"],
-      ["Nirmal", "నిర్మల్", "निर्मल"], ["Peddapalli", "పెద్దపల్లి", "पेद्दापल्ली"],
-      ["Rajanna Sircilla", "రాజన్న సిరిసిల్ల", "राजन्ना सिरसिल्ला"], ["Sangareddy", "సంగారెడ్డి", "संगारेड्डी"],
-      ["Suryapet", "సూర్యాపేట", "सूर्यापेट"], ["Vikarabad", "వికారాబాద్", "विकाराबाद"],
-      ["Wanaparthy", "వనపర్తి", "वानापर्थी"], ["Yadadri Bhuvanagiri", "యాదాద్రి భువనగిరి", "यादाद्रि भुवनगिरि"]
+
+    const locationTerms = [
+      ["Medchal-Malkajgiri", "మెద్చల్", "मेडचल", "Medchal"],
+      ["Hyderabad", "హైదరాబాద్", "हैदराबाद"],
+      ["Rangareddy", "రంగారెడ్డి", "रंगारेड्डी"],
+      ["Siddipet", "సిద్దిపేట", "सिद्दीपेट"],
+      ["Karimnagar", "కరీంనగర్", "करीमनगर"],
+      ["Warangal", "వరంగల్", "वारंगल"],
+      ["Nalgonda", "నల్గొండ", "नलगोंडा"],
+      ["Khammam", "ఖమ్మం", "खम्मम"],
+      ["Nizamabad", "నిజామాబాద్", "निजामाबाद"],
+      ["Adilabad", "ఆదిలాబాద్", "आदिलाबाद"],
+      ["Bhadradri Kothagudem", "భద్రాద్రి కొత్తగూడెం", "भद्राद्री कोठागुडेम"],
+      ["Hanumakonda", "హనుమకొండ", "हनुमाकोंडा"],
+      ["Jagtial", "జగిత్యాల", "जगतियाल"],
+      ["Jangaon", "జనగామ", "जनगांव"],
+      ["Jayashankar Bhupalpally", "జయశంకర్ భూపాలపల్లి", "जयशंकर भूपालपल्ली"],
+      ["Jogulamba Gadwal", "జోగులాంబ గద్వాల", "जोगुलांबा गडवाल"],
+      ["Kamareddy", "కామారెడ్డి", "कामारेड्डी"],
+      ["Kumuram Bheem", "కుమురం భీం", "कुमुरम भीम"],
+      ["Mahabubabad", "మహబూబాబాద్", "महबूबाबाद"],
+      ["Mahabubnagar", "మహబూబ్‌నగర్", "महबूबनगर"],
+      ["Mancherial", "మంచిర్యాల", "मंचेरियल"],
+      ["Medak", "మెదక్", "मेडक"],
+      ["Mulugu", "ములుగు", "मुलुगु"],
+      ["Nagarkurnool", "నాగర్‌కర్నూల్", "नगरकुरनूल"],
+      ["Narayanpet", "నారాయణపేట", "नारायणपेट"],
+      ["Nirmal", "నిర్మల్", "निर्मल"],
+      ["Peddapalli", "పెద్దపల్లి", "पेद्दापल्ली"],
+      ["Rajanna Sircilla", "రాజన్న సిరిసిల్ల", "राजन्ना सिरसिल्ला"],
+      ["Sangareddy", "సంగారెడ్డి", "संगारेड्डी"],
+      ["Suryapet", "సూర్యాపేట", "सूर्यापेट"],
+      ["Vikarabad", "వికారాబాద్", "विकाराबाद"],
+      ["Wanaparthy", "వనపర్తి", "वानापर्थी"],
+      ["Yadadri Bhuvanagiri", "యాదాద్రి భువనగిరి", "यादाद्रि भुवनगिरि"]
     ];
-    const foundLocation = locationTerms.find(([name, ...terms]) => [name, ...terms].some((term) => spoken.includes(term.toLowerCase())));
+
+    const foundLocation = locationTerms.find(([name, ...terms]) =>
+      [name, ...terms].some((term) => spoken.includes(term.toLowerCase()))
+    );
     if (foundLocation) {
       currentCoordinates = null;
+      locationMessageKey = null;
       $("location-status").hidden = true;
       const gpsOption = $("gps-location-option");
       if (gpsOption) gpsOption.remove();
@@ -249,8 +670,12 @@ function startVoice() {
     }
     showToast(spoken);
   };
+
   recognition.onerror = () => showToast(t("voiceError"));
-  recognition.onend = () => { button.classList.remove("listening"); button.querySelector("span:last-child").textContent = t("voice"); };
+  recognition.onend = () => {
+    button.classList.remove("listening");
+    button.querySelector("span:last-child").textContent = t("voice");
+  };
   recognition.start();
 }
 
@@ -261,6 +686,7 @@ $("detect-location").addEventListener("click", detectCurrentLocation);
 $("location").addEventListener("change", () => {
   if ($("location").value !== "__gps__") {
     currentCoordinates = null;
+    locationMessageKey = null;
     $("location-status").hidden = true;
     const gpsOption = $("gps-location-option");
     if (gpsOption) gpsOption.remove();

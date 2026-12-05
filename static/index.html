@@ -12,20 +12,22 @@
     <section class="hero-frame">
     <header class="topbar">
       <div class="topbar-start">
-      <a class="brand" href="/market" aria-label="Mandi Mitra home">
-        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M19.5 4.5c-6.3.2-11.4 2.6-13.2 6.9-1.2 2.8.1 5.8 2.9 5.8 5.2 0 9.8-5.2 10.3-12.7Z"/><path d="M4.4 20.2c3.6-4.5 7.4-7.6 12.1-10.8M9.8 14.2l-.2-3.5m4.3.5 3.1.1"/></svg></span>
-        <span><strong>Mandi Mitra</strong><small data-i18n="tagline">Your crop. Your best market.</small></span>
-      </a>
+        <a class="brand" href="/market" aria-label="Mandi Mitra home">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M19.5 4.5c-6.3.2-11.4 2.6-13.2 6.9-1.2 2.8.1 5.8 2.9 5.8 5.2 0 9.8-5.2 10.3-12.7Z"/><path d="M4.4 20.2c3.6-4.5 7.4-7.6 12.1-10.8M9.8 14.2l-.2-3.5m4.3.5 3.1.1"/></svg></span>
+          <span><strong>Mandi Mitra</strong><small data-i18n="tagline">Your crop. Your best market.</small></span>
+        </a>
         <nav class="topbar-nav" aria-label="Main navigation">
           <a class="nav-button" href="/login" data-i18n="farmerLogin">Farmer sign in</a>
           <a class="nav-button" href="/market" data-i18n="marketHome">Market home</a>
         </nav>
       </div>
-      <div class="topbar-actions"><label class="language-wrap"><span class="sr-only" data-i18n="language">Language</span>
-        <select id="language" aria-label="Language">
-          <option value="en">English</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option>
-        </select>
-      </label></div>
+      <div class="topbar-actions">
+        <label class="language-wrap"><span class="sr-only" data-i18n="language">Language</span>
+          <select id="language" aria-label="Language">
+            <option value="en">English</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option>
+          </select>
+        </label>
+      </div>
     </header>
 
     <div class="hero-content">
@@ -38,7 +40,7 @@
       </div>
     </section>
 
-    <form id="search-form" class="form-card hero-card">
+      <form id="search-form" class="form-card hero-card">
         <div class="section-heading"><span class="step">01</span><div><h2 data-i18n="detailsTitle">Your harvest details</h2><p data-i18n="detailsHelp">A quick estimate, made for your journey.</p></div></div>
         <div class="field-grid">
           <div class="field crop-field">
@@ -49,13 +51,15 @@
                 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg>
               </button>
               <div id="crop-options" class="crop-options" role="listbox" aria-label="Product options" hidden></div>
-            </div><select id="crop" name="crop" hidden aria-hidden="true" tabindex="-1">
+            </div>
+            <select id="crop" name="crop" hidden aria-hidden="true" tabindex="-1">
               <option value="tomato">Tomato / టమాటా / टमाटर</option>
               <option value="onion">🧅 Onion / ఉల్లిపాయ / प्याज</option>
               <option value="green_chilli">🌶 Green chilli / పచ్చిమిర్చి / हरी मिर्च</option>
               <option value="paddy">🌾 Paddy / వరి / धान</option>
               <option value="maize">🌽 Maize / మొక్కజొన్న / मक्का</option>
-              <option value="groundnut">🥜 Groundnut / వేరుశెనగ / मूंगफली</option>              <option value="turmeric">🟠 Turmeric / పసుపు / हल्दी</option>
+              <option value="groundnut">🥜 Groundnut / వేరుశెనగ / मूंगफली</option>
+              <option value="turmeric">🟠 Turmeric / పసుపు / हल्दी</option>
               <option value="cotton">Cotton / పత్తి / कपास</option>
               <option value="red_chilli">Red chilli / ఎండుమిర్చి / लाल मिर्च</option>
               <option value="red_gram">Red gram / కంది / अरहर</option>
@@ -70,7 +74,7 @@
               <option value="bengal_gram">Bengal gram / శనగలు / चना</option>
               <option value="banana">Banana / అరటి / केला</option>
               <option value="mango">Mango / మామిడి / आम</option>
-              <option value="potato">Potato / బంగాళాదుంప / आलू</option>
+              <option value="potato">Potato / బంగాళదుంప / आलू</option>
             </select>
           </div>
           <label class="field"><span data-i18n="quantityLabel">How much?</span>
@@ -81,7 +85,7 @@
             <select id="location" name="location" required>
               <option value="Medchal-Malkajgiri">Medchal-Malkajgiri</option>
             </select>
-            <button type="button" id="detect-location" class="location-button"><span aria-hidden="true">◎</span><span data-i18n="detectLocation">Use my location</span></button>
+            <button id="detect-location" class="location-button" type="button"><span aria-hidden="true">◎</span><span data-i18n="detectLocation">Use my location</span></button>
             <p id="location-status" class="location-status" role="status" aria-live="polite" hidden></p>
           </div>
           <label class="field"><span data-i18n="transportLabel">Transport cost estimate</span>
@@ -94,19 +98,8 @@
           <button type="submit" id="submit-button" class="primary-button"><span data-i18n="compare">Compare mandis</span><span aria-hidden="true">↗</span></button>
         </div>
       </form>
-    </div>
-    </section>
-
-    <section class="workspace" aria-label="Price comparison">
-      <section id="results" class="results" aria-live="polite" hidden>
-        <div id="summary" class="summary-card"></div>
-        <div class="results-heading"><div><p class="eyebrow" data-i18n="rankedEyebrow">YOUR MARKETS</p><h2 data-i18n="rankedTitle">5 nearest mandis, ranked by net return</h2><span id="data-source" class="trend-pill flat" hidden></span></div><button class="refresh-button" id="refresh-button" type="button" title="Refresh official price cache"><span>↻</span><span data-i18n="refresh">Refresh prices</span></button></div>
-        <div id="market-list" class="market-list"></div>
-        <p class="footnote" data-i18n="limitation">Estimates use modal prices and your transport-cost assumption. Mandi fees, quality grades and actual route costs can change the amount you receive.</p>
-      </section>
-      <div id="empty-state" class="empty-state"><span class="sun-icon">☼</span><p data-i18n="empty">Enter your crop and location to see which nearby mandi may leave you with more.</p></div>
-      <div id="error-box" class="error-box" role="alert" hidden></div>
       <div id="toast" class="toast" role="status" hidden></div>
+    </div>
     </section>
 
     <footer><span>Mandi Mitra</span><span data-i18n="footer">Made for farmers, with open price data.</span></footer>
