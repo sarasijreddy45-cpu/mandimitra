@@ -484,7 +484,9 @@ function initializeCropSearch() {
   const search = $("crop-search");
   const menu = $("crop-options");
   const toggle = $("crop-picker-toggle");
-  setCrop(crop.value);
+  crop.value = "";
+  search.value = "";
+  search.setCustomValidity("");
   const sourceOptions = Array.from(crop.options);
   const setExpanded = (expanded) => {
     menu.hidden = !expanded;
