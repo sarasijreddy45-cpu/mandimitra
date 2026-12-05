@@ -71,33 +71,24 @@ function showError(message) {
 function hideError() { $("error-box").hidden = true; }
 
 async function compare(event) {
-  if (event && typeof event.preventDefault === "function") event.preventDefault();
+  event.preventDefault();
   hideError();
-  const query = new URLSearchParams(window.location.search);
-  const crop = query.get("crop") || "tomato";
-  const quantity = query.get("quantity") || "20";
-  const location = query.get("location") || "Medchal-Malkajgiri";
-  const transportRate = query.get("transport_rate") || "1.5";
-  const params = new URLSearchParams({crop, quantity, location, transport_rate: transportRate});
-  const latitude = query.get("latitude");
-  const longitude = query.get("longitude");
-  if (latitude && longitude) {
-    params.set("latitude", latitude);
-    params.set("longitude", longitude);
-  } else if (currentCoordinates) {
+  const button = $("submit-button");
+  const old = button.innerHTML;
+  button.disabled = true;
+  button.querySelector("span:first-child").textContent = t("loading");
+  const params = new URLSearchParams({crop:$("crop").value, quantity:$("quantity").value, location:$("location").value.trim(), transport_rate:$("transport-rate").value});
+  if (currentCoordinates) {
     params.set("latitude", currentCoordinates.latitude);
     params.set("longitude", currentCoordinates.longitude);
   }
   try {
-    const response = await fetch("/api/recommendations?" + params);
+    const response = await fetch(`/api/recommendations?${params}`);
     const body = await response.json();
     if (!response.ok) throw new Error(typeof body.detail === "string" ? body.detail : body.detail?.message || t("resultError"));
     renderResults(body);
-  } catch (error) {
-    $("empty-state").hidden = true;
-    showError(error.message || t("resultError"));
-  }
-}
+  } catch (error) { showError(error.message || t("resultError")); }
+  finally { button.disabled = false; button.innerHTML = old; }}
 
 function detectCurrentLocation() {
   const button = $("detect-location");
@@ -212,11 +203,17 @@ function startVoice() {
   recognition.start();
 }
 
+$("search-form").addEventListener("submit", compare);
 $("language").addEventListener("change", (event) => setLanguage(event.target.value));
 $("refresh-button").addEventListener("click", refreshPrices);
-const initialQuery = new URLSearchParams(window.location.search);
-const initialCrop = (initialQuery.get("crop") || "tomato").replaceAll("_", " ");
-const initialQuantity = initialQuery.get("quantity") || "20";
-const initialLocation = initialQuery.get("location") || "Medchal-Malkajgiri";
-$("comparison-context").textContent = `${initialCrop} · ${initialQuantity} quintals · ${initialLocation}`;
-compare(null);
+$("voice-button").addEventListener("click", startVoice);
+$("detect-location").addEventListener("click", detectCurrentLocation);
+$("location").addEventListener("change", () => {
+  if ($("location").value !== "__gps__") {
+    currentCoordinates = null;
+    $("location-status").hidden = true;
+    const gpsOption = $("gps-location-option");
+    if (gpsOption) gpsOption.remove();
+  }
+});
+initializeCropSearch(); loadLocations();
