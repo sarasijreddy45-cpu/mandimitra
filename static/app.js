@@ -1,11 +1,12 @@
 const translations = {
-  en: {tagline:"Your crop. Your best market.",language:"Language",eyebrow:"A clearer way to choose a mandi",headline:"Know what you’ll keep<br>after the truck leaves.",intro:"Compare nearby market prices after estimated transport cost, then check the recent price direction.",detailsTitle:"Your harvest details",detailsHelp:"A quick estimate, made for your journey.",cropLabel:"What are you selling?",cropSearchPlaceholder:"Search crops…",cropPickError:"Choose a crop from the suggestions.",farmerLogin:"Farmer sign in",quantityLabel:"How much?",locationLabel:"Your village or district",transportLabel:"Transport cost estimate",voice:"Speak details",distanceNote:"Distance is estimated from district centres; actual road distance can vary.",compare:"Compare mandis",rankedEyebrow:"YOUR MARKETS",rankedTitle:"5 nearest mandis, ranked by net return",refresh:"Refresh prices",limitation:"Estimates use modal prices and your transport-cost assumption. Mandi fees, quality grades and actual route costs can change the amount you receive.",empty:"Enter your crop and location to see which nearby mandi may leave you with more.",footer:"Made for farmers, with open price data.",official:"Official prices are cached from data.gov.in. Check the arrival date on each market card.",best:"Best estimated return for",net:"Estimated net for your harvest",gross:"Gross value",transport:"Transport estimate",modal:"Modal price / qtl",trend:"Recent trend",rank:"NET RETURN",first:"BEST MATCH",asof:"Price date",rising:"Rising",falling:"Falling",steady:"Fairly steady",insufficient:"Not enough history",loading:"Finding your best markets…",refreshing:"Checking data.gov.in…",noKey:"Official prices could not be loaded. Sample data remains available.",refreshOk:"Official price cache refreshed.",refreshZero:"No official rows were loaded. Check the connection or add a personal API key.",listening:"Listening… say crop, quantity and village",voiceUnsupported:"Voice input is not supported in this browser.",voiceError:"Could not hear that. Try again or type the details.",resultError:"Could not load prices. Check the location and try again.",sourceDemo:"SAMPLE PRICES",sourceOfficial:"AGMARKNET",perQtl:"per quintal",km:"km est.",sellHint:"The trend is only a recent guide, not a price promise."},
-  te: {tagline:"మీ పంటకు మంచి మార్కెట్",language:"భాష",eyebrow:"మార్కెట్ ఎంచుకోవడం సులభం",headline:"రవాణా ఖర్చు తీసేసి<br>మీకు మిగిలేదెంతో తెలుసుకోండి.",intro:"రవాణా అంచనా ఖర్చు తర్వాత మార్కెట్ ధరలను పోల్చండి. ఇటీవలి ధరల దిశను కూడా చూడండి.",detailsTitle:"మీ పంట వివరాలు",detailsHelp:"మీ ప్రయాణానికి సరిపోయే త్వరిత అంచనా.",cropLabel:"ఏ పంట అమ్ముతున్నారు?",cropSearchPlaceholder:"పంట కోసం వెతకండి…",cropPickError:"సూచనలలోని పంటను ఎంచుకోండి.",farmerLogin:"రైతు లాగిన్",quantityLabel:"ఎంత పరిమాణం?",locationLabel:"మీ గ్రామం లేదా జిల్లా",transportLabel:"రవాణా ఖర్చు అంచనా",voice:"మాట్లాడి చెప్పండి",distanceNote:"జిల్లా కేంద్రాల ఆధారంగా దూరం అంచనా. రహదారి దూరం మారవచ్చు.",compare:"మార్కెట్లను పోల్చండి",rankedEyebrow:"మీ మార్కెట్లు",rankedTitle:"సమీపంలోని 5 మార్కెట్లు · నికర ఆదాయం ఆధారంగా",refresh:"ధరలను నవీకరించు",limitation:"అంచనాలో మోడల్ ధర, మీరు ఇచ్చిన రవాణా ఖర్చు మాత్రమే ఉన్నాయి. మార్కెట్ ఫీజులు, నాణ్యత, నిజమైన రవాణా ఖర్చు మారవచ్చు.",empty:"మీ పంట, ప్రాంతం ఎంచుకుని ఏ మార్కెట్లో ఎక్కువ మిగులుతుందో చూడండి.",footer:"రైతుల కోసం, బహిరంగ ధరల సమాచారంతో.",official:"data.gov.in నుంచి అధికారిక ధరలు నిల్వయ్యాయి. ప్రతి మార్కెట్ ధర తేదీని చూడండి.",best:"అత్యుత్తమ అంచనా ఆదాయం",net:"మీ పంటకు అంచనా నికర ఆదాయం",gross:"మొత్తం విలువ",transport:"రవాణా అంచనా",modal:"మోడల్ ధర / క్వింటాల్",trend:"ఇటీవలి ధోరణి",rank:"నికర ఆదాయం",first:"మంచి ఎంపిక",asof:"ధర తేదీ",rising:"పెరుగుతోంది",falling:"తగ్గుతోంది",steady:"స్థిరంగా ఉంది",insufficient:"సరిపడా చరిత్ర లేదు",loading:"మంచి మార్కెట్లు చూస్తున్నాం…",refreshing:"ధరలను చూస్తున్నాం…",noKey:"data.gov.in API కీ లేదు. నమూనా ధరలు చూపిస్తున్నాం.",refreshOk:"అధికారిక ధరలు నవీకరించబడ్డాయి.",refreshZero:"అధికారిక ధరలు రాలేదు. API కీ లేదా అనుమతులను చూడండి.",listening:"వింటున్నాం… పంట, పరిమాణం, గ్రామం చెప్పండి",voiceUnsupported:"ఈ బ్రౌజర్‌లో వాయిస్ సదుపాయం లేదు.",voiceError:"వినలేకపోయాం. మళ్లీ ప్రయత్నించండి లేదా టైప్ చేయండి.",resultError:"ధరలు రాలేదు. ప్రాంతాన్ని చూసి మళ్లీ ప్రయత్నించండి.",resultDemo:"నమూనా",sourceDemo:"నమూనా ధరలు",sourceOfficial:"AGMARKNET",perQtl:"క్వింటాల్‌కు",km:"కి.మీ. అంచనా",sellHint:"ధోరణి ఒక సూచన మాత్రమే; ధరకు హామీ కాదు."},
-  hi: {tagline:"आपकी फसल, आपके लिए सही मंडी",language:"भाषा",eyebrow:"मंडी चुनना अब आसान",headline:"ट्रक का खर्च घटाकर<br>आपके पास कितना बचेगा जानें।",intro:"ढुलाई के अनुमानित खर्च के बाद पास की मंडियों के भाव की तुलना करें और हाल का रुझान देखें।",detailsTitle:"आपकी फसल का विवरण",detailsHelp:"आपके सफर के हिसाब से एक आसान अनुमान।",cropLabel:"आप क्या बेच रहे हैं?",cropSearchPlaceholder:"फसल खोजें…",cropPickError:"सूची से फसल चुनें।",farmerLogin:"किसान लॉग इन",quantityLabel:"कितनी मात्रा?",locationLabel:"आपका गाँव या ज़िला",transportLabel:"ढुलाई खर्च का अनुमान",voice:"बोलकर बताएं",distanceNote:"दूरी ज़िला केंद्रों से अनुमानित है; सड़क की दूरी अलग हो सकती है।",compare:"मंडियों की तुलना करें",rankedEyebrow:"आपकी मंडियां",rankedTitle:"पास की 5 मंडियां · शुद्ध लाभ के अनुसार",refresh:"भाव ताज़ा करें",limitation:"अनुमान में मॉडल भाव और आपका ढुलाई खर्च शामिल है। मंडी शुल्क, गुणवत्ता और असली रास्ते का खर्च बदल सकते हैं।",empty:"अपनी फसल और जगह डालें और देखें किस मंडी में ज़्यादा बचेगा।",footer:"किसानों के लिए, खुले भाव के डेटा के साथ।",official:"data.gov.in के आधिकारिक भाव कैश किए गए हैं। हर मंडी की भाव तारीख देखें।",best:"सबसे अच्छा अनुमानित लाभ",net:"आपकी फसल का अनुमानित शुद्ध लाभ",gross:"कुल कीमत",transport:"ढुलाई का अनुमान",modal:"मॉडल भाव / क्विंटल",trend:"हाल का रुझान",rank:"शुद्ध लाभ",first:"सबसे अच्छा विकल्प",asof:"भाव की तारीख",rising:"बढ़ रहा है",falling:"घट रहा है",steady:"लगभग स्थिर",insufficient:"इतिहास कम है",loading:"अच्छी मंडियां देख रहे हैं…",refreshing:"भाव देख रहे हैं…",noKey:"अभी आधिकारिक भाव नहीं आए। नमूना भाव उपलब्ध हैं।",refreshOk:"आधिकारिक भाव कैश ताज़ा हुआ।",refreshZero:"आधिकारिक भाव नहीं आए। API key या एक्सेस देखें।",listening:"सुन रहे हैं… फसल, मात्रा और गाँव बताएं",voiceUnsupported:"इस ब्राउज़र में आवाज़ की सुविधा नहीं है।",voiceError:"सुन नहीं पाए। फिर से बोलें या टाइप करें।",resultError:"भाव नहीं मिले। जगह जाँचकर फिर कोशिश करें।",sourceDemo:"नमूना भाव",sourceOfficial:"AGMARKNET",perQtl:"प्रति क्विंटल",km:"कि.मी. अनुमान",sellHint:"रुझान केवल संकेत है; भाव की गारंटी नहीं।"}
+  en: {tagline:"Your crop. Your best market.",language:"Language",eyebrow:"A clearer way to choose a mandi",headline:"Know what you’ll keep<br>after the truck leaves.",intro:"Compare nearby market prices after estimated transport cost, then check the recent price direction.",detailsTitle:"Your harvest details",detailsHelp:"A quick estimate, made for your journey.",cropLabel:"What are you selling?",cropSearchPlaceholder:"Search crops…",cropPickError:"Choose a crop from the suggestions.",farmerLogin:"Farmer sign in",quantityLabel:"How much?",locationLabel:"Your village or district",detectLocation:"Use my location",currentLocation:"My current location",locating:"Finding your location…",locationReady:"Location detected. It will be used for this comparison only and will not be saved.",locationDenied:"Location permission was denied. Select a district instead.",locationUnavailable:"Location detection is not available in this browser.",locationFailed:"Could not detect your location. Select a district or try again.",transportLabel:"Transport cost estimate",voice:"Speak details",distanceNote:"Use GPS for a location-based estimate, or choose a district centre. GPS coordinates are only used for this comparison.",compare:"Compare mandis",rankedEyebrow:"YOUR MARKETS",rankedTitle:"5 nearest mandis, ranked by net return",refresh:"Refresh prices",limitation:"Estimates use modal prices and your transport-cost assumption. Mandi fees, quality grades and actual route costs can change the amount you receive.",empty:"Enter your crop and location to see which nearby mandi may leave you with more.",footer:"Made for farmers, with open price data.",official:"Official prices are cached from data.gov.in. Check the arrival date on each market card.",best:"Best estimated return for",net:"Estimated net for your harvest",gross:"Gross value",transport:"Transport estimate",modal:"Modal price / qtl",trend:"Recent trend",rank:"NET RETURN",first:"BEST MATCH",asof:"Price date",rising:"Rising",falling:"Falling",steady:"Fairly steady",insufficient:"Not enough history",loading:"Finding your best markets…",refreshing:"Checking data.gov.in…",noKey:"Official prices could not be loaded. Sample data remains available.",refreshOk:"Official price cache refreshed.",refreshZero:"No official rows were loaded. Check the connection or add a personal API key.",listening:"Listening… say crop, quantity and village",voiceUnsupported:"Voice input is not supported in this browser.",voiceError:"Could not hear that. Try again or type the details.",resultError:"Could not load prices. Check the location and try again.",sourceDemo:"SAMPLE PRICES",sourceOfficial:"AGMARKNET",perQtl:"per quintal",km:"km est.",sellHint:"The trend is only a recent guide, not a price promise."},
+  te: {tagline:"మీ పంటకు మంచి మార్కెట్",language:"భాష",eyebrow:"మార్కెట్ ఎంచుకోవడం సులభం",headline:"రవాణా ఖర్చు తీసేసి<br>మీకు మిగిలేదెంతో తెలుసుకోండి.",intro:"రవాణా అంచనా ఖర్చు తర్వాత మార్కెట్ ధరలను పోల్చండి. ఇటీవలి ధరల దిశను కూడా చూడండి.",detailsTitle:"మీ పంట వివరాలు",detailsHelp:"మీ ప్రయాణానికి సరిపోయే త్వరిత అంచనా.",cropLabel:"ఏ పంట అమ్ముతున్నారు?",cropSearchPlaceholder:"పంట కోసం వెతకండి…",cropPickError:"సూచనలలోని పంటను ఎంచుకోండి.",farmerLogin:"రైతు లాగిన్",quantityLabel:"ఎంత పరిమాణం?",locationLabel:"మీ గ్రామం లేదా జిల్లా",detectLocation:"నా స్థానాన్ని గుర్తించు",currentLocation:"ప్రస్తుత స్థానం",locating:"మీ స్థానాన్ని గుర్తిస్తోంది…",locationReady:"స్థానం గుర్తించబడింది. ఈ పోలిక కోసం మాత్రమే ఉపయోగిస్తాం; నిల్వ చేయము.",locationDenied:"స్థాన అనుమతి నిరాకరించబడింది. బదులుగా జిల్లాను ఎంచుకోండి.",locationUnavailable:"ఈ బ్రౌజర్‌లో స్థాన గుర్తింపు అందుబాటులో లేదు.",locationFailed:"మీ స్థానం గుర్తించలేకపోయాం. జిల్లాను ఎంచుకోండి లేదా మళ్లీ ప్రయత్నించండి.",transportLabel:"రవాణా ఖర్చు అంచనా",voice:"మాట్లాడి చెప్పండి",distanceNote:"GPSతో మీ స్థానం ఆధారంగా అంచనా పొందండి లేదా జిల్లా కేంద్రాన్ని ఎంచుకోండి. GPS వివరాలు ఈ పోలికకే ఉపయోగిస్తాం.",compare:"మార్కెట్లను పోల్చండి",rankedEyebrow:"మీ మార్కెట్లు",rankedTitle:"సమీపంలోని 5 మార్కెట్లు · నికర ఆదాయం ఆధారంగా",refresh:"ధరలను నవీకరించు",limitation:"అంచనాలో మోడల్ ధర, మీరు ఇచ్చిన రవాణా ఖర్చు మాత్రమే ఉన్నాయి. మార్కెట్ ఫీజులు, నాణ్యత, నిజమైన రవాణా ఖర్చు మారవచ్చు.",empty:"మీ పంట, ప్రాంతం ఎంచుకుని ఏ మార్కెట్లో ఎక్కువ మిగులుతుందో చూడండి.",footer:"రైతుల కోసం, బహిరంగ ధరల సమాచారంతో.",official:"data.gov.in నుంచి అధికారిక ధరలు నిల్వయ్యాయి. ప్రతి మార్కెట్ ధర తేదీని చూడండి.",best:"అత్యుత్తమ అంచనా ఆదాయం",net:"మీ పంటకు అంచనా నికర ఆదాయం",gross:"మొత్తం విలువ",transport:"రవాణా అంచనా",modal:"మోడల్ ధర / క్వింటాల్",trend:"ఇటీవలి ధోరణి",rank:"నికర ఆదాయం",first:"మంచి ఎంపిక",asof:"ధర తేదీ",rising:"పెరుగుతోంది",falling:"తగ్గుతోంది",steady:"స్థిరంగా ఉంది",insufficient:"సరిపడా చరిత్ర లేదు",loading:"మంచి మార్కెట్లు చూస్తున్నాం…",refreshing:"ధరలను చూస్తున్నాం…",noKey:"data.gov.in API కీ లేదు. నమూనా ధరలు చూపిస్తున్నాం.",refreshOk:"అధికారిక ధరలు నవీకరించబడ్డాయి.",refreshZero:"అధికారిక ధరలు రాలేదు. API కీ లేదా అనుమతులను చూడండి.",listening:"వింటున్నాం… పంట, పరిమాణం, గ్రామం చెప్పండి",voiceUnsupported:"ఈ బ్రౌజర్‌లో వాయిస్ సదుపాయం లేదు.",voiceError:"వినలేకపోయాం. మళ్లీ ప్రయత్నించండి లేదా టైప్ చేయండి.",resultError:"ధరలు రాలేదు. ప్రాంతాన్ని చూసి మళ్లీ ప్రయత్నించండి.",resultDemo:"నమూనా",sourceDemo:"నమూనా ధరలు",sourceOfficial:"AGMARKNET",perQtl:"క్వింటాల్‌కు",km:"కి.మీ. అంచనా",sellHint:"ధోరణి ఒక సూచన మాత్రమే; ధరకు హామీ కాదు."},
+  hi: {tagline:"आपकी फसल, आपके लिए सही मंडी",language:"भाषा",eyebrow:"मंडी चुनना अब आसान",headline:"ट्रक का खर्च घटाकर<br>आपके पास कितना बचेगा जानें।",intro:"ढुलाई के अनुमानित खर्च के बाद पास की मंडियों के भाव की तुलना करें और हाल का रुझान देखें।",detailsTitle:"आपकी फसल का विवरण",detailsHelp:"आपके सफर के हिसाब से एक आसान अनुमान।",cropLabel:"आप क्या बेच रहे हैं?",cropSearchPlaceholder:"फसल खोजें…",cropPickError:"सूची से फसल चुनें।",farmerLogin:"किसान लॉग इन",quantityLabel:"कितनी मात्रा?",locationLabel:"आपका गाँव या ज़िला",detectLocation:"मेरी जगह पता करें",currentLocation:"वर्तमान जगह",locating:"आपकी जगह पता की जा रही है…",locationReady:"जगह मिल गई। इसका इस्तेमाल सिर्फ़ इस तुलना के लिए होगा, इसे सेव नहीं किया जाएगा।",locationDenied:"जगह की अनुमति नहीं मिली। इसके बजाय कोई ज़िला चुनें।",locationUnavailable:"इस ब्राउज़र में जगह पता करने की सुविधा उपलब्ध नहीं है।",locationFailed:"आपकी जगह नहीं मिल सकी। ज़िला चुनें या फिर कोशिश करें।",transportLabel:"ढुलाई खर्च का अनुमान",voice:"बोलकर बताएं",distanceNote:"जगह के आधार पर अनुमान के लिए GPS इस्तेमाल करें या ज़िला केंद्र चुनें। GPS जानकारी सिर्फ़ इस तुलना के लिए इस्तेमाल होगी।",compare:"मंडियों की तुलना करें",rankedEyebrow:"आपकी मंडियां",rankedTitle:"पास की 5 मंडियां · शुद्ध लाभ के अनुसार",refresh:"भाव ताज़ा करें",limitation:"अनुमान में मॉडल भाव और आपका ढुलाई खर्च शामिल है। मंडी शुल्क, गुणवत्ता और असली रास्ते का खर्च बदल सकते हैं।",empty:"अपनी फसल और जगह डालें और देखें किस मंडी में ज़्यादा बचेगा।",footer:"किसानों के लिए, खुले भाव के डेटा के साथ।",official:"data.gov.in के आधिकारिक भाव कैश किए गए हैं। हर मंडी की भाव तारीख देखें।",best:"सबसे अच्छा अनुमानित लाभ",net:"आपकी फसल का अनुमानित शुद्ध लाभ",gross:"कुल कीमत",transport:"ढुलाई का अनुमान",modal:"मॉडल भाव / क्विंटल",trend:"हाल का रुझान",rank:"शुद्ध लाभ",first:"सबसे अच्छा विकल्प",asof:"भाव की तारीख",rising:"बढ़ रहा है",falling:"घट रहा है",steady:"लगभग स्थिर",insufficient:"इतिहास कम है",loading:"अच्छी मंडियां देख रहे हैं…",refreshing:"भाव देख रहे हैं…",noKey:"अभी आधिकारिक भाव नहीं आए। नमूना भाव उपलब्ध हैं।",refreshOk:"आधिकारिक भाव कैश ताज़ा हुआ।",refreshZero:"आधिकारिक भाव नहीं आए। API key या एक्सेस देखें।",listening:"सुन रहे हैं… फसल, मात्रा और गाँव बताएं",voiceUnsupported:"इस ब्राउज़र में आवाज़ की सुविधा नहीं है।",voiceError:"सुन नहीं पाए। फिर से बोलें या टाइप करें।",resultError:"भाव नहीं मिले। जगह जाँचकर फिर कोशिश करें।",sourceDemo:"नमूना भाव",sourceOfficial:"AGMARKNET",perQtl:"प्रति क्विंटल",km:"कि.मी. अनुमान",sellHint:"रुझान केवल संकेत है; भाव की गारंटी नहीं।"}
 };
 
 let currentLanguage = "en";
 let lastResult = null;
+let currentCoordinates = null;
 const $ = (id) => document.getElementById(id);
 const fmtMoney = (value) => new Intl.NumberFormat("en-IN", {style:"currency", currency:"INR", maximumFractionDigits:0}).format(value);
 const t = (key) => translations[currentLanguage][key] || translations.en[key] || key;
@@ -77,14 +78,47 @@ async function compare(event) {
   button.disabled = true;
   button.querySelector("span:first-child").textContent = t("loading");
   const params = new URLSearchParams({crop:$("crop").value, quantity:$("quantity").value, location:$("location").value.trim(), transport_rate:$("transport-rate").value});
+  if (currentCoordinates) {
+    params.set("latitude", currentCoordinates.latitude);
+    params.set("longitude", currentCoordinates.longitude);
+  }
   try {
     const response = await fetch(`/api/recommendations?${params}`);
     const body = await response.json();
     if (!response.ok) throw new Error(typeof body.detail === "string" ? body.detail : body.detail?.message || t("resultError"));
     renderResults(body);
   } catch (error) { showError(error.message || t("resultError")); }
-  finally { button.disabled = false; button.innerHTML = old; }
+  finally { button.disabled = false; button.innerHTML = old; }}
+
+function detectCurrentLocation() {
+  const button = $("detect-location");
+  const label = button.querySelector("span:last-child");
+  const status = $("location-status");
+  const showStatus = (key, isError = false) => {
+    status.textContent = t(key);
+    status.classList.toggle("error", isError);
+    status.hidden = false;
+  };
+  if (!navigator.geolocation) { showStatus("locationUnavailable", true); return; }
+  button.disabled = true;
+  label.textContent = t("locating");
+  navigator.geolocation.getCurrentPosition((position) => {
+    currentCoordinates = {latitude: position.coords.latitude, longitude: position.coords.longitude};
+    const select = $("location");
+    let gpsOption = $("gps-location-option");
+    if (!gpsOption) { gpsOption = new Option(t("currentLocation"), "__gps__"); gpsOption.id = "gps-location-option"; select.add(gpsOption); }
+    select.value = "__gps__";
+    button.disabled = false;
+    label.textContent = t("detectLocation");
+    showStatus("locationReady");
+  }, (error) => {
+    button.disabled = false;
+    label.textContent = t("detectLocation");
+    showStatus(error.code === error.PERMISSION_DENIED ? "locationDenied" : "locationFailed", true);
+  }, {enableHighAccuracy:false, timeout:12000, maximumAge:60000});
 }
+
+
 
 async function refreshPrices() {
   const button = $("refresh-button");
@@ -155,7 +189,13 @@ function startVoice() {
       ["Wanaparthy", "వనపర్తి", "वानापर्थी"], ["Yadadri Bhuvanagiri", "యాదాద్రి భువనగిరి", "यादाद्रि भुवनगिरि"]
     ];
     const foundLocation = locationTerms.find(([name, ...terms]) => [name, ...terms].some((term) => spoken.includes(term.toLowerCase())));
-    if (foundLocation) $("location").value = foundLocation[0];
+    if (foundLocation) {
+      currentCoordinates = null;
+      $("location-status").hidden = true;
+      const gpsOption = $("gps-location-option");
+      if (gpsOption) gpsOption.remove();
+      $("location").value = foundLocation[0];
+    }
     showToast(spoken);
   };
   recognition.onerror = () => showToast(t("voiceError"));
@@ -167,4 +207,13 @@ $("search-form").addEventListener("submit", compare);
 $("language").addEventListener("change", (event) => setLanguage(event.target.value));
 $("refresh-button").addEventListener("click", refreshPrices);
 $("voice-button").addEventListener("click", startVoice);
+$("detect-location").addEventListener("click", detectCurrentLocation);
+$("location").addEventListener("change", () => {
+  if ($("location").value !== "__gps__") {
+    currentCoordinates = null;
+    $("location-status").hidden = true;
+    const gpsOption = $("gps-location-option");
+    if (gpsOption) gpsOption.remove();
+  }
+});
 initializeCropSearch(); loadLocations();
