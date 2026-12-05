@@ -88,6 +88,38 @@ LOCATION_ALIASES = {
     "yadadri bhongir": "Yadadri Bhuvanagiri",
 }
 
+
+def normalize_location_name(value: str) -> str:
+    return "".join(character for character in value.casefold() if character.isalnum())
+
+
+try:
+    GEOGRAPHY = json.loads((ROOT / "static" / "data" / "india-geography.json").read_text(encoding="utf-8"))
+    VILLAGE_DATA = json.loads((ROOT / "static" / "data" / "ap-telangana-villages.json").read_text(encoding="utf-8"))
+except (OSError, json.JSONDecodeError):
+    GEOGRAPHY = {"states": [], "districts": []}
+    VILLAGE_DATA = {"villages": []}
+
+STATES_BY_CODE = {str(item["code"]): item for item in GEOGRAPHY.get("states", [])}
+DISTRICTS_BY_CODE = {str(item["code"]): item for item in GEOGRAPHY.get("districts", [])}
+VILLAGES_BY_DISTRICT: dict[str, list[dict[str, str]]] = {}
+for village in VILLAGE_DATA.get("villages", []):
+    VILLAGES_BY_DISTRICT.setdefault(str(village["districtCode"]), []).append(village)
+
+
+def coordinates_for_district(district: dict[str, Any]) -> dict[str, float] | None:
+    state_name = str(district.get("state", ""))
+    district_name = str(district.get("name", ""))
+    wanted = normalize_location_name(district_name)
+    for name, point in LOCATIONS.items():
+        if normalize_location_name(name) == wanted and point.get("state", "").casefold() == state_name.casefold():
+            return {"lat": float(point["lat"]), "lon": float(point["lon"])}
+    latitude = district.get("latitude")
+    longitude = district.get("longitude")
+    if latitude is not None and longitude is not None:
+        return {"lat": float(latitude), "lon": float(longitude)}
+    return None
+
 MANDIS: dict[str, dict[str, Any]] = {
     "Medchal": {"district": "Medchal–Malkajgiri", "state": "Telangana", "lat": 17.6299, "lon": 78.4814},
     "Bowenpally": {"district": "Hyderabad", "state": "Telangana", "lat": 17.4897, "lon": 78.4830},
@@ -643,8 +675,23 @@ def get_crops() -> list[dict[str, str]]:
 
 
 @app.get("/api/locations")
-def get_locations() -> list[dict[str, Any]]:
-    return [{"name": name, **details} for name, details in LOCATIONS.items()]
+def get_locations() -> dict[str, Any]:
+    states = sorted(GEOGRAPHY.get("states", []), key=lambda item: item["name"])
+    districts = []
+    for district in GEOGRAPHY.get("districts", []):
+        record = {**district, "hasCoordinates": coordinates_for_district(district) is not None}
+        districts.append(record)
+    return {"states": states, "districts": districts, "updatedAt": GEOGRAPHY.get("updatedAt")}
+
+
+@app.get("/api/villages")
+def get_villages(state_code: str = Query(...), district_code: str = Query(...)) -> list[dict[str, str]]:
+    district = DISTRICTS_BY_CODE.get(district_code)
+    if not district or str(district["stateCode"]) != state_code:
+        raise HTTPException(status_code=404, detail="Choose a valid district.")
+    if state_code not in {"28", "36"}:
+        return []
+    return VILLAGES_BY_DISTRICT.get(district_code, [])
 
 
 @app.get("/api/status")
@@ -675,6 +722,9 @@ def recommendations(
     crop: str = Query(...),
     quantity: float = Query(..., gt=0, le=10000),
     location: str = Query(...),
+    state_code: str | None = Query(None),
+    district_code: str | None = Query(None),
+    village: str | None = Query(None),
     transport_rate: float = Query(1.5, ge=0, le=100),
     latitude: float | None = Query(None, ge=-90, le=90),
     longitude: float | None = Query(None, ge=-180, le=180),
@@ -686,9 +736,45 @@ def recommendations(
         raise HTTPException(status_code=422, detail="Choose one of the supported crops.")
     if (latitude is None) != (longitude is None):
         raise HTTPException(status_code=422, detail="Both location coordinates are required.")
+    selected_state = STATES_BY_CODE.get(state_code or "")
+    selected_district = DISTRICTS_BY_CODE.get(district_code or "")
+    if selected_district and state_code and str(selected_district["stateCode"]) != state_code:
+        raise HTTPException(status_code=422, detail="Choose a district in the selected state.")
+    location_state = selected_state["name"] if selected_state else None
+    place_key = location.strip()
+
     if latitude is not None and longitude is not None:
+        if location_state and location_state not in {"Telangana", "Andhra Pradesh"}:
+            raise HTTPException(
+                status_code=422,
+                detail="Mandi price coverage currently includes Telangana and nearby Andhra Pradesh markets only.",
+            )
         place_key = "Current device location"
         place = {"lat": latitude, "lon": longitude}
+    elif selected_district:
+        if location_state not in {"Telangana", "Andhra Pradesh"}:
+            raise HTTPException(
+                status_code=422,
+                detail="Mandi price coverage currently includes Telangana and nearby Andhra Pradesh markets only.",
+            )
+        if village:
+            village_name = village.strip()
+            matching_village = next(
+                (item for item in VILLAGES_BY_DISTRICT.get(district_code or "", [])
+                 if normalize_location_name(item["name"]) == normalize_location_name(village_name)),
+                None,
+            )
+            if not matching_village:
+                raise HTTPException(status_code=422, detail="Choose a village from the selected district's suggestions.")
+            place_key = matching_village["name"]
+        else:
+            place_key = selected_district["name"]
+        place = coordinates_for_district(selected_district)
+        if not place:
+            raise HTTPException(
+                status_code=422,
+                detail="A district-centre point is not available for this area. Use my location for a distance estimate.",
+            )
     else:
         place_input = location.strip().casefold()
         place_key = next((key for key in LOCATIONS if key.casefold() == place_input), None)
@@ -696,6 +782,7 @@ def recommendations(
         if not place_key:
             raise HTTPException(status_code=422, detail={"message": "Choose a supported village or district centre.", "locations": list(LOCATIONS)})
         place = LOCATIONS[place_key]
+        location_state = place.get("state")
     db = connect_db()
     official_rows = db.execute("SELECT COUNT(*) n FROM prices WHERE crop=? AND source='data.gov.in'", (crop_id,)).fetchone()["n"]
     source = "data.gov.in" if official_rows else "demo"
