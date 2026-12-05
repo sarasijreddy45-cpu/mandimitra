@@ -34,18 +34,77 @@
         <p class="intro-text" data-i18n="intro">Compare nearby market prices after estimated transport cost, then check the recent price direction.</p>
       </div>
       
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 340 300" role="presentation" focusable="false">
+          <circle cx="170" cy="145" r="126" fill="#e6eee2"/>
+          <path d="M46 252c29-17 61-20 90-8 31-19 74-19 108 0 20-8 38-6 52 3-40 28-205 36-250 5Z" fill="#d4e4cf"/>
+          <path d="M157 249c9-40 10-79 4-117-3-16-10-27-19-39 17 6 28 19 35 37 11-18 23-29 43-34-16 16-24 32-27 54-4 30 1 62 12 99l-22 9Z" fill="#785d3d"/>
+          <path d="M164 198c-19-20-40-32-63-39 28 1 51 9 67 24m14-18c15-21 33-36 57-46-20 15-33 31-42 52m-30-2c-4-28-15-48-33-64 26 14 42 35 47 63" fill="none" stroke="#785d3d" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <g fill="#4b8058"><circle cx="116" cy="106" r="37"/><circle cx="153" cy="77" r="43"/><circle cx="198" cy="77" r="42"/><circle cx="229" cy="110" r="37"/><circle cx="137" cy="129" r="38"/><circle cx="188" cy="124" r="44"/></g>
+          <g fill="#6b9a68"><circle cx="108" cy="92" r="16"/><circle cx="149" cy="60" r="17"/><circle cx="194" cy="59" r="15"/><circle cx="225" cy="96" r="14"/><circle cx="177" cy="108" r="17"/></g>
+          <g fill="#e1a33a"><circle cx="125" cy="126" r="5"/><circle cx="205" cy="118" r="5"/><circle cx="171" cy="81" r="5"/></g>
+        </svg>
+      </div>
     </section>
 
     <section class="workspace" aria-label="Price comparison">
-
+      <form id="search-form" class="form-card">
+        <div class="section-heading"><span class="step">01</span><div><h2 data-i18n="detailsTitle">Your harvest details</h2><p data-i18n="detailsHelp">A quick estimate, made for your journey.</p></div></div>
+        <div class="field-grid">
+          <label class="field crop-field"><span data-i18n="cropLabel">What are you selling?</span>
+            <input id="crop-search" type="search" list="crop-suggestions" autocomplete="off" required aria-label="Search agricultural products" data-i18n-placeholder="cropSearchPlaceholder" placeholder="Search products…"><datalist id="crop-suggestions"></datalist><select id="crop" name="crop" hidden aria-hidden="true" tabindex="-1">
+              <option value="tomato">Tomato / టమాటా / टमाटर</option>
+              <option value="onion">🧅 Onion / ఉల్లిపాయ / प्याज</option>
+              <option value="green_chilli">🌶 Green chilli / పచ్చిమిర్చి / हरी मिर्च</option>
+              <option value="paddy">🌾 Paddy / వరి / धान</option>
+              <option value="maize">🌽 Maize / మొక్కజొన్న / मक्का</option>
+              <option value="groundnut">🥜 Groundnut / వేరుశెనగ / मूंगफली</option>              <option value="turmeric">🟠 Turmeric / పసుపు / हल्दी</option>
+              <option value="cotton">Cotton / పత్తి / कपास</option>
+              <option value="red_chilli">Red chilli / ఎండుమిర్చి / लाल मिर्च</option>
+              <option value="red_gram">Red gram / కంది / अरहर</option>
+              <option value="green_gram">Green gram / పెసలు / मूंग</option>
+              <option value="black_gram">Black gram / మినుములు / उड़द</option>
+              <option value="soybean">Soybean / సోయాబీన్ / सोयाबीन</option>
+              <option value="jowar">Jowar / జొన్న / ज्वार</option>
+              <option value="bajra">Bajra / సజ్జలు / बाजरा</option>
+              <option value="castor">Castor seed / ఆముదం / अरंडी</option>
+              <option value="sesame">Sesame / నువ్వులు / तिल</option>
+              <option value="sunflower">Sunflower / పొద్దుతిరుగుడు / सूरजमुखी</option>
+              <option value="bengal_gram">Bengal gram / శనగలు / चना</option>
+              <option value="banana">Banana / అరటి / केला</option>
+              <option value="mango">Mango / మామిడి / आम</option>
+              <option value="potato">Potato / బంగాళాదుంప / आलू</option>
+            </select>
+          </label>
+          <label class="field"><span data-i18n="quantityLabel">How much?</span>
+            <span class="input-unit"><input id="quantity" name="quantity" type="number" min="0.1" max="10000" step="0.1" value="20" required><em>quintals</em></span>
+          </label>
+          <div class="field location-field">
+            <label for="location" data-i18n="locationLabel">Your village or district</label>
+            <select id="location" name="location" required>
+              <option value="Medchal-Malkajgiri">Medchal-Malkajgiri</option>
+            </select>
+            <button type="button" id="detect-location" class="location-button"><span aria-hidden="true">◎</span><span data-i18n="detectLocation">Use my location</span></button>
+            <p id="location-status" class="location-status" role="status" aria-live="polite" hidden></p>
+          </div>
+          <label class="field"><span data-i18n="transportLabel">Transport cost estimate</span>
+            <span class="input-unit"><input id="transport-rate" name="transport_rate" type="number" min="0" max="100" step="0.1" value="1.5" required><em>₹ / km / qtl</em></span>
+          </label>
+        </div>
+        <div class="form-foot">
+          <button type="button" id="voice-button" class="voice-button" aria-label="Speak crop, quantity and village"><span class="mic">◉</span><span data-i18n="voice">Speak details</span></button>
+          <p class="distance-note" data-i18n="distanceNote">Use GPS for a location-based estimate, or choose a district centre. GPS coordinates are only used for this comparison.</p>
+          <button type="submit" id="submit-button" class="primary-button"><span data-i18n="compare">Compare mandis</span><span aria-hidden="true">↗</span></button>
+        </div>
+      </form>
 
       <section id="results" class="results" aria-live="polite" hidden>
         <div id="summary" class="summary-card"></div>
-        <div class="results-heading"><div><p class="eyebrow" data-i18n="rankedEyebrow">YOUR MARKETS</p><h2 data-i18n="rankedTitle">5 nearest mandis, ranked by net return</h2><p class="comparison-context" id="comparison-context"></p><span id="data-source" class="trend-pill flat" hidden></span></div><button class="refresh-button" id="refresh-button" type="button" title="Refresh official price cache"><span>↻</span><span data-i18n="refresh">Refresh prices</span></button></div>
+        <div class="results-heading"><div><p class="eyebrow" data-i18n="rankedEyebrow">YOUR MARKETS</p><h2 data-i18n="rankedTitle">5 nearest mandis, ranked by net return</h2><span id="data-source" class="trend-pill flat" hidden></span></div><button class="refresh-button" id="refresh-button" type="button" title="Refresh official price cache"><span>↻</span><span data-i18n="refresh">Refresh prices</span></button></div>
         <div id="market-list" class="market-list"></div>
         <p class="footnote" data-i18n="limitation">Estimates use modal prices and your transport-cost assumption. Mandi fees, quality grades and actual route costs can change the amount you receive.</p>
       </section>
-      <div id="empty-state" class="empty-state"><span class="sun-icon">☼</span><p data-i18n="loading">Loading nearby mandi prices…</p></div>
+      <div id="empty-state" class="empty-state"><span class="sun-icon">☼</span><p data-i18n="empty">Enter your crop and location to see which nearby mandi may leave you with more.</p></div>
       <div id="error-box" class="error-box" role="alert" hidden></div>
       <div id="toast" class="toast" role="status" hidden></div>
     </section>
