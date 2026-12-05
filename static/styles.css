@@ -81,3 +81,14 @@
 .crop-picker-toggle:focus-visible{outline:2px solid #7fa88c;outline-offset:-4px}
 .market-page .hero-card .crop-picker-toggle{color:rgba(245,247,238,.78)}
 .market-page .hero-card .crop-picker-toggle:hover{color:#f0c16c}
+
+/* Searchable product options */
+.crop-field{position:relative;z-index:3}
+.crop-search-wrap{position:relative;z-index:1}
+.crop-options{position:absolute;top:calc(100% + 6px);right:0;left:0;z-index:20;max-height:220px;overflow:auto;padding:5px;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:0 12px 30px rgba(20,38,29,.16)}
+.crop-option{display:block;width:100%;padding:9px 10px;border:0;border-radius:8px;background:transparent;color:var(--ink);text-align:left;font:500 12px 'DM Sans',sans-serif;cursor:pointer}
+.crop-option:hover,.crop-option:focus-visible,.crop-option[aria-selected="true"]{outline:0;background:var(--mint);color:var(--green)}
+.crop-picker-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+.market-page .hero-card .crop-options{border-color:rgba(255,255,255,.17);background:#102624;box-shadow:0 14px 34px rgba(2,12,13,.48)}
+.market-page .hero-card .crop-option{color:rgba(248,248,242,.9)}
+.market-page .hero-card .crop-option:hover,.market-page .hero-card .crop-option:focus-visible,.market-page .hero-card .crop-option[aria-selected="true"]{background:rgba(240,193,108,.16);color:#f4ca7a}
