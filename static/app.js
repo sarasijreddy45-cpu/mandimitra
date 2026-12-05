@@ -216,19 +216,44 @@ let locationMessageIsError = false;
 let locationDirectory = { states: [], districts: [] };
 let villageOptions = [];
 const stateLanguageDefaults = {
-  "2": "hi",
-  "4": "hi",
-  "5": "hi",
-  "6": "hi",
-  "7": "hi",
-  "8": "hi",
-  "9": "hi",
-  "10": "hi",
-  "20": "hi",
-  "22": "hi",
-  "23": "hi",
+  // Telugu and Hindi have full interface translations. Use English wherever
+  // the state's primary language does not yet have a translated interface.
+  "1": "en",  // Jammu and Kashmir
+  "2": "hi",  // Himachal Pradesh
+  "3": "en",  // Punjab
+  "4": "hi",  // Chandigarh
+  "5": "hi",  // Uttarakhand
+  "6": "hi",  // Haryana
+  "7": "hi",  // Delhi
+  "8": "hi",  // Rajasthan
+  "9": "hi",  // Uttar Pradesh
+  "10": "hi", // Bihar
+  "11": "en", // Sikkim
+  "12": "en", // Arunachal Pradesh
+  "13": "en", // Nagaland
+  "14": "en", // Manipur
+  "15": "en", // Mizoram
+  "16": "en", // Tripura
+  "17": "en", // Meghalaya
+  "18": "en", // Assam
+  "19": "en", // West Bengal
+  "20": "hi", // Jharkhand
+  "21": "en", // Odisha
+  "22": "hi", // Chhattisgarh
+  "23": "hi", // Madhya Pradesh
+  "24": "en", // Gujarat
+  "27": "en", // Maharashtra
   "28": "te",
-  "36": "te"
+  "29": "en", // Karnataka
+  "30": "en", // Goa
+  "31": "en", // Lakshadweep
+  "32": "en", // Kerala
+  "33": "en", // Tamil Nadu
+  "34": "en", // Puducherry
+  "35": "en", // Andaman and Nicobar Islands
+  "36": "te",
+  "37": "en", // Ladakh
+  "38": "en"  // Dadra and Nagar Haveli and Daman and Diu
 };
 const $ = (id) => document.getElementById(id);
 const fmtMoney = (value) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(value);
