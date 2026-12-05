@@ -5,20 +5,16 @@ from __future__ import annotations
 import json
 import math
 import os
-import csv
+import csvimport hashlib
 import html
-import io
-import re
+import ioimport re
+import secrets
 import sqlite3
 import urllib.error
 import urllib.parse
-import urllib.request
-from datetime import date, datetime, timedelta
+import urllib.requestfrom datetime import date, datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any
-
-from fastapi import FastAPI, HTTPException, Query
-from fastapi.responses import FileResponse
+from typing import Anyfrom fastapi import FastAPI, HTTPException, Query, Requestfrom fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from dotenv import load_dotenv
 
@@ -531,3 +527,138 @@ def recommendations(
         "signal": {"code": signal_code, "text": signal, "market": best["mandi"]},
         "recommendations": items,
     }
+
+
+def farmer_auth_db() -> sqlite3.Connection:
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+    db = sqlite3.connect(DB_PATH)
+    db.row_factory = sqlite3.Row
+    db.execute("CREATE TABLE IF NOT EXISTS farmers (id INTEGER PRIMARY KEY, name TEXT NOT NULL, phone TEXT NOT NULL UNIQUE, pin_salt TEXT NOT NULL, pin_hash TEXT NOT NULL, created_at TEXT NOT NULL)")
+    db.execute("CREATE TABLE IF NOT EXISTS farmer_sessions (token_hash TEXT PRIMARY KEY, farmer_id INTEGER NOT NULL, expires_at TEXT NOT NULL, created_at TEXT NOT NULL)")
+    db.execute("CREATE TABLE IF NOT EXISTS farmer_auth_failures (id INTEGER PRIMARY KEY, phone TEXT NOT NULL, attempted_at TEXT NOT NULL)")
+    db.commit()
+    return db
+
+
+def normalize_farmer_phone(value: Any) -> str:
+    phone = re.sub(r"\D", "", str(value or ""))
+    if phone.startswith("91") and len(phone) == 12:
+        phone = phone[2:]
+    if len(phone) != 10 or phone[0] not in "6789":
+        raise HTTPException(status_code=422, detail="Enter a valid 10-digit Indian mobile number.")
+    return phone
+
+
+def hash_farmer_pin(pin: str, salt: bytes | None = None) -> tuple[str, str]:
+    salt = salt or secrets.token_bytes(16)
+    derived = hashlib.pbkdf2_hmac("sha256", pin.encode("utf-8"), salt, 180_000)
+    return salt.hex(), derived.hex()
+
+
+def create_farmer_session(db: sqlite3.Connection, farmer_id: int, request: Request, response: JSONResponse) -> None:
+    now = datetime.now(timezone.utc)
+    token = secrets.token_urlsafe(32)
+    expires_at = (now + timedelta(days=7)).isoformat(timespec="seconds")
+    db.execute("DELETE FROM farmer_sessions WHERE expires_at <= ?", (now.isoformat(timespec="seconds"),))
+    db.execute("INSERT INTO farmer_sessions(token_hash, farmer_id, expires_at, created_at) VALUES (?, ?, ?, ?)", (hashlib.sha256(token.encode("utf-8")).hexdigest(), farmer_id, expires_at, now.isoformat(timespec="seconds")))
+    db.commit()
+    response.set_cookie("farmer_session", token, max_age=604800, httponly=True, secure=request.url.scheme == "https", samesite="lax", path="/")
+
+
+def current_farmer(request: Request) -> dict[str, Any] | None:
+    token = request.cookies.get("farmer_session")
+    if not token:
+        return None
+    db = farmer_auth_db()
+    row = db.execute("SELECT farmers.id, farmers.name, farmers.phone FROM farmer_sessions JOIN farmers ON farmers.id = farmer_sessions.farmer_id WHERE farmer_sessions.token_hash = ? AND farmer_sessions.expires_at > ?", (hashlib.sha256(token.encode("utf-8")).hexdigest(), datetime.now(timezone.utc).isoformat(timespec="seconds"))).fetchone()
+    db.close()
+    return dict(row) if row else None
+
+
+@app.get("/login")
+def login_page() -> FileResponse:
+    return FileResponse(ROOT / "static" / "login.html")
+
+
+@app.post("/api/auth/register")
+async def register_farmer(request: Request) -> JSONResponse:
+    try:
+        payload = await request.json()
+    except Exception:
+        raise HTTPException(status_code=400, detail="Enter your account details and try again.")
+    if not isinstance(payload, dict):
+        raise HTTPException(status_code=400, detail="Enter your account details and try again.")
+    name = str(payload.get("name", "")).strip()[:80]
+    phone = normalize_farmer_phone(payload.get("phone"))
+    pin = str(payload.get("pin", ""))
+    if not name:
+        raise HTTPException(status_code=422, detail="Enter your name.")
+    if not re.fullmatch(r"[0-9]{6}", pin):
+        raise HTTPException(status_code=422, detail="Choose a 6-digit PIN.")
+    salt, pin_hash = hash_farmer_pin(pin)
+    db = farmer_auth_db()
+    try:
+        cursor = db.execute("INSERT INTO farmers(name, phone, pin_salt, pin_hash, created_at) VALUES (?, ?, ?, ?, ?)", (name, phone, salt, pin_hash, datetime.now(timezone.utc).isoformat(timespec="seconds")))
+    except sqlite3.IntegrityError:
+        db.close()
+        raise HTTPException(status_code=409, detail="An account already uses this mobile number. Sign in instead.")
+    response = JSONResponse({"farmer": {"name": name, "phone": phone}}, status_code=201)
+    create_farmer_session(db, int(cursor.lastrowid), request, response)
+    db.close()
+    return response
+
+
+@app.post("/api/auth/login")
+async def login_farmer(request: Request) -> JSONResponse:
+    try:
+        payload = await request.json()
+    except Exception:
+        raise HTTPException(status_code=400, detail="Enter your mobile number and PIN.")
+    if not isinstance(payload, dict):
+        raise HTTPException(status_code=400, detail="Enter your mobile number and PIN.")
+    phone = normalize_farmer_phone(payload.get("phone"))
+    pin = str(payload.get("pin", ""))
+    db = farmer_auth_db()
+    now = datetime.now(timezone.utc)
+    cutoff = (now - timedelta(minutes=15)).isoformat(timespec="seconds")
+    db.execute("DELETE FROM farmer_auth_failures WHERE attempted_at <= ?", (cutoff,))
+    failures = db.execute("SELECT COUNT(*) AS count FROM farmer_auth_failures WHERE phone = ? AND attempted_at > ?", (phone, cutoff)).fetchone()["count"]
+    if failures >= 8:
+        db.close()
+        raise HTTPException(status_code=429, detail="Too many attempts. Wait 15 minutes and try again.")
+    farmer = db.execute("SELECT * FROM farmers WHERE phone = ?", (phone,)).fetchone()
+    valid = False
+    if farmer and re.fullmatch(r"[0-9]{6}", pin):
+        _, attempted_hash = hash_farmer_pin(pin, bytes.fromhex(farmer["pin_salt"]))
+        valid = secrets.compare_digest(attempted_hash, farmer["pin_hash"])
+    if not valid:
+        db.execute("INSERT INTO farmer_auth_failures(phone, attempted_at) VALUES (?, ?)", (phone, now.isoformat(timespec="seconds")))
+        db.commit()
+        db.close()
+        raise HTTPException(status_code=401, detail="Mobile number or PIN is incorrect.")
+    db.execute("DELETE FROM farmer_auth_failures WHERE phone = ?", (phone,))
+    response = JSONResponse({"farmer": {"name": farmer["name"], "phone": farmer["phone"]}})
+    create_farmer_session(db, int(farmer["id"]), request, response)
+    db.close()
+    return response
+
+
+@app.get("/api/auth/me")
+def farmer_session(request: Request) -> dict[str, Any]:
+    farmer = current_farmer(request)
+    if not farmer:
+        raise HTTPException(status_code=401, detail="Sign in to continue.")
+    return {"farmer": farmer}
+
+
+@app.post("/api/auth/logout")
+def logout_farmer(request: Request) -> JSONResponse:
+    token = request.cookies.get("farmer_session")
+    if token:
+        db = farmer_auth_db()
+        db.execute("DELETE FROM farmer_sessions WHERE token_hash = ?", (hashlib.sha256(token.encode("utf-8")).hexdigest(),))
+        db.commit()
+        db.close()
+    response = JSONResponse({"message": "Signed out."})
+    response.delete_cookie("farmer_session", httponly=True, secure=request.url.scheme == "https", samesite="lax", path="/")
+    return response
