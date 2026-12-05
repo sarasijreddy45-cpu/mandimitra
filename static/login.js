@@ -1,3 +1,6 @@
+const requestedNext = new URLSearchParams(window.location.search).get("next");
+const safeNext = requestedNext && requestedNext.startsWith("/") && !requestedNext.startsWith("//") && !requestedNext.startsWith("/login") ? requestedNext : "/";
+
 const authText = {
   en: { backToMarkets:"← Market home", accountEyebrow:"FARMER ACCOUNT", title:"Sign in to Mandi Mitra", intro:"Use your mobile number and 6-digit PIN to access your farmer account.", signIn:"Sign in", createAccount:"Create account", nameLabel:"Your name", namePlaceholder:"Name", phoneLabel:"Mobile number", phonePlaceholder:"10-digit mobile number", pinLabel:"6-digit PIN", pinPlaceholder:"Enter your 6-digit PIN", prototypeNote:"Prototype sign-in: mobile numbers are not verified. Do not reuse a PIN from another account.", submitLogin:"Sign in", submitRegister:"Create farmer account", signOut:"Sign out", demoTitle:"Shared demo account",demoMobile:"Mobile",demoPin:"PIN",demoWarning:"Shared demo only. Do not enter private information.",demoButton:"Fill sample login", missingName:"Enter your name.", genericError:"Could not sign in. Check your details and try again.", alreadySignedIn:"You are signed in as", signingIn:"Signing in…" },
   te: { backToMarkets:"← మార్కెట్లకు", accountEyebrow:"రైతు ఖాతా", title:"మండి మిత్రలో లాగిన్", intro:"మీ మొబైల్ నంబర్, 6 అంకెల PINతో రైతు ఖాతాలోకి వెళ్లండి.", signIn:"లాగిన్", createAccount:"ఖాతా సృష్టించండి", nameLabel:"మీ పేరు", namePlaceholder:"పేరు", phoneLabel:"మొబైల్ నంబర్", phonePlaceholder:"10 అంకెల మొబైల్ నంబర్", pinLabel:"6 అంకెల PIN", pinPlaceholder:"మీ 6 అంకెల PIN ఇవ్వండి", prototypeNote:"ప్రోటోటైప్ లాగిన్: మొబైల్ నంబర్ ధృవీకరించబడదు. వేరే ఖాతా PINను మళ్లీ వాడవద్దు.", submitLogin:"లాగిన్", submitRegister:"రైతు ఖాతా సృష్టించండి", signOut:"లాగ్ అవుట్", demoTitle:"అందరికీ నమూనా ఖాతా",demoMobile:"మొబైల్",demoPin:"PIN",demoWarning:"నమూనా ఖాతా అందరూ వాడవచ్చు. వ్యక్తిగత వివరాలు నమోదు చేయవద్దు.",demoButton:"నమూనా లాగిన్ నింపండి", missingName:"మీ పేరు నమోదు చేయండి.", genericError:"లాగిన్ కాలేదు. వివరాలు చూసి మళ్లీ ప్రయత్నించండి.", alreadySignedIn:"మీరు ఈ ఖాతాలో లాగిన్ అయ్యారు:", signingIn:"లాగిన్ అవుతోంది…" },
@@ -53,7 +56,7 @@ auth$("auth-form").addEventListener("submit", async (event) => {
     const response = await fetch("/api/auth/" + authMode, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload) });
     const body = await response.json();
     if (!response.ok) throw new Error(body.detail || authT("genericError"));
-    window.location.replace("/");
+    window.location.replace(safeNext);
   } catch (error) { showAuthMessage(error.message || authT("genericError"), true); }
   finally { submit.disabled = false; applyAuthLanguage(); }
 });
