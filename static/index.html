@@ -41,8 +41,14 @@
     <form id="search-form" class="form-card hero-card">
         <div class="section-heading"><span class="step">01</span><div><h2 data-i18n="detailsTitle">Your harvest details</h2><p data-i18n="detailsHelp">A quick estimate, made for your journey.</p></div></div>
         <div class="field-grid">
-          <label class="field crop-field"><span data-i18n="cropLabel">What are you selling?</span>
-            <input id="crop-search" type="search" list="crop-suggestions" autocomplete="off" required aria-label="Search agricultural products" data-i18n-placeholder="cropSearchPlaceholder" placeholder="Search products…"><datalist id="crop-suggestions"></datalist><select id="crop" name="crop" hidden aria-hidden="true" tabindex="-1">
+          <div class="field crop-field">
+            <label for="crop-search" data-i18n="cropLabel">What are you selling?</label>
+            <div class="crop-search-wrap">
+              <input id="crop-search" type="search" list="crop-suggestions" autocomplete="off" required aria-label="Search agricultural products" data-i18n-placeholder="cropSearchPlaceholder" placeholder="Search products…">
+              <button id="crop-picker-toggle" class="crop-picker-toggle" type="button" aria-label="Show product options" aria-controls="crop-suggestions" title="Show product options">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg>
+              </button>
+            </div><datalist id="crop-suggestions"></datalist><select id="crop" name="crop" hidden aria-hidden="true" tabindex="-1">
               <option value="tomato">Tomato / టమాటా / टमाटर</option>
               <option value="onion">🧅 Onion / ఉల్లిపాయ / प्याज</option>
               <option value="green_chilli">🌶 Green chilli / పచ్చిమిర్చి / हरी मिर्च</option>
@@ -65,7 +71,7 @@
               <option value="mango">Mango / మామిడి / आम</option>
               <option value="potato">Potato / బంగాళాదుంప / आलू</option>
             </select>
-          </label>
+          </div>
           <label class="field"><span data-i18n="quantityLabel">How much?</span>
             <span class="input-unit"><input id="quantity" name="quantity" type="number" min="0.1" max="10000" step="0.1" value="20" required><em>quintals</em></span>
           </label>
