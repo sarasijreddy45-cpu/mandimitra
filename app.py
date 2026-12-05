@@ -418,9 +418,14 @@ def startup() -> None:
 
 
 @app.get("/")
-def index(request: Request):
+def index():
+    return RedirectResponse(url="/login?next=%2Fmarket", status_code=303)
+
+
+@app.get("/market")
+def market(request: Request):
     if not current_farmer(request):
-        return RedirectResponse(url="/login?next=%2F", status_code=303)
+        return RedirectResponse(url="/login?next=%2Fmarket", status_code=303)
     return FileResponse(ROOT / "static" / "index.html")
 
 
