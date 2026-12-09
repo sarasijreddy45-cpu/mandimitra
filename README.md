@@ -1,3 +1,5 @@
+ number:9999999999
+password:123456
 # Mandi Mitra
 
 A mobile friendly MVP that compares nearby mandi modal prices after an estimated transport cost, then gives a simple recent price trend.
